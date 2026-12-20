@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Shuffle from "../components/Shuffle";
 import TargetCursor from "../components/Target_cursor";
+import { publicUrl } from "../lib/publicUrl";
 
 type Mode = "Work" | "Lab" | "Notes" | "Contact";
 type ProjectCard = { title: string; text?: string; problem?: string; solution?: string; check?: string };
@@ -36,7 +37,7 @@ function renderTitleText(text: string) {
     : character);
 }
 
-export const projects: Project[] = [
+const projectData: Project[] = [
   {
     id: "muldo", title: "MulDo / 协作与项目管理 Agent", short: "多角色项目管理 × Agent Runtime × Function Calling × 多人协同 Agent",
     category: "Lab", source: "personal", period: "2026", status: "搭建中", role: "个人产品探索 / Agent 协作流程 / 项目管理体验",
@@ -443,6 +444,13 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export const projects: Project[] = projectData.map(project => ({
+  ...project,
+  cover: project.cover && publicUrl(project.cover),
+  gallery: project.gallery?.map(image => ({ ...image, src: publicUrl(image.src) })),
+  url: project.url && publicUrl(project.url),
+}));
 
 function readLocation() {
   const [route, query] = window.location.hash.slice(1).split("?");

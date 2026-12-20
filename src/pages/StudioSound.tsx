@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { publicUrl } from "../lib/publicUrl";
 import "../styles/studioSound.css";
 
 const tracks = [
-  { title: "Daybreak", src: "/music/daybreak.mp3" },
-  { title: "Prism", src: "/music/prism.mp3" },
-  { title: "Coastline", src: "/music/coastline.mp3" },
+  { title: "Daybreak", src: publicUrl("/music/daybreak.mp3") },
+  { title: "Prism", src: publicUrl("/music/prism.mp3") },
+  { title: "Coastline", src: publicUrl("/music/coastline.mp3") },
 ];
 
 const labels = {

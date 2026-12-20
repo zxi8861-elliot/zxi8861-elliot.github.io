@@ -1,8 +1,9 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
-import "@fontsource/anton/latin-400.css";
+import "@fontsource-variable/inter-tight/wght.css";
+import "@fontsource/barlow-condensed/latin-500.css";
 import "./styles/global.css";
 import { projects } from "./pages/HomePage";
-import { TapeHome } from "./pages/TapeHome";
+import { PaperGrid, TapeHome } from "./pages/TapeHome";
 import { TapeCase, TapeWorks } from "./pages/TapeWorks";
 import { StudioContactPage } from "./pages/StudioContactPage";
 import { StudioSound, useTapeAudio } from "./pages/StudioSound";
@@ -146,7 +147,7 @@ function useTapeRoute() {
   return { route, content };
 }
 
-function StudioHeader({ page }: { page: Route["page"] }) {
+function StudioHeader({ page, audio }: { page: Route["page"]; audio: ReturnType<typeof useTapeAudio> }) {
   const bar = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const sync = () => bar.current?.toggleAttribute("data-raised", window.scrollY > 8);
@@ -158,14 +159,14 @@ function StudioHeader({ page }: { page: Route["page"] }) {
   return (
     <header className="studio-bar" ref={bar}>
       <a className="studio-brand" href="#home" aria-label="HSIN 首页" aria-current={page === "home" ? "page" : undefined}>
-        <svg viewBox="0 0 40 26" aria-hidden="true" fill="currentColor">
-          <path fillRule="evenodd" d="M3 0H37Q40 0 40 3V23Q40 26 37 26H3Q0 26 0 23V3Q0 0 3 0M10 5a6 6 0 100 12 6 6 0 000-12M30 5a6 6 0 100 12 6 6 0 000-12M7 24h26l-2-4H9Z"/>
-          {[10, 30].map((x) => <g key={x} transform={`translate(${x} 11)`}>
-            <circle r="2.4"/><circle r="3.2" fill="none" stroke="currentColor" strokeWidth="2.6" strokeDasharray="1.68 1.67"/>
-          </g>)}
+        <svg viewBox="0 0 36 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.65">
+          <path d="M10 20a8 8 0 1 1 7.16-11.58l1.68 3.36A8 8 0 1 0 26 4H10" />
+          <path d="M26 4a8 8 0 1 1-7.16 11.58l-1.68-3.36A8 8 0 1 0 10 20h16" />
+          <circle cx="10" cy="12" r="2.4" /><circle cx="26" cy="12" r="2.4" />
         </svg>
         <span>HSIN</span>
       </a>
+      <StudioSound audio={audio} />
       <nav aria-label="主导航">
         <a href="#projects" aria-current={page === "projects" ? "page" : page === "case" ? "location" : undefined}>
           <span>A / 全部作品</span><sup>{projects.length}</sup>
@@ -182,11 +183,11 @@ export default function App() {
   const audio = useTapeAudio();
   return (
     <div className="tape-site" data-page={route.page}>
+      {route.page === "notes" && <PaperGrid />}
       <button className="studio-skip" onClick={() => content.current?.focus()}>跳至正文</button>
-      <StudioHeader page={route.page} />
-      {route.page === "home" && <StudioSound audio={audio} />}
+      <StudioHeader page={route.page} audio={audio} />
       <div className="studio-content" role={route.page === "home" ? "main" : undefined} ref={content} tabIndex={-1}>
-        {route.page === "home" && <TapeHome sound={audio.sound} onCue={audio.onCue} />}
+        {route.page === "home" && <TapeHome playing={audio.active} onPlay={audio.play} onPause={audio.pause} />}
         {route.page === "projects" && <TapeWorks />}
         {route.page === "case" && <TapeCase key={route.id} id={route.id} />}
         {route.page === "notes" && (

@@ -1,0 +1,130 @@
+/* Keep the same transport mounted in the header when leaving the stage. */
+.studio-sound {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  display: flex;
+  align-items: center;
+  width: var(--player-width);
+  min-height: 48px;
+  color: #12131c;
+  pointer-events: auto;
+  font: 400 13px/1.35 var(--hs-pixel);
+  white-space: nowrap;
+}
+[data-page="home"] .studio-sound {
+  position: fixed;
+  bottom: var(--studio-bottom);
+  left: var(--studio-gutter);
+}
+[data-page="home"] .studio-sound::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  z-index: -1;
+  border-radius: 10px;
+  border: 1px solid #fffffff0;
+  background: linear-gradient(130deg, #ffffffb3, #f1f5ff70 58%, #f9fbff98);
+  box-shadow: 0 0 0 1px #39466e33, 0 3px 8px -4px #21284538;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.studio-song {
+  flex: 1;
+  display: grid;
+  padding-inline: 12px 5px;
+  border-right: 1px solid #384b7133;
+}
+.studio-song small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #48536b;
+}
+[data-status="error"] .studio-song small { color: #913743; }
+.studio-level {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  height: 11px;
+}
+.studio-level i { width: 2px; height: 3px; background: currentColor; }
+.studio-level i:nth-child(even) { height: 6px; }
+.studio-level i:nth-child(3) { height: 9px; }
+[data-status="playing"] .studio-level { color: #284e9e; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-status="playing"] .studio-level i {
+    animation: studio-meter .48s steps(5) infinite alternate;
+    height: 10px;
+  }
+  .studio-level i:nth-child(2) { animation-delay: -.35s; }
+  .studio-level i:nth-child(3) { animation-delay: -.62s; }
+  .studio-level i:nth-child(4) { animation-delay: -.19s; }
+  .studio-level i:nth-child(5) { animation-delay: -.52s; }
+}
+@keyframes studio-meter {
+  0% { transform: scaleY(.25); }
+  55% { transform: scaleY(1); }
+  100% { transform: scaleY(.45); }
+}
+
+.studio-sound button {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  place-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  touch-action: manipulation;
+}
+.studio-sound button::before, .studio-sound svg { grid-area: 1 / 1; }
+.studio-sound button::before {
+  content: "";
+  width: 31px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.studio-sound svg { width: 15px; fill: currentColor; }
+.studio-sound .studio-play::before { background: var(--studio-ink); }
+.studio-sound .studio-play svg { width: 17px; color: white; }
+.studio-sound button:active { transform: translateY(1px); }
+@media (hover: hover) {
+  .studio-sound .studio-skip-track:hover::before { background: #384b7114; }
+  .studio-sound .studio-play:hover::before { background: var(--blue); }
+}
+@media (max-width: 359px) {
+  .studio-song { padding-inline: 8px 4px; font-size: 12px; }
+}
+
+/* In reading views reserve a place next to the wordmark. Narrow headers
+   always keep pause/resume in reach without a second floating bar. */
+.tape-site:not([data-page="home"]) .studio-sound { margin-inline: clamp(6px, 2vw, 32px) auto; }
+.tape-site:not([data-page="home"]) .studio-sound[data-status="idle"] { display: none; }
+@media (max-width: 680px) {
+  .tape-site:not([data-page="home"]) .studio-skip-track { display: none; }
+  .tape-site:not([data-page="home"]) .studio-sound { width: auto; }
+  .tape-site:not([data-page="home"]) .studio-song { border: 0; }
+}
+@media (max-width: 560px) {
+  .tape-site:not([data-page="home"]) .studio-song {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 445px) {
+  .tape-site:not([data-page="home"]) .studio-sound:not([data-status="idle"]) + nav { gap: 4px; }
+  .tape-site:not([data-page="home"]) .studio-sound:not([data-status="idle"]) + nav a::before,
+  .tape-site:not([data-page="home"]) .studio-sound:not([data-status="idle"]) + nav a::after { content: none; }
+  .tape-site:not([data-page="home"]) .studio-bar:has(.studio-sound:not([data-status="idle"])) .studio-brand svg {
+    display: none;
+  }
+}

@@ -31,7 +31,7 @@ const stamps: Record<string, string> = {
 
 export function Stamp({ id }: { id: string }) {
   return (
-    <svg className="tw-stamp" viewBox="-1 -1 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <svg className="tw-stamp" viewBox="-1 -1 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
       <path d={stamps[id]} />
     </svg>
   );
@@ -39,7 +39,7 @@ export function Stamp({ id }: { id: string }) {
 
 export function Arrow({ direction = "right" }: { direction?: "right" | "left" | "up" | "out" | "down" }) {
   return (
-    <svg className={"tw-arrow tw-arrow--" + direction} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <svg className={"tw-arrow tw-arrow--" + direction} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" aria-hidden="true">
       <path d="M2 12h19m-8-8 8 8-8 8" />
     </svg>
   );
@@ -47,10 +47,11 @@ export function Arrow({ direction = "right" }: { direction?: "right" | "left" | 
 
 export function ProjectName({ title }: { title: string }) {
   const [name, ...parts] = title.split(" / ");
-  // Size against the available column. Mixed Han/Anton names can vary 3× in width.
-  const units = (text: string) => Array.from(text).reduce((sum, c) => sum + (/\p{Script=Han}/u.test(c) ? 1 : 0.53), 0);
-  const width = units(name);
-  const cardWidth = width + units(title.slice(name.length)) * 0.63;
+  // Size against the available column. Mixed Han/Latin names can vary 3× in width.
+  const units = (text: string, latin: number) => Array.from(text).reduce((sum, c) => sum + (/\p{Script=Han}/u.test(c) ? 1 : latin), 0);
+  const width = units(name, .55);
+  // Departure Mono advances 7/11 em. Only the archive uses the smaller secondary line.
+  const cardWidth = units(name, 7 / 11) + units(title.slice(name.length), 7 / 11) * .53;
   return (
     <span className="tw-name" style={{ "--tw-units": Math.max(5.2, width), "--tw-card-units": Math.max(6, cardWidth) } as CSSProperties}>
       <span>{name}</span>{parts.length > 0 && <span className="tw-subname"> / {parts.join(" / ")}</span>}
@@ -84,8 +85,9 @@ export function Concept({ project }: { project: Project }) {
 
 // Cards use the original app triptychs. A blocked store image must never
 // turn the entire link into an empty rectangle.
-export function Preview({ project, compact }: { project: Project; compact: boolean }) {
+export function Preview({ project, compact, priority = false }: { project: Project; compact: boolean; priority?: boolean }) {
   const [failed, setFailed] = useState<string[]>([]);
+  const loading = priority ? "eager" : "lazy";
   const gallery = project.gallery;
   if (!gallery?.length) return <Concept project={project} />;
 
@@ -98,12 +100,12 @@ export function Preview({ project, compact }: { project: Project; compact: boole
     return (
       <div className={"tw-phones tw-phones--" + project.id}>
         {(compact ? strip.slice(0, 1) : strip).map(image => (
-          <img key={image.src} src={image.src} loading="lazy" decoding="async" alt="" onError={() => onFailure(image.src)} />
+          <img key={image.src} src={image.src} loading={loading} decoding="async" alt="" onError={() => onFailure(image.src)} />
         ))}
       </div>
     );
   }
   const image = project.id === "ai-design" && available.includes(gallery[1]) ? gallery[1] : available[0];
   if (!image) return <div className="tw-unavailable"><Stamp id={project.id} />{project.title}</div>;
-  return <img src={image.src} alt="" loading="lazy" decoding="async" onError={() => onFailure(image.src)} />;
+  return <img src={image.src} alt="" loading={loading} decoding="async" onError={() => onFailure(image.src)} />;
 }

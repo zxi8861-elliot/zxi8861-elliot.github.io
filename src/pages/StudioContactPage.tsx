@@ -2,15 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import LuckySnake from "../components/LuckySnake";
 import "../styles/studioContact.css";
 
-const contacts = [
-  { label: "姓名", value: "ZHANG XINYU" },
+const publicContacts = [
   { label: "EMAIL", value: "zxi8861@gmail.com", link: "mailto:zxi8861@gmail.com", action: "写邮件" },
   { label: "GITHUB", value: "zxi8861-elliot", link: "https://github.com/zxi8861-elliot", action: "打开 GitHub" },
-  { label: "手机号", value: "132-7335-5712", copy: "13273355712" },
-  { label: "微信号", value: "zhangxissr" },
-];
+] as const;
 
-async function copyValue(value: string) {
+type PublicContact = typeof publicContacts[number]["value"];
+
+async function copyValue(value: PublicContact) {
   try {
     await navigator.clipboard.writeText(value);
     return true;
@@ -62,7 +61,7 @@ export function StudioContactPage() {
   const timer = useRef<number>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  async function copy(value: string) {
+  async function copy(value: PublicContact) {
     const copied = await copyValue(value);
     window.clearTimeout(timer.current);
     setNotice(copied ? "复制成功" : "复制失败，请重试");
@@ -71,21 +70,21 @@ export function StudioContactPage() {
 
   return (
     <main className="studio-paper studio-contact">
-      <h1 aria-label="Let’s talk products.">
-        <svg className="studio-wide-title" viewBox="0 0 1200 148" aria-hidden="true">
-          <text x="0" y="143" textLength="1199" lengthAdjust="spacingAndGlyphs">LET’S TALK PRODUCTS.</text>
+      <h1>
+        <span>Let’s talk </span>
+        <svg viewBox="0 0 240 60" fill="none" aria-hidden="true" preserveAspectRatio="none">
+          {Array.from({ length: 7 }, (_, i) => (
+            <path key={i} d={`M0 30 C60 ${-42 + i * 9} 78 ${102 - i * 9} 135 30 S219 ${20 + i * 10} 240 30`} />
+          ))}
         </svg>
-        <svg className="studio-short-title" viewBox="0 0 600 278" aria-hidden="true">
-          <text x="0" y="132" textLength="573" lengthAdjust="spacingAndGlyphs">LET’S TALK</text>
-          <text x="20" y="272" textLength="580" lengthAdjust="spacingAndGlyphs">PRODUCTS.</text>
-        </svg>
+        <span>products.</span>
       </h1>
       <ul className="studio-contacts" aria-label="联系方式">
-        {contacts.map(contact => (
+        <li><div className="studio-detail studio-signature"><span>署名</span><strong>HSIN</strong></div></li>
+        {publicContacts.map(contact => (
           <li key={contact.label}>
-            <button type="button" aria-label={`复制${contact.label} ${contact.value}`}
-              onClick={() => copy(contact.copy ?? contact.value)}>
-              <i aria-hidden="true" />
+            <button type="button" className="studio-detail" aria-label={`复制${contact.label} ${contact.value}`}
+              onClick={() => copy(contact.value)}>
               <span>{contact.label}</span>
               <strong>{contact.value}</strong>
               <span className="studio-duplicate">
@@ -95,11 +94,13 @@ export function StudioContactPage() {
                 复制
               </span>
             </button>
-            {contact.link && <a href={contact.link} target={contact.action === "写邮件" ? undefined : "_blank"} rel="noreferrer">
+            <a href={contact.link} target={contact.label === "GITHUB" ? "_blank" : undefined} rel="noreferrer">
               {contact.action} <span aria-hidden="true">↗</span>
-            </a>}
+            </a>
           </li>
         ))}
+        <li><div className="studio-detail"><span>手机号</span><strong>1•• •••• ••••</strong></div></li>
+        <li><div className="studio-detail"><span>微信号</span><strong>••••••••</strong></div></li>
       </ul>
       <footer>
         <p>可以聊 AI 产品、创意实验与工作流实践，也欢迎作品集反馈。</p>

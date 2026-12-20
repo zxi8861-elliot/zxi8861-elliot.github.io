@@ -66,11 +66,7 @@ function NotesIndex() {
   return (
     <main className="studio-paper studio-notes">
       <header className="studio-notes-head">
-        <h1 aria-label="笔记 · 项目实战经验">
-          <svg viewBox="0 0 1000 184" aria-hidden="true">
-            <text x="0" y="177" textLength="994" lengthAdjust="spacingAndGlyphs">FIELD NOTES</text>
-          </svg>
-        </h1>
+        <h1 aria-label="笔记 · 项目实战经验">Field Notes</h1>
         <div className="studio-hub" aria-hidden="true"><i /><b>B</b></div>
       </header>
       <div className="studio-notes-count">

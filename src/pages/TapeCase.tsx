@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { Project } from "./HomePage";
 import { timelineProjects } from "./ProjectsPage";
-import { Arrow, caseLink, Concept, Credit, isPortrait, ProjectName, Stamp, type Still, Tags, track } from "./TapeCaseMedia";
-import { TapeCaseStory } from "./TapeCaseStory";
+import { Arrow, caseLink, isPortrait, ProjectName, Stamp, type Still, Tags, track } from "./TapeCaseMedia";
+import { CasePlacard, TapeCaseStory } from "./TapeCaseStory";
+import { FrameControls, TapeExhibition } from "./TapeExhibition";
+import "../styles/tapeExhibition.css";
 
 function ReturnLink() {
   const home = history.state?.tapeOrigin === "#home";
@@ -15,7 +17,7 @@ function ReturnLink() {
     }
   }
   return <a className="tw-back" href={home ? "#home" : "#projects"} onClick={back}>
-    <Arrow direction="left" />{home ? "首页精选" : "全部作品"}
+    <Arrow direction="left" />{home ? "首页作品" : "全部作品"}
   </a>;
 }
 
@@ -37,16 +39,6 @@ type ViewerProps = {
   index: number;
   change: (index: number) => void;
 };
-
-function FrameControls({ images, index, change }: ViewerProps) {
-  return (
-    <div className="tw-frames">
-      <button type="button" onClick={() => change(index - 1)} aria-label="上一张"><Arrow direction="left" /></button>
-      <span aria-live="polite">{track(index)} / {track(images.length - 1)}</span>
-      <button type="button" onClick={() => change(index + 1)} aria-label="下一张"><Arrow /></button>
-    </div>
-  );
-}
 
 function Lightbox({ images, index, change, close }: ViewerProps & { close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -99,39 +91,6 @@ function Lightbox({ images, index, change, close }: ViewerProps & { close: () =>
   );
 }
 
-function FilmStage({ project, images, index, change, open }: ViewerProps & { project: Project; open: (i: number) => void }) {
-  const image = images[index];
-  const portrait = isPortrait(project, index);
-  // The original slides are 16:9, wide app windows or 9:19.5 phone captures.
-  const ratio = portrait ? (project.id === "meeting-workflow" ? 9 / 16 : 9 / 19.5)
-    : image && /\/(ai-design|ai-ppt-lab|meeting-workflow-|ai-ppt-company\/01)/.test(image.src) ? 2.02 : 16 / 9;
-  return (
-    <div className="tw-stage" data-portrait={portrait} style={{ "--tw-ratio": ratio } as CSSProperties}>
-      {image ? <>
-        <div className="tw-projection" aria-hidden="true">
-          <img key={image.src} src={image.src} alt="" onError={event => { event.currentTarget.hidden = true; }} />
-        </div>
-        <div className="tw-film">
-          {[-1, 1].map(direction => {
-            const other = images[(index + direction + images.length) % images.length];
-            return (
-              <button type="button" key={direction} tabIndex={-1}
-                className={"tw-wing " + (direction === -1 ? "tw-wing--left" : "tw-wing--right")}
-                onClick={() => change(index + direction)} aria-label={other.label ?? other.alt}>
-                <img key={other.src} src={other.src} alt="" onError={event => { event.currentTarget.hidden = true; }} />
-              </button>
-            );
-          })}
-          <button type="button" className="tw-screen" aria-label={"放大查看" + (image.label ?? image.alt)} onClick={() => open(index)}>
-            <Frame image={image} key={image.src} />
-          </button>
-        </div>
-        <FrameControls images={images} index={index} change={change} />
-      </> : <div className="tw-film"><Concept project={project} /></div>}
-    </div>
-  );
-}
-
 function Gallery({ project, images, open }: { project: Project; images: Still[]; open: (i: number) => void }) {
   const gallery = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -167,8 +126,7 @@ export function TapeCase({ id }: { id: string }) {
   const position = timelineProjects.findIndex(p => p.id === id);
   const project = timelineProjects[position];
   const next = timelineProjects[(position + 1) % timelineProjects.length];
-  const story = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
+  const story = useRef<HTMLElement>(null);
   const [lightbox, setLightbox] = useState<number | null>(null);
   if (!project) return <main className="tw-case"><ReturnLink /></main>;
   const images = project.gallery ?? [];
@@ -179,32 +137,32 @@ export function TapeCase({ id }: { id: string }) {
   }
 
   return (
-    <main className="tw-case">
-      <div className="tw-hero">
+    <main className="tw-case te-case">
+      <div className="tw-hero te-hero">
         <nav aria-label="作品切换" className="tw-case-nav">
           <ReturnLink />
           <span><Stamp id={id} /> A{track(position)} / {timelineProjects.length}</span>
           <a href={caseLink(next)} aria-label={"下一件 " + next.title}>下一件 <Arrow /></a>
         </nav>
-        <FilmStage project={project} images={images} index={index} change={i => setIndex(wrap(i))} open={setLightbox} />
+        <TapeExhibition project={project} open={setLightbox} />
         <div className="tw-caption">
           <div className="tw-heading">
             <h1><ProjectName title={project.title} /></h1>
             <p>{project.short}</p>
           </div>
           <div className="tw-round">
-            {project.url ? <Visit project={project} /> : <button type="button" onClick={readStory}>项目复盘 <Arrow direction="down" /></button>}
+            <button type="button" onClick={readStory}>项目复盘 <Arrow direction="down" /></button>
           </div>
           <div className="tw-attributes">
-            <Credit project={project} />
             <Tags project={project} />
-            {project.url
-              ? <button type="button" onClick={readStory}>项目复盘 <Arrow direction="down" /></button>
-              : <span>项目链接暂未公开</span>}
+            {project.url ? <Visit project={project} /> : <span>项目链接暂未公开</span>}
           </div>
         </div>
       </div>
-      <div className="tw-reading" ref={story} tabIndex={-1}>
+      <section className="te-placard" ref={story} tabIndex={-1} aria-label="项目复盘">
+        <CasePlacard project={project} />
+      </section>
+      <div className="tw-reading">
         <TapeCaseStory project={project} />
         {images.length > 0 && <Gallery project={project} images={images} open={setLightbox} />}
       </div>

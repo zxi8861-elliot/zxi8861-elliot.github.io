@@ -170,16 +170,16 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "avora", title: "声映 Avora", short: "从 AI 写歌到个性化音乐 MV，设计完整创作与视频生成链路",
+    id: "avora", title: "AVORA", short: "从 AI 写歌到个性化音乐 MV，设计完整创作与视频生成链路",
     category: "Work", source: "company", period: "2026", status: "工作项目", role: "产品负责人 / App 0 到 1（PRD、AI 辅助 UI、创作素材供给与音乐 MV 生成工作流）",
     result: "完成 AI 写歌与个性化音乐 MV 创作链路；与算法协同将视频生成 RTF 从 42 降至约 8", url: "https://apps.apple.com/cn/app/%E5%A3%B0%E6%98%A0-ai%E5%86%99%E6%AD%8C-ai%E9%9F%B3%E4%B9%90mv%E5%88%9B%E4%BD%9C-ai%E4%BD%9C%E6%9B%B2-%E5%8E%9F%E5%88%9B%E7%BC%96%E6%9B%B2%E4%BC%B4%E5%A5%8F/id6780820901",
     tags: ["AI写歌", "AI音乐MV"],
     gallery: [
-      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d7/7f/84/d77f84aa-349e-bbb3-0c2b-f9a75c5f8bf4/1242_2688_U2014_U201401.png/1242x2688bb.jpg", alt: "声映 Avora 应用商店产品介绍截图", label: "01 / 声映 Avora 产品入口" },
-      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/82/aa/91/82aa9119-be32-7407-731c-86d5969c8c60/1242_2688_U2014_U201402.png/1242x2688bb.jpg", alt: "声映 Avora AI 音乐创作截图", label: "02 / AI 音乐创作" },
-      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3f/ec/8a/3fec8a50-d176-8d9a-f217-547879f8a6cf/1242_2688_U2014_U201403.png/1242x2688bb.jpg", alt: "声映 Avora AI 写歌功能截图", label: "03 / AI 写歌" },
-      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/32/a2/87/32a28738-a0fe-7ba1-15b3-f1f672a07c36/1242_2688_U2014_U201404.png/1242x2688bb.jpg", alt: "声映 Avora 音乐 MV 生成功能截图", label: "04 / AI 音乐 MV" },
-      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/13/a8/59/13a85963-2125-35d9-3442-9a94680be77b/1242_2688_U2014_U201405.png/1242x2688bb.jpg", alt: "声映 Avora 创作结果截图", label: "05 / 创作与结果预览" },
+      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d7/7f/84/d77f84aa-349e-bbb3-0c2b-f9a75c5f8bf4/1242_2688_U2014_U201401.png/1242x2688bb.jpg", alt: "AVORA 应用商店产品介绍截图", label: "01 / AVORA 产品入口" },
+      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/82/aa/91/82aa9119-be32-7407-731c-86d5969c8c60/1242_2688_U2014_U201402.png/1242x2688bb.jpg", alt: "AVORA AI 音乐创作截图", label: "02 / AI 音乐创作" },
+      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3f/ec/8a/3fec8a50-d176-8d9a-f217-547879f8a6cf/1242_2688_U2014_U201403.png/1242x2688bb.jpg", alt: "AVORA AI 写歌功能截图", label: "03 / AI 写歌" },
+      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/32/a2/87/32a28738-a0fe-7ba1-15b3-f1f672a07c36/1242_2688_U2014_U201404.png/1242x2688bb.jpg", alt: "AVORA 音乐 MV 生成功能截图", label: "04 / AI 音乐 MV" },
+      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/13/a8/59/13a85963-2125-35d9-3442-9a94680be77b/1242_2688_U2014_U201405.png/1242x2688bb.jpg", alt: "AVORA 创作结果截图", label: "05 / 创作与结果预览" },
     ],
     sections: [
       { label: "项目背景｜让用户做出值得分享的作品", cards: [
@@ -217,7 +217,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "meeting-workflow", title: "倾耳 / AI 会议记录产品", short: "把会议录音整理成共识、行动项，并延展为 PPT、信息图与 H5",
+    id: "meeting-workflow", title: "CoHear / AI 会议记录产品", short: "把会议录音整理成共识、行动项，并延展为 PPT、信息图与 H5",
     category: "Work", source: "company", period: "2026", status: "工作项目", role: "Skill 生成链路与模板体系 / 后台推荐、审核与分发",
     result: "搭建多产物 Skill 工作流及模板管理、推荐与审核分发后台",
     url: "https://apps.apple.com/cn/app/%E5%80%BE%E8%80%B3-ai%E4%BC%9A%E8%AE%AE%E7%BA%AA%E8%A6%81%E7%A5%9E%E5%99%A8-%E4%BC%9A%E8%AE%AE%E8%AE%B0%E5%BD%95%E5%8A%A9%E6%89%8B-%E5%BD%95%E9%9F%B3%E8%BD%AC%E6%96%87%E5%AD%97%E6%80%BB%E7%BB%93/id6759899164",
@@ -225,14 +225,14 @@ export const projects: Project[] = [
     gallery: [
       { src: "/images/portfolio/meeting-workflow-template-library-redacted.png", alt: "PPT 生产模板库后台截图，已遮挡账户名和模板 ID", label: "01 / PPT 生产模板库" },
       { src: "/images/portfolio/meeting-workflow-explore-management-redacted.png", alt: "探索页资源管理后台截图，已遮挡账户名、资源 ID 和入库时间", label: "02 / 探索页资源管理" },
-      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/63/bd/c6/63bdc6b0-e25e-52ce-da3c-ef28d0da5ceb/1-_U5f55_U97f3_U5b9e_U65f6_U8f6c_U6587_U5b57-_U6d45_U8272AI-_U539f_U5c3a_U5bf8.png/1242x2208bb.jpg", alt: "倾耳应用录音实时转写截图", label: "03 / 录音与实时转写" },
-      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/03/42/e5/0342e530-5026-9b23-2398-002d0e2ac19b/68AEBA2A-EE2D-4D56-BFE1-94A977C072FF.png/1242x2208bb.jpg", alt: "倾耳应用会议内容处理截图", label: "04 / 会议内容处理" },
-      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c0/22/40/c02240c6-520a-6752-9a88-80d6580d3946/3.png/1242x2208bb.jpg", alt: "倾耳应用 AI 会议纪要截图", label: "05 / AI 会议纪要" },
-      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/50/99/b7/5099b7a6-29df-c939-502f-de859bcfc276/4.png/1242x2208bb.jpg", alt: "倾耳应用会议总结截图", label: "06 / 会议总结" },
-      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/52/d9/80/52d9802e-2a35-03f6-de9c-6c1d07914e7a/5.png/1242x2208bb.jpg", alt: "倾耳应用会议内容导出截图", label: "07 / 内容导出" },
+      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/63/bd/c6/63bdc6b0-e25e-52ce-da3c-ef28d0da5ceb/1-_U5f55_U97f3_U5b9e_U65f6_U8f6c_U6587_U5b57-_U6d45_U8272AI-_U539f_U5c3a_U5bf8.png/1242x2208bb.jpg", alt: "CoHear 应用录音实时转写截图", label: "03 / 录音与实时转写" },
+      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/03/42/e5/0342e530-5026-9b23-2398-002d0e2ac19b/68AEBA2A-EE2D-4D56-BFE1-94A977C072FF.png/1242x2208bb.jpg", alt: "CoHear 应用会议内容处理截图", label: "04 / 会议内容处理" },
+      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c0/22/40/c02240c6-520a-6752-9a88-80d6580d3946/3.png/1242x2208bb.jpg", alt: "CoHear 应用 AI 会议纪要截图", label: "05 / AI 会议纪要" },
+      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/50/99/b7/5099b7a6-29df-c939-502f-de859bcfc276/4.png/1242x2208bb.jpg", alt: "CoHear 应用会议总结截图", label: "06 / 会议总结" },
+      { src: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/52/d9/80/52d9802e-2a35-03f6-de9c-6c1d07914e7a/5.png/1242x2208bb.jpg", alt: "CoHear 应用会议内容导出截图", label: "07 / 内容导出" },
     ],
     sections: [
-      { label: "项目概览", text: "办公人群每周要处理大量会议。只靠手写记录或基础录音转写，会后仍要重新判断哪些已经确定、哪些仍有分歧、谁要跟进以及何时完成。倾耳将会议录音整理为可继续使用的结构化内容，并按不同场景生成 H5、PPT、信息图等产物；这些产物需要匹配不同的行业与表达方式，因此还需要一套能持续生成、管理和复用模板的工作流。" },
+      { label: "项目概览", text: "办公人群每周要处理大量会议。只靠手写记录或基础录音转写，会后仍要重新判断哪些已经确定、哪些仍有分歧、谁要跟进以及何时完成。CoHear 将会议录音整理为可继续使用的结构化内容，并按不同场景生成 H5、PPT、信息图等产物；这些产物需要匹配不同的行业与表达方式，因此还需要一套能持续生成、管理和复用模板的工作流。" },
       { label: "本人负责范围", text: "我的工作分为两部分：", cards: [
         { title: "01｜设计产物生成 Skill 与行业模板", text: "PPT、信息图和 H5 都需要适配具体行业与使用场景的模板。我负责设计对应的 Skill 生成链路，让会议内容能依据产物类型、行业特点和视觉要求，生成可用的模板与内容表达。" },
         { title: "02｜用 AI 搭建内部模板管理后台", text: "我借助 AI 搭建模板管理、审核与排序后台，梳理模板上传、标签维护、推荐和分发流程；开发提供接口并协助联调上线，同时审核我提交的模板内容后发布。" },
@@ -490,7 +490,7 @@ export function HomePage() {
       <main className={`portfolio-shell${view.mode === "Notes" ? " notes-layout" : ""}`}>
         <aside className="nav-rail">
           <div className="brand-block">
-            <button className="brand-mark cursor-target" onClick={() => changeMode("Work")}>Hsin</button>
+            <button className="brand-mark cursor-target" onClick={() => changeMode("Work")}>HSIN</button>
             <span className="brand-year">AI PM / PORTFOLIO 2026</span>
           </div>
           <nav className="nav-links" aria-label="主导航">
@@ -584,7 +584,7 @@ export function HomePage() {
               </div>
             ) : <Contact />}
           </div>
-          <div className="status-bar"><span>ZHANG XINYU / {view.mode.toUpperCase()}</span><span>{view.detail ? "案例档案" : labels[view.mode]}</span></div>
+          <div className="status-bar"><span>HSIN / {view.mode.toUpperCase()}</span><span>{view.detail ? "案例档案" : labels[view.mode]}</span></div>
         </section>
 
         {view.mode === "Notes" ? <section className="preview-panel notes-preview-panel">
@@ -670,11 +670,11 @@ export function Contact() {
     <div className="mode-panel"><span className="eyebrow">CONTACT / 04</span><Headline text="Let’s talk products." />
       <p>可以聊 AI 产品、创意实验与工作流实践，也欢迎作品集反馈。</p>
       <div className="contact-directory">
-        <div className="contact-row"><button className="contact-copy cursor-target" onClick={() => copy("ZHANG XINYU")}><span>姓名</span><strong>ZHANG XINYU</strong><span>复制 →</span></button></div>
+        <div className="contact-row"><span>署名</span><strong>HSIN</strong></div>
         <div className="contact-row"><button className="contact-copy cursor-target" onClick={() => copy("zxi8861@gmail.com")}><span>EMAIL</span><strong>zxi8861@gmail.com</strong><span>复制 →</span></button><a href="mailto:zxi8861@gmail.com" aria-label="写邮件">写邮件 ↗</a></div>
         <div className="contact-row"><button className="contact-copy cursor-target" onClick={() => copy("zxi8861-elliot")}><span>GITHUB</span><strong>zxi8861-elliot</strong><span>复制 →</span></button><a href="https://github.com/zxi8861-elliot" target="_blank" rel="noreferrer" aria-label="打开 GitHub">打开 ↗</a></div>
-        <div className="contact-row"><button className="contact-copy cursor-target" onClick={() => copy("13273355712")}><span>手机号</span><strong>132-7335-5712</strong><span>复制 →</span></button></div>
-        <div className="contact-row"><button className="contact-copy cursor-target" onClick={() => copy("zhangxissr")}><span>微信号</span><strong>zhangxissr</strong><span>复制 →</span></button></div>
+        <div className="contact-row"><span>手机号</span><strong>1•• •••• ••••</strong></div>
+        <div className="contact-row"><span>微信号</span><strong>••••••••</strong></div>
       </div>
       {notice ? <div className="system-toast" role="status" aria-live="polite"><span aria-hidden="true">✓</span>{notice}</div> : null}
     </div>

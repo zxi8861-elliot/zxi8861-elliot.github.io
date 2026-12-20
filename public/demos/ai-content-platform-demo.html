@@ -162,7 +162,7 @@
             </aside>
             <div class="workflow-detail">
               <div class="workflow-detail-head"><div><div class="workflow-eyebrow">当前工作流 <span id="workflowVersion">版本 V3.2</span></div><h2 id="workflowName">内部素材批量生产</h2><p id="workflowDescription">设计需求进入中台后，自动完成生成、质检、人工快筛、入库与多平台分发。</p></div><button class="btn" data-toast="工作流编辑器已进入编辑状态">编辑基本信息</button></div>
-              <div class="workflow-meta"><div><small>触发方式</small><b id="workflowTrigger">需求审核通过后自动触发</b></div><div><small>运行范围</small><b id="workflowScope">内部设计需求池</b></div><div><small>失败策略</small><b id="workflowFailure">节点重试 2 次，超限进入异常队列</b></div><div><small>最近发布</small><b id="workflowPublished">2025/06/16 18:40 · 张新宇</b></div></div>
+              <div class="workflow-meta"><div><small>触发方式</small><b id="workflowTrigger">需求审核通过后自动触发</b></div><div><small>运行范围</small><b id="workflowScope">内部设计需求池</b></div><div><small>失败策略</small><b id="workflowFailure">节点重试 2 次，超限进入异常队列</b></div><div><small>最近发布</small><b id="workflowPublished">2025/06/16 18:40 · HSIN</b></div></div>
               <div class="workflow-canvas-head"><b>执行链路</b><span>点击节点查看该环节的配置</span><div class="canvas-tools"><button class="btn compact" data-toast="流程视图已适配至画布">适应画布</button><button class="btn compact" data-toast="节点配置面板已展开">配置面板</button></div></div>
               <div class="workflow-canvas"><div class="workflow-nodes">
                 <button class="workflow-node active" data-node="需求解析" data-owner="中台规则引擎" data-detail="提取用途、风格、画幅、内容限制与目标平台；必填项缺失时退回需求方补充。" data-rule="解析模板：设计素材需求 V2 · 超时 30 秒"><span class="node-index">01</span><iconify-icon icon="ant-design:file-search-outlined"></iconify-icon><b>需求解析</b><small>结构化需求字段</small></button><span class="node-link"><i></i><iconify-icon icon="ant-design:right-outlined"></iconify-icon></span>
@@ -325,7 +325,7 @@
   });
 
   const workflowConfigs={
-    internal:{version:'版本 V3.2',name:'内部素材批量生产',description:'设计需求进入中台后，自动完成生成、质检、人工快筛、入库与多平台分发。',trigger:'需求审核通过后自动触发',scope:'内部设计需求池',failure:'节点重试 2 次，超限进入异常队列',published:'2025/06/16 18:40 · 张新宇'},
+    internal:{version:'版本 V3.2',name:'内部素材批量生产',description:'设计需求进入中台后，自动完成生成、质检、人工快筛、入库与多平台分发。',trigger:'需求审核通过后自动触发',scope:'内部设计需求池',failure:'节点重试 2 次，超限进入异常队列',published:'2025/06/16 18:40 · HSIN'},
     consumer:{version:'版本 V2.1',name:'C 端 AI 生图任务',description:'用户提交生成指令后，按选择模型创建任务，保留结果、编辑与再次生成记录。',trigger:'用户点击“立即生成”',scope:'网站 / APP 生图入口',failure:'展示失败原因，支持用户调整后重试',published:'2025/06/12 14:20 · 产品运营'},
     retry:{version:'草稿 V1.5',name:'异常素材回流',description:'承接 AI 质检不通过、人工驳回或平台同步失败的素材，按失败原因回到对应节点。',trigger:'质检驳回 / 人工退回 / 分发失败',scope:'生成任务与素材分发链路',failure:'保留原任务上下文，超限转人工处理',published:'草稿 · 最近编辑 2025/06/18'}
   };

@@ -1,4 +1,6 @@
 import { memo, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { timelineProjects } from "./ProjectsPage";
+import { createRibbonGlass } from "./ribbonGlass";
 
 type Three = typeof import("three");
 type Knot = [x: number, y: number, depth: number, roll: number];
@@ -6,62 +8,75 @@ type Knot = [x: number, y: number, depth: number, roll: number];
 // Control cage in screen percentages, depth in hundredths of the short side.
 // Keep the turns unwrapped in degrees so the same face travels through a cut.
 const poses: Knot[][] = [
-  // Leader coming out of the cassette
+  // Leader rising from the left, with a slack fold just below the reel.
   [
-    [-12, 70, -18, 95], [0, 55, -17, 47], [13, 56, -14, 1], [29, 69, -10, -47],
-    [23, 82, -2, -64], [8, 84, 5, -96], [11, 69, 10, -125], [34, 63, 4, -211],
-    [50, 54, -10, -299],
-    [61, 46, -7, -407], [67, 31, 6, -480], [75, 19, 11, -537], [85, 17, 5, -585],
-    [92, 24, -7, -645], [93, 37, -13, -718], [99, 43, -3, -766], [112, 36, 6, -803],
+    [-40, 86, -12, 32], [-3, 43, -12, 23], [12, 43, -8, -13], [27, 67, -6, -34],
+    [23, 81, 2, -46], [6, 82, 7, -126], [13, 62, 10, -174], [30, 55, 5, -199],
+    [50, 49, -7, -241],
+    [65, 46, -9, -302], [72, 38, -5, -345], [78, 20, 5, -372], [88, 16, 10, -396],
+    [92, 32, 12, -362], [98, 44, 4, -467], [109, 46, -4, -551], [140, 0, -8, -563],
   ],
-  // Heara — an inclined orbit, with the return above the far arc
+  // The same strip now feeds up through the cylinder, orbiting the centre.
   [
-    [-12, 86, -16, 30], [8, 74, -12, -20], [32, 55, -11, -77], [61, 61, -7, -153],
-    [85, 51, 1, -196], [99, 30, 7, -236], [89, 15, 1, -312], [69, 14, -10, -341],
-    [49, 21, -17, -369],
-    [27, 34, -11, -406], [8, 51, -2, -471], [2, 70, 9, -527], [22, 83, 14, -563],
-    [45, 79, 8, -594], [66, 60, 3, -672], [87, 28, -7, -718], [113, 13, -12, -753],
+    [24, 146, -10, 54], [21, 105, -8, 17], [27, 84, -6, -11], [49, 76, -3, -37],
+    [69, 70, 4, -114], [70, 61, 10, -159], [61, 55, 9, -188], [44, 52, 3, -229],
+    [32, 45, -5, -263],
+    [31, 33, -11, -298], [39, 19, -13, -351], [57, 17, -7, -377], [69, 25, 3, -415],
+    [73, 14, 6, -479], [65, 5, 4, -511], [56, -7, 0, -535], [55, -52, -7, -565],
   ],
-  // Avora — a low attack, then progressively higher peaks
+  // A travelling wave with alternating crests above and below the label.
   [
-    [-12, 64, -11, 55], [0, 52, -5, 15], [6, 32, 3, -54], [11, 35, 10, -106],
-    [16, 95, 0, -206], [23, 68, -7, -185], [28, -7, -9, -231], [36, 50, 6, -321],
-    [49, 67, 9, -378],
-    [62, 55, -4, -419], [69, -4, -10, -473], [75, 32, -7, -521], [79, 96, 4, -602],
-    [85, 66, 12, -653], [92, 18, 3, -724], [98, 44, -8, -757], [112, 56, -9, -779],
+    [35, 148, -8, 82], [61, 106, -7, 42], [68, 92, 0, 16], [62, 76, 5, -31],
+    [38, 73, 8, -80], [29, 66, 7, -125], [31, 54, 2, -160], [46, 49, -4, -211],
+    [62, 45, -8, -259],
+    [73, 37, -9, -307], [70, 27, -6, -343], [58, 23, 5, -386], [40, 26, 9, -437],
+    [32, 16, 14, -481], [37, 5, 10, -508], [50, -9, 2, -535], [62, -49, -5, -559],
   ],
-  // Three folded leaves
+  // A loose pleat on the return.
   [
-    [-12, 28, -4, 65], [3, 15, 4, -9], [10, 15, 10, -60], [11, 17, 13, -121],
-    [21, 76, -8, -159], [23, 80, -11, -236], [27, 80, -13, -302], [42, 24, 2, -343],
-    [47, 15, 12, -400],
-    [50, 16, 10, -480], [66, 75, -10, -529], [69, 77, -14, -576], [73, 77, -10, -674],
-    [87, 20, 8, -700], [89, 16, 11, -768], [92, 19, 7, -806], [112, 47, -15, -849],
+    [60, 145, -9, 42], [70, 104, -8, 11], [70, 83, -5, -26], [48, 73, 0, -57],
+    [33, 87, 8, -105], [29, 77, 12, -164], [36, 66, 6, -201], [49, 54, -2, -236],
+    [61, 44, -7, -273],
+    [66, 28, -11, -315], [61, 18, -9, -344], [44, 18, -2, -359], [36, 31, 5, -395],
+    [30, 27, 11, -443], [34, 9, 12, -494], [43, -9, 6, -529], [47, -48, -6, -585],
   ],
-  // A winding road receding into the distance
+  // The road opens out below the ring and recedes into the upper bend.
   [
-    [-12, 91, 34, -14], [5, 76, 29, -28], [28, 72, 23, -42], [58, 78, 19, -65],
-    [86, 78, 13, -96], [103, 63, 9, -141], [77, 52, 5, -168], [49, 56, -2, -222],
-    [24, 55, -4, -269],
-    [1, 43, -7, -297], [15, 24, -9, -355], [41, 33, -12, -386], [69, 38, -15, -444],
-    [76, 27, -18, -516], [52, 12, -22, -574], [91, 20, -24, -687], [112, 13, -25, -728],
+    [15, 150, 14, 35], [18, 105, 12, 12], [31, 78, 9, -42], [53, 76, 6, -76],
+    [76, 81, 2, -127], [82, 69, 0, -168], [72, 59, -2, -198], [49, 57, -5, -235],
+    [27, 48, -8, -277],
+    [22, 36, -10, -310], [32, 28, -12, -341], [56, 29, -13, -393], [65, 20, -16, -457],
+    [60, 10, -16, -492], [48, 6, -18, -530], [43, -8, -19, -559], [65, -47, -20, -585],
   ],
-  // Tail curling away from the centre
+  // Unspool around the closing links.
   [
-    [-12, 36, -8, 70], [3, 24, 1, 28], [12, 18, 7, -7], [14, 25, 13, -55],
-    [7, 49, 10, -120], [4, 68, -2, -173], [11, 81, -14, -250], [26, 74, -9, -318],
-    [50, 75, -8, -367],
-    [74, 76, -13, -420], [91, 71, -14, -488], [96, 54, -1, -529], [86, 27, 10, -582],
-    [87, 17, 14, -630], [94, 15, 6, -697], [97, 23, -9, -748], [112, 38, -17, -786],
+    [-35, 105, -9, 65], [-2, 68, -7, 14], [6, 33, -4, -6], [17, 21, 0, -55],
+    [21, 33, 7, -105], [8, 58, 10, -136], [13, 75, 11, -192], [28, 75, 4, -220],
+    [50, 73, -6, -256],
+    [72, 78, -11, -287], [88, 66, -9, -333], [91, 42, -3, -375], [81, 21, 8, -421],
+    [83, 13, 12, -462], [91, 11, 9, -493], [106, 25, 2, -540], [148, -21, -7, -570],
   ],
 ];
 
 const spanCount = poses[0].length - 1;
-const stepsPerSpan = 28;
+const stepsPerSpan = 24;
 const segments = spanCount * stepsPerSpan;
 const lastPose = poses.length - 1;
+const ringCount = timelineProjects.length;
+const intervals = ringCount + 1;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
+const smooth = (x: number) => x * x * (3 - 2 * x);
+
+// The first and last cuts each get a full transition. Between them, traverse
+// the middle curves forward, back and forward. The spline blend eases to a
+// stop at each reversal, while the roll keeps travelling with the playhead.
+function poseAt(cut: number) {
+  if (cut <= 1) return cut;
+  if (cut >= ringCount) return lastPose - (intervals - cut);
+  const pass = 3 * (cut - 1) / (ringCount - 1);
+  return 1 + (lastPose - 2) * (1 - Math.abs(pass % 2 - 1));
+}
 
 // Sample the uniform cubic B-splines just once. The two offscreen handles
 // on each end let us interpolate the tangents as well as the positions.
@@ -83,44 +98,89 @@ function sample(knots: Knot[]) {
 }
 
 const curves = poses.map((knots) => sample([knots[0], ...knots, knots[knots.length - 1]]));
-const widths = [1, 0.68, 0.7, 0.92, 0.77, 0.86];
+const widths = [1, 1.25, 1.2, 1.26, 1.25, 0.8];
+type Section = readonly [across: number, rise: number][];
+
+// A compact, smooth bulge with a flat join at both ends.
+const lobe = (s: number) => Math.max(0, 1 - s * s) ** 3;
 
 function makeStrip() {
-  const spine = new Float32Array((segments + 1) * 4);
+  const spine = new Float32Array((segments + 1) * 5);
 
   return (
-    positions: Float32Array, crossSection: number[], w: number, h: number,
-    progress: number, time = 0, tension = 0,
+    positions: Float32Array, section: Section, w: number, h: number,
+    progress: number, time = 0, tension = 0, optics?: Float32Array,
   ) => {
-    const frame = clamp(progress) * lastPose;
+    const cut = clamp(progress) * intervals;
+    const frame = poseAt(cut);
     const key = Math.min(Math.floor(frame), lastPose - 1);
     const t = frame - key;
-    const blend = t * t * (3 - 2 * t);
+    const blend = smooth(t);
+    // Feed the slack sideways while the winding reverses, so opposing
+    // S-curves don't collapse down the centre of the transparent ring.
+    const feed = Math.sin(Math.PI * blend) * (key === 1 ? 1 : key === 3 ? -1 : 0);
+    const pull = Math.abs(feed) * (2 - Math.abs(feed));
     const a = curves[key];
     const b = curves[key + 1];
-    const unit = Math.min(w, h) / 100;
-    const radius = 5 * unit * mix(widths[key], widths[key + 1], blend);
+    const unit = Math.max(1, Math.min(w, h)) / 100;
+    const opening = key === 0 ? 1 - blend : 0;
+    const unwind = key === 0 ? Math.sin(Math.PI * blend) : 0;
+    const portrait = clamp((1.14 - w / h) * 1.7) * opening;
+    const radius = (3.42 + 0.56 * portrait) * unit * mix(widths[key], widths[key + 1], blend);
     const vertical = Math.min(h, h * 0.89 + 0.14 * w) / 100;
+    const turn = Math.sin(Math.PI * cut);
+    const driftPhase = (cut - 1 + opening) * 0.62;
     for (let i = 0; i <= segments; i++) {
+      const p = i * 5;
       const offset = i * 4;
+      const s = i / stepsPerSpan;
       const phase = i / segments * Math.PI;
-      const sway = Math.sin(phase * 5 - time * 0.74);
-      const flutter = Math.sin(phase * 9 + time * 1.09);
-      spine[offset] = (mix(a[offset], b[offset], blend) - 50) * w / 100;
-      spine[offset + 1] = (50 - mix(a[offset + 1], b[offset + 1], blend)) * vertical +
-        unit * (sway * 0.65 + flutter * (0.16 + tension * 2.4));
-      spine[offset + 2] = unit * (mix(a[offset + 2], b[offset + 2], blend) + flutter * 0.75);
-      spine[offset + 3] = mix(a[offset + 3], b[offset + 3], blend) * Math.PI / 180 +
-        flutter * 0.052 + sway * (0.096 + tension * 0.28);
+      // A swell travels out from each reel. Depth and roll lag the lift,
+      // so a loose end keeps turning after the crest has passed through it.
+      const distance = Math.abs(s - spanCount / 2);
+      const slack = 1 - lobe(distance / 4);
+      const wave = distance * 1.24 - time * 0.78 + driftPhase;
+      const wake = Math.sin(distance * 2.32 - time * 1.13 + 0.6);
+      const drift = Math.sin(wave - 0.94);
+      const surge = tension * Math.sin(phase * 7 - time * 1.45);
+      // Open up the bends on tall screens before they pinch at the crest.
+      const leftArch = lobe((s - 1.67) / 1.84) * portrait;
+      const rightArch = lobe((s - 11.65) / 1.85) * portrait;
+      const widen = leftArch * (s - 1.67) * 0.094 + rightArch * (s - 11.65) * 0.062;
+      // On the first turn the two ends reverse direction. Carry the loop
+      // down and the free end out in an arc instead of folding them in place.
+      const release = 1 - lobe(Math.max(0, s - 11.6) / 4.25);
+      const lead = unwind * (0.28 * release + 0.116 * lobe((s - 6) / 4));
+      const lift = unwind * (0.205 * release - 0.27 * lobe((s - 4.3) / 4));
+      spine[p] = (mix(a[offset], b[offset], blend) - 50 + feed * 13 * Math.sin(phase * 3.65 - 0.6)) * w / 100 +
+        w * (widen + lead) + unit * slack * (1.03 * drift + 0.33 * wake);
+      spine[p + 1] = mix(
+        50 - mix(a[offset + 1], b[offset + 1], blend), 126 * (i / segments - 0.5), pull,
+      ) * vertical + h * (lift + portrait * 0.16 * lobe((s - 1.81) / 2.3) - 0.035 * rightArch) +
+        unit * slack * (1.78 * Math.sin(wave) + 0.49 * wake + 2.85 * surge);
+      spine[p + 2] = unit * (mix(a[offset + 2], b[offset + 2], blend) +
+        slack * (2.65 * drift + 0.75 * wake + surge * 2.5));
+      spine[p + 3] = mix(a[offset + 3], b[offset + 3], blend) * Math.PI / 180 -
+        Math.PI * cut + turn * 0.87 * Math.cos(phase * 3.4 - 0.62) +
+        slack * (0.29 * Math.sin(wave - 1.62) + 0.11 * wake + 0.48 * surge);
+      // Broader lenses on the two passes over the H and either side of
+      // the high fold over the N. Keep the connecting runs thin.
+      const u = s + 0.12 * drift;
+      spine[p + 4] = (0.45 + opening * 0.55) * (
+        lobe((u - 1.85) / 1.13) + lobe((u - 6.68) / 1.13) +
+        lobe((u - 10.45) / 1.26) + 0.86 * lobe((u - 13) / 1.14)
+      );
     }
 
-    // Rotate a slightly cambered foil cross-section around the true 3D tangent.
+    // Sweep a closed, flattened section around the 3D tangent. Both faces
+    // and the narrow side are part of the same uninterrupted surface.
     let cursor = 0;
+    let optical = 0;
     for (let i = 0; i <= segments; i++) {
-      const p = i * 4;
+      const p = i * 5;
       // The chord over six samples either side keeps the roll stable at a crease.
-      const l = Math.max(0, i - 6) * 4;
-      const r = Math.min(segments, i + 6) * 4;
+      const l = Math.max(0, i - 6) * 5;
+      const r = Math.min(segments, i + 6) * 5;
       const dx = spine[r] - spine[l];
       const dy = spine[r + 1] - spine[l + 1];
       const dz = spine[r + 2] - spine[l + 2];
@@ -128,7 +188,8 @@ function makeStrip() {
       const length = Math.sqrt(xy * xy + dz * dz);
       const cos = Math.cos(spine[p + 3]);
       const sin = Math.sin(spine[p + 3]);
-      const width = radius * (1 + spine[p + 2] / unit * 0.014);
+      const swell = spine[p + 4];
+      const width = radius * (1 + spine[p + 2] / unit * 0.013) * (1 + 0.66 * swell);
       // Ease the inner edge around a tight turn before it folds through itself.
       const ax = spine[p] - spine[l];
       const ay = spine[p + 1] - spine[l + 1];
@@ -137,10 +198,20 @@ function makeStrip() {
       const cross = ax * by - ay * bx;
       const curvatureSquared = 4 * cross * cross / ((ax * ax + ay * ay) * (bx * bx + by * by) * xy * xy + 1e-6);
       const half = width / Math.sqrt(1 + width * width * curvatureSquared);
-      for (const v of crossSection) {
-        const crown = 0.043 * (1 - v * v);
-        const side = half * (v * cos - crown * sin);
-        const lift = half * (v * sin + crown * cos);
+      const aspect = 0.125 + 0.31 * swell + 0.10 * Math.abs(sin);
+      // The print only needs the projected silhouette, including edge-on turns.
+      const extent = optics ? 0 : Math.hypot(cos, aspect * sin);
+      for (let j = 0; j < section.length; j++) {
+        const v = section[j][0];
+        const crown = aspect * section[j][1];
+        const side = half * (optics ? v * cos - crown * sin : v * extent);
+        const lift = optics ? half * (v * sin + crown * cos) : 0;
+        if (optics) {
+          optics[optical++] = half;
+          optics[optical++] = swell;
+          optics[optical++] = dx / xy;
+          optics[optical++] = dy / xy;
+        }
         positions[cursor++] = spine[p] - (dy * side + dx * lift * dz / length) / xy;
         positions[cursor++] = spine[p + 1] + (dx * side - dy * lift * dz / length) / xy;
         positions[cursor++] = spine[p + 2] + xy * lift / length;
@@ -149,145 +220,56 @@ function makeStrip() {
   };
 }
 
-const vertexShader = /* glsl */ `
-  uniform float scale;
-  varying vec3 vPoint;
-  varying vec3 vNormal;
-  varying vec2 vTape;
+const section: Section = Array.from({ length: 32 }, (_, j) => {
+  const a = j * Math.PI / 16;
+  return [Math.sin(a), Math.cos(a)];
+});
 
-  void main() {
-    vPoint = position * scale;
-    vNormal = normal;
-    vTape = uv;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-
-const fragmentShader = /* glsl */ `
-  varying vec3 vPoint;
-  varying vec3 vNormal;
-  varying vec2 vTape;
-
-  float strip(float d, float radius, float blur) {
-    return 1.0 - smoothstep(radius - blur, radius + blur, abs(d));
-  }
-
-  // An analytic studio reflected in the foil. Narrow cards, broad softboxes
-  // and black flags share the same reflected direction; no texture fetches.
-  float studio(vec3 ray) {
-    float sky = ray.y + 0.23 * ray.x - 0.13 * ray.z;
-    float side = ray.x - 0.38 * ray.y + 0.18 * ray.z;
-    float light = 0.017 + 1.25 * strip(sky - 0.21, 0.34, 0.3)
-                         + 0.70 * strip(sky + 0.78, 0.19, 0.18);
-    light *= 1.0 - 0.96 * strip(side - 0.6, 0.12, 0.045);
-    light += 2.8 * strip(side + 0.19, 0.13, 0.12);
-    light += 7.5 * strip(sky - 0.67, 0.105, 0.055);
-    light += 8.0 * strip(sky - 0.85, 0.018, 0.016);
-    light += 9.0 * strip(side - 0.82, 0.038, 0.036);
-    light += 3.5 * strip(side + 0.87, 0.077, 0.07);
-    return light;
-  }
-
-  float grain(float n) {
-    return fract(52.982 * fract(n * 0.06711 + 0.113 * floor(n * 0.13))) - 0.5;
-  }
-
-  void main() {
-    vec3 eye = normalize(vec3(0.0, 0.0, 2.6) - vPoint);
-    vec3 n = normalize(vNormal);
-    n = faceforward(n, -eye, n);
-    float nv = clamp(dot(n, eye), 0.001, 1.0);
-    float v = vTape.y;
-    float px = max(fwidth(v), 0.0001);
-    float brush = grain(floor(v * 32.0)) * (1.0 - smoothstep(0.028, 0.092, px));
-    brush += grain(floor(v * 73.0)) * (1.0 - smoothstep(0.012, 0.052, px));
-    vec3 reflected = reflect(-eye, n);
-    vec3 ray = normalize(reflected + vPoint * 0.32);
-    ray.y += brush * 0.009;
-    float radiance = studio(ray);
-
-    // Cobalt conductor with a dielectric top film. Schlick Fresnel and a
-    // GGX key light give fast, white grazing highlights on the rolled face.
-    float grazing = pow(1.0 - nv, 5.0);
-    vec3 f0 = vec3(0.003, 0.027, 0.98);
-    vec3 metal = mix(f0, vec3(1.0), grazing);
-    float coat = 0.009 + 0.991 * grazing;
-    vec3 light = normalize(vec3(-0.44, 0.73, 0.72));
-    vec3 halfway = normalize(eye + light);
-    float nh = max(0.0, dot(n, halfway));
-    float nl = max(0.0, dot(n, light));
-    float a2 = 0.008;
-    float denom = nh * nh * (a2 - 1.0) + 1.0;
-    float D = a2 / (3.141593 * denom * denom);
-    float visibility = 0.5 / max(nl * sqrt(nv * nv * (1.0 - a2) + a2)
-                              + nv * sqrt(nl * nl * (1.0 - a2) + a2), 0.001);
-    vec3 color = radiance * (metal + coat * vec3(0.64, 0.84, 1.0));
-    color += vec3(0.90, 0.95, 1.0) * smoothstep(7.1, 11.0, radiance) * 0.65;
-    color += vec3(0.84, 0.9, 1.0) * D * visibility * nl;
-    color += vec3(0.14, 0.33, 1.3) * strip(v - 0.68, 0.018, 0.13);
-    color += vec3(0.45, 0.61, 1.0) * strip(v + 0.81, 0.026, 0.1);
-    color *= (0.84 + vPoint.z * 1.4) * (1.0 + brush * 0.24);
-
-    // Fine-cut edge, a polished lip and one recessed track on each face.
-    float d = 1.0 - abs(v);
-    float aa = px * 0.65;
-    float rim = max(0.05, px * 1.65);
-    color *= 0.07 + 0.93 * smoothstep(rim - aa, rim + aa, d);
-    color += vec3(0.59, 0.74, 1.0) * (0.34 + 0.32 * radiance)
-           * strip(d - rim, 0.018, aa);
-    color *= 1.0 - 0.55 * strip(d - 0.096, 0.011, aa);
-    color += vec3(0.13, 0.2, 0.4) * strip(d - 0.122, 0.007, aa);
-
-    color = color / (1.02 + 0.69 * color);
-    gl_FragColor = vec4(color, 1.0);
-    #include <colorspace_fragment>
-  }
-`;
-
-const section = [-1, -0.96, -0.8, -0.5, 0, 0.5, 0.8, 0.96, 1];
-
-function createFoil(THREE: Three) {
+function createFoil(THREE: Three, canvas: HTMLCanvasElement) {
+  const glass = createRibbonGlass(THREE, canvas);
   const geometry = new THREE.BufferGeometry();
   const count = (segments + 1) * section.length;
   const positions = new Float32Array(count * 3);
+  const optics = new Float32Array(count * 4);
   const uv = new Float32Array(count * 2);
   const indices: number[] = [];
   for (let i = 0; i <= segments; i++) {
     for (let j = 0; j < section.length; j++) {
       const k = i * section.length + j;
-      uv[k * 2] = i / segments;
-      uv[k * 2 + 1] = section[j];
-      if (i && j) {
+      uv[k * 2] = section[j][0];
+      uv[k * 2 + 1] = section[j][1];
+      if (i) {
+        const next = i * section.length + (j + 1) % section.length;
         const prev = k - section.length;
-        indices.push(prev - 1, k - 1, k, k, prev, prev - 1);
+        indices.push(prev, k, next, next, next - section.length, prev);
       }
     }
   }
   const position = new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage);
+  const profile = new THREE.BufferAttribute(optics, 4).setUsage(THREE.DynamicDrawUsage);
   geometry.setIndex(indices);
   geometry.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
   geometry.setAttribute("position", position);
+  geometry.setAttribute("profile", profile);
   geometry.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(count * 3), 3)
     .setUsage(THREE.DynamicDrawUsage));
 
-  const material = new THREE.ShaderMaterial({
-    vertexShader, fragmentShader, side: THREE.DoubleSide,
-    uniforms: { scale: { value: 1 } },
-  });
-  const mesh = new THREE.Mesh(geometry, material);
+  const mesh = new THREE.Mesh(geometry, glass.material);
   mesh.frustumCulled = false;
   const sweep = makeStrip();
   return {
     mesh,
     update(w: number, h: number, progress: number, time: number, tension: number) {
-      material.uniforms.scale.value = 1 / Math.min(w, h);
-      sweep(positions, section, w, h, progress, time, tension);
+      const focus = smooth(clamp(Math.min(progress, 1 - progress) * intervals));
+      glass.align(w, h, focus);
+      sweep(positions, section, w, h, progress, time, tension, optics);
       position.needsUpdate = true;
+      profile.needsUpdate = true;
       geometry.computeVertexNormals();
     },
     dispose() {
       geometry.dispose();
-      material.dispose();
+      glass.dispose();
     },
   };
 }
@@ -301,7 +283,7 @@ function mountRibbon(
   const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true });
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera();
-  const foil = createFoil(THREE);
+  const foil = createFoil(THREE, canvas);
   scene.add(foil.mesh);
 
   let width = 0;
@@ -320,7 +302,7 @@ function mountRibbon(
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (width && height) {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2_500_000 / (width * height)));
+      const ratio = Math.min(Math.max(window.devicePixelRatio || 1, 1.35), 2, Math.sqrt(2_750_000 / (width * height)));
       renderer.setSize(Math.round(width * ratio), Math.round(height * ratio), false);
       camera.left = -width / 2;
       camera.right = width / 2;
@@ -353,12 +335,13 @@ function mountRibbon(
     last = now;
     time += dt;
     // Only the flutter has inertia. The path itself follows the playhead exactly.
-    velocity += Math.max(-0.04, Math.min(0.04, value - previous)) * 135;
+    const travel = (value - previous) * intervals;
+    velocity += Math.max(-0.2, Math.min(0.2, travel)) * 27;
     velocity -= dt * (120 * tension + 15 * velocity);
     tension = Math.max(-1, Math.min(1, tension + velocity * dt));
     previous = value;
-    foil.update(width, height, value, time, tension);
     try {
+      foil.update(width, height, value, time, tension);
       renderer.render(scene, camera);
     } catch {
       fail();
@@ -414,9 +397,13 @@ const layer = {
   position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none",
 } as const;
 
-const reflections = [
-  "#060a24", "#1d37b0", "#3c67ff", "#c9e3ff", "#536ffc", "#0b25cf", "#03092d", "#111e5b",
-  "#1b3fff", "#537dfa", "#faffff", "#1629a4", "#060a24",
+const reflections: [offset: number, tint: string, opacity: number][] = [
+  [0, "#96b5d6", 0.47], [0.09, "#d2f3ff", 0.33], [0.156, "#b4a3d8", 0.49],
+  [0.19, "#5e507c", 0.52], [0.217, "#e3ecff", 0.53], [0.224, "#ffffff", 0.94],
+  [0.249, "#edd4f0", 0.42], [0.34, "#a3d6e7", 0.47], [0.46, "#99a3c9", 0.31],
+  [0.52, "#eeedf9", 0.48], [0.59, "#c4c8e8", 0.37], [0.65, "#81759e", 0.51],
+  [0.674, "#eccfee", 0.43], [0.71, "#accde3", 0.41], [0.81, "#f3eef8", 0.53],
+  [0.822, "#ffffff", 0.91], [0.86, "#988fb9", 0.59], [0.98, "#bef1f3", 0.42],
 ];
 
 // Reuse the rolled tape's projected edges for the initial print, reduced motion
@@ -435,7 +422,7 @@ const RibbonPrint = memo(function RibbonPrint({ progress }: { progress: number }
     return () => observer.disconnect();
   }, []);
 
-  const rails = [-1, -0.93, -0.79, 0.93, 1];
+  const rails: Section = [[-1, 0], [-0.92, 0], [-0.82, 0], [0.92, 0], [1, 0]];
   const stride = rails.length * 3;
   const points = new Float32Array((segments + 1) * stride);
   makeStrip()(points, rails, w, h, progress);
@@ -457,18 +444,18 @@ const RibbonPrint = memo(function RibbonPrint({ progress }: { progress: number }
   return (
     <svg ref={svg} style={layer} aria-hidden="true" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none">
       <defs>
-        <linearGradient id={id} gradientUnits="userSpaceOnUse" x2={w * 0.24} y2={h * 0.09} spreadMethod="reflect">
-          {reflections.map((color, i) => (
-            <stop key={i} offset={i / (reflections.length - 1)} stopColor={color} />
+        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={w * 0.12} y1={h * 0.97} x2={w * 0.91} y2={h * 0.11}>
+          {reflections.map(([offset, tint, alpha]) => (
+            <stop key={offset} offset={offset} stopColor={tint} stopOpacity={alpha} />
           ))}
         </linearGradient>
       </defs>
       {spans.sort((a, b) => a.depth - b.depth).map(({ paths, i }) => (
         <g key={i} fill="none" strokeLinejoin="round">
           <path d={`M${paths[0]} L${paths[4]} Z`} fill={`url(#${id})`} stroke={`url(#${id})`} strokeWidth=".7" />
-          <path d={`M${paths[0]} M${paths[4]}`} stroke="#03072b" />
-          <path d={`M${paths[1]} M${paths[3]}`} stroke="#e4f5ff" strokeOpacity=".85" strokeWidth=".8" />
-          <path d={`M${paths[2]}`} stroke="#93beff" strokeOpacity=".48" strokeWidth="1.5" />
+          <path d={`M${paths[0]} M${paths[4]}`} stroke="#746891" strokeOpacity=".58" strokeWidth=".85" />
+          <path d={`M${paths[1]} M${paths[3]}`} stroke="#fff" strokeOpacity=".93" strokeWidth="1" />
+          <path d={`M${paths[2]}`} stroke="#ca9fcd" strokeOpacity=".34" strokeWidth="1.15" />
         </g>
       ))}
     </svg>
@@ -511,7 +498,7 @@ export function TapeRibbon({ progress }: { progress: number }) {
     };
   }, [reduced]);
 
-  const pose = reduced ? Math.round(progress * lastPose) / lastPose : progress;
+  const pose = reduced ? Math.round(progress * intervals) / intervals : progress;
   return (
     <>
       {!reduced && (

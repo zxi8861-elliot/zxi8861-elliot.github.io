@@ -1,36 +1,29 @@
 .studio-notes-head {
   display: grid;
-  grid-template-columns: 1fr 16.7%;
+  grid-template-columns: minmax(0, 1fr) 12.4%;
   align-items: center;
-  gap: 1.8%;
-  padding-top: 1vw;
+  gap: 2%;
+  padding-block: clamp(22px, 3.6vw, 80px) 1vw;
 }
-.studio-notes-head svg {
-  width: 100%;
-  display: block;
-  overflow: visible;
-  color: #030307;
-}
-.studio-notes-head text {
-  font: 400 197px var(--display);
-  fill: currentColor;
-  letter-spacing: -4px;
+.studio-notes-head h1 {
+  color: var(--studio-ink);
+  text-transform: none;
+  font: 335 14.7vw/1.05 var(--display);
+  letter-spacing: -.05em;
 }
 
-/* Concentric brushed rings around the B-side hub. */
+/* Fine index marks and translucent edges around the B-side label. */
 .studio-hub {
   width: 100%;
+  aspect-ratio: 1;
+  overflow: clip;
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 1;
-  isolation: isolate;
   border-radius: 50%;
-  color: white;
-  background:
-    repeating-radial-gradient(transparent 0 1px, #11193626 1.4px 1.7px),
-    conic-gradient(from 27deg, #949ab1, #f4f6ff 6%, #9095a7 11%, white 19%, #73778d 30%, #eceefa 37%, #80839d 41%, #fff 49%, #8a8d9f 60%, #eff0ff 73%, #767d98 82%, #fff 92%, #949ab1);
-  box-shadow: inset 1px 1px 2px #fff, inset -2px -1px 3px #656d8a, 0 .4vw .5vw -.25vw #262c515c;
+  border: 1px solid #fff;
+  background: conic-gradient(from 28deg, #ccd9ea6b, #fff 15%, #e1e3f1af 32%, #fff 43%, #e0e9f5cc 57%, #fdfcff 74%, #d6e3f1aa 88%, #ccd9ea6b);
+  box-shadow: 0 1px 1px #54668336, inset 0 0 0 2px #ffffff78, 0 .75vw 1.6vw -.94vw #6a7a9759;
 }
 .studio-hub::before, .studio-hub::after, .studio-hub i {
   content: "";
@@ -38,52 +31,45 @@
   border-radius: 50%;
 }
 .studio-hub::before {
-  inset: 6%;
-  border: 1px solid #45475d;
-  box-shadow: 0 1px 0 white, inset 0 1px 2px #0006;
-  background: repeating-conic-gradient(#1d2135 0 1deg, transparent 1.1deg 5deg);
-  mask-image: radial-gradient(transparent 60%, #000 61%);
+  inset: 5%;
+  background: repeating-conic-gradient(#5263829c 0 1deg, transparent 1deg 6deg);
+  mask-image: radial-gradient(transparent 63%, #000 63.7%);
+  transition: transform .85s cubic-bezier(.2,.7,.32,1);
 }
+.studio-hub:hover::before { transform: rotate(72deg); }
 .studio-hub i {
-  inset: 15%;
-  background: conic-gradient(transparent, #0006, #fff2, #0005, transparent), #202433;
-  box-shadow: 0 0 0 1px #000, 0 2px 2px white, inset 0 .35vw .4vw #000;
+  inset: 14%;
+  border: 1px solid #ffffffdb;
+  box-shadow: 0 1px 1px #636b8a45, inset 0 0 1vw #b9c9dd3b;
+  background: linear-gradient(152deg, #fff9, #e8e9f275 46%, #fbfcffcf);
 }
-.studio-hub i::before {
-  content: "";
-  position: absolute;
-  inset: -1%;
-  border-radius: 50%;
-  background: repeating-conic-gradient(#cbd0e2 0deg, white 3deg, #969ab0 14deg, #56596d 18deg, transparent 19deg 60deg);
-  mask-image: radial-gradient(transparent 49%, #000 50%);
-  transition: transform .7s cubic-bezier(.2,.7,.32,1);
-}
-.studio-hub:hover i::before { transform: rotate(120deg); }
 .studio-hub::after {
-  inset: 29%;
-  background: var(--blue);
-  box-shadow: inset 0 1px 2px #fff9, 0 .15vw .3vw #000b;
+  inset: 21%;
+  border: 1px solid #66738c40;
+  border-left-color: #fff;
+  transform: rotate(-47deg);
 }
 .studio-hub b {
   z-index: 1;
-  font: 400 4.1vw/1 var(--display);
-  transform: rotate(12deg);
+  font: 365 3.65vw/1 var(--display);
+  color: #434d62;
 }
 .studio-notes-count {
   display: flex;
   align-items: center;
   gap: 18px;
   margin-block: 2.2vw 3vw;
-  color: var(--blue);
-  font: 500 clamp(13px, 1.08vw, 18px)/1.5 var(--mono);
+  color: #525866;
+  font: 450 clamp(13px, 1.08vw, 18px)/1.55 var(--studio-sans);
+  letter-spacing: .04em;
 }
 .studio-notes-count i {
   flex: 1;
-  height: 9px;
-  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 7px);
-  border-bottom: 1px solid;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #69738263 0 1px, transparent 1px 7px);
 }
-.studio-folder { margin: 0; border-top: 1px solid; }
+.studio-notes-count span:last-child { font: 500 1.1em/1.2 var(--condensed); }
+.studio-folder { margin: 0; border-top: 1px solid #24232c4a; }
 .studio-folder h2 { margin: 0; }
 .studio-folder button, .studio-draft, .studio-folder li a {
   display: grid;
@@ -98,12 +84,12 @@
   font: 500 clamp(16px, 1.5vw, 27px)/1.5 var(--studio-sans);
   transition: color .15s, background .15s;
 }
-.studio-folder strong { font-weight: 600; }
+.studio-folder strong { font-weight: 525; }
 .studio-folder button span:last-child { font: 400 1.25em/1 var(--mono); }
-.studio-folder span:first-child { font: 400 .73em/1 var(--mono); }
+.studio-folder span:first-child { font: 500 .87em/1 var(--condensed); color: var(--subtle); letter-spacing: .04em; }
 .studio-draft { color: var(--subtle); }
 .studio-folder ol { list-style: none; margin: 0; padding: 0; }
-.studio-folder li + li { border-top: 1px solid #1a214938; }
+.studio-folder li + li { border-top: 1px solid #24232c26; }
 .studio-folder li a {
   font-size: clamp(17px, 1.52vw, 26px);
   font-weight: 400;
@@ -129,7 +115,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 18px;
-  border-top: 1px solid;
+  border-top: 1px solid #24232c4a;
   font: 500 14px/1.6 var(--mono);
 }
 .studio-notes-end a { padding-block: 22px; }
@@ -157,8 +143,8 @@
   font: 13px/1.5 var(--mono);
 }
 .studio-rail b {
-  font: 400 clamp(28px, 2.4vw, 42px)/1 var(--display);
-  letter-spacing: -.02em;
+  font: 500 clamp(25px, 2.1vw, 30px)/1.2 var(--condensed);
+  letter-spacing: .02em;
 }
 .studio-rail .studio-catalog {
   min-height: 0;
@@ -189,7 +175,7 @@
   --inset: clamp(24px, 5vw, 100px);
   padding-inline: max(var(--inset), calc(50% - 420px));
   border: 1px solid #fff;
-  background: #fdfdff;
+  background: #fdfdffed;
   container-type: inline-size;
 }
 .studio-folio {
@@ -197,22 +183,22 @@
   justify-content: flex-end;
   padding-block: clamp(24px, 3vw, 56px) 12px;
   font: 12px/1.5 var(--mono);
-  border-bottom: 1px solid;
+  border-bottom: 1px solid #24232c4a;
 }
 .studio-folio a { display: none; }
 .studio-page .knowledge-article { overflow: visible; background: transparent; }
 .studio-page .knowledge-article-hero { padding: clamp(28px, 3vw, 54px) 0; border-bottom-color: var(--border-soft); }
-.studio-page .knowledge-article-kicker { font: 12px/1.5 var(--mono); letter-spacing: 0; }
+.studio-page .knowledge-article-kicker { font: 500 15px/1.5 var(--condensed); letter-spacing: .06em; }
 .studio-page .knowledge-article-hero h1 {
   max-width: none;
-  font: 600 clamp(28px, 6cqw, 54px)/1.28 var(--studio-sans);
-  letter-spacing: -.03em;
+  font: 490 clamp(26px, 5.4cqw, 46px)/1.35 var(--studio-sans);
+  letter-spacing: -.014em;
   text-wrap: balance;
 }
 .studio-page .knowledge-article-tags span { padding: 5px 11px; border-radius: 2em; }
 .studio-page .knowledge-article-content { padding: 0 0 28px; }
 .studio-page .knowledge-article-section { padding: 30px 0; }
-.studio-page .knowledge-article-section > span { font: 600 clamp(18px, 2.6cqw, 24px)/1.55 var(--studio-sans); color: inherit; }
+.studio-page .knowledge-article-section > span { font: 540 clamp(18px, 2.6cqw, 23px)/1.55 var(--studio-sans); color: inherit; }
 .studio-page .knowledge-article-section > p { font-size: clamp(16px, 2.1cqw, 18px); line-height: 1.95; }
 .studio-page .knowledge-source-links a, .studio-page .knowledge-article-note span { font-size: 14px; line-height: 1.75; }
 .studio-page .knowledge-source-links a:hover { text-decoration: underline; }
@@ -230,6 +216,7 @@
 @media (max-width: 900px), (max-height: 400px) {
   .studio-reader { display: block; }
   .studio-rail, .studio-divider { display: none; }
+  .studio-page :is(a,button,input) { scroll-margin-block-start: 52px; }
   .studio-folio {
     position: sticky;
     top: var(--bar);
@@ -242,7 +229,7 @@
   .studio-folio a { display: block; padding-block: 14px; font-size: 14px; }
 }
 @media (max-width: 760px) {
-  .studio-notes-head { padding-top: 4vw; }
+  .studio-notes-head { padding-top: 6vw; }
   .studio-notes-count { margin: 18px 0 24px; }
   .studio-notes .studio-folder { display: block; }
   .studio-notes .studio-folder h2 { position: static; }

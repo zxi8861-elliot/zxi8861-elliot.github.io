@@ -1,126 +1,115 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import "../styles/studioSound.css";
 
-// A short latch, a quieter return strike, then filtered tape hiss under the motor.
-function tapeSample(context: AudioContext, start: boolean) {
-  const length = start ? 0.46 : 0.14;
-  const buffer = context.createBuffer(1, Math.ceil(length * context.sampleRate), context.sampleRate);
-  const samples = buffer.getChannelData(0);
-  let low = 0;
-  let high = 0;
-  const strike = (t: number, hz: number) => t < 0 ? 0 :
-    Math.exp(-t * 98) * (0.62 * Math.sin(t * hz * 2 * Math.PI) + 0.38 * Math.sin(t * hz * 5.43));
-  for (let i = 0; i < samples.length; i++) {
-    const t = i / buffer.sampleRate;
-    const noise = 2 * Math.random() - 1;
-    low += 0.06 * (noise - low);
-    high += 0.42 * (noise - high);
-    const latch = strike(t, start ? 365 : 695) + 0.7 * strike(t - (start ? 0.086 : 0.024), 221);
-    const motor = Math.sin(2 * Math.PI * t * (start ? 67 + 92 * t : 190 - 550 * t));
-    const wind = Math.sin(Math.PI * t / length) * Math.exp(-t * 3);
-    samples[i] = 0.105 * latch + wind * (0.065 * (high - low) + 0.035 * motor);
-  }
-  return buffer;
-}
+const tracks = [
+  { title: "Daybreak", src: "/music/daybreak.mp3" },
+  { title: "Prism", src: "/music/prism.mp3" },
+  { title: "Coastline", src: "/music/coastline.mp3" },
+];
 
-type Deck = {
-  context: AudioContext;
-  slice: AudioBuffer;
-  analyser: AnalyserNode;
-  last: number;
+const labels = {
+  idle: "待播放",
+  loading: "加载中",
+  playing: "播放中",
+  paused: "已暂停",
+  error: "播放失败",
 };
 
+type Status = keyof typeof labels;
+
 export function useTapeAudio() {
-  const [sound, setSound] = useState(false);
-  const [unavailable, setUnavailable] = useState(false);
-  const deck = useRef<Deck | null>(null);
-  const trace = useRef<SVGPathElement>(null);
-  const frame = useRef(0);
+  const media = useRef<HTMLAudioElement>(null);
+  const request = useRef(0);
+  const [index, setIndex] = useState(0);
+  const [status, setStatus] = useState<Status>("idle");
+  const active = status === "playing" || status === "loading";
 
-  const stop = useCallback(() => {
-    cancelAnimationFrame(frame.current);
-    trace.current?.removeAttribute("d");
-    const active = deck.current;
-    deck.current = null;
-    if (active && active.context.state !== "closed") void active.context.close().catch(() => {});
-  }, []);
-
-  useEffect(() => stop, [stop]);
-
-  const play = useCallback((active: Deck, buffer: AudioBuffer) => {
-    const { context, analyser } = active;
-    const source = context.createBufferSource();
-    source.buffer = buffer;
-    source.playbackRate.value = 0.96 + Math.random() * 0.08;
-    source.connect(analyser);
-    active.last = context.currentTime;
-    source.start();
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Sample the actual cue. The scope needs no animation loop between sounds.
-    const data = new Float32Array(analyser.fftSize);
-    const until = performance.now() + buffer.duration * 1000 + 70;
-    const draw = () => {
-      if (performance.now() > until) {
-        trace.current?.removeAttribute("d");
-        return;
-      }
-      analyser.getFloatTimeDomainData(data);
-      let line = "M0 10";
-      for (let i = 1; i < 48; i++) {
-        line += `L${i} ${10 - Math.max(-9, Math.min(9, data[i * 5] * 150))}`;
-      }
-      trace.current?.setAttribute("d", line + "L48 10");
-      frame.current = requestAnimationFrame(draw);
+  useEffect(() => {
+    const player = media.current;
+    return () => {
+      request.current++;
+      player?.pause();
     };
-    cancelAnimationFrame(frame.current);
-    draw();
   }, []);
 
-  const onCue = useCallback(() => {
-    const active = deck.current;
-    if (!active || active.context.state !== "running" || active.context.currentTime - active.last < 0.09) return;
-    play(active, active.slice);
-  }, [play]);
+  function pause() {
+    request.current++;
+    media.current?.pause();
+    if (active) setStatus("paused");
+  }
 
-  const toggle = async () => {
-    if (deck.current) {
-      stop();
-      setSound(false);
-      return;
-    }
-    let context: AudioContext | undefined;
+  // Keep play() inside the original gesture, including on iOS. A single
+  // element survives route changes and holds the playback position on pause.
+  async function play(next = index) {
+    const player = media.current;
+    if (!player || (active && next === index)) return;
+    const id = ++request.current;
+    setIndex(next);
+    setStatus("loading");
     try {
-      context = new AudioContext();
-      const analyser = context.createAnalyser();
-      analyser.fftSize = 256;
-      analyser.connect(context.destination);
-      const active = { context, analyser, slice: tapeSample(context, false), last: 0 };
-      deck.current = active;
-      await context.resume();
-      if (deck.current !== active) return;
-      play(active, tapeSample(context, true));
-      setSound(true);
+      const { src } = tracks[next];
+      if (player.getAttribute("src") !== src || player.error || status === "error") {
+        player.pause();
+        player.src = src;
+      }
+      await player.play();
     } catch {
-      if (deck.current && deck.current.context !== context) return;
-      stop();
-      setSound(false);
-      setUnavailable(true);
+      // A newer skip or pause can reject a pending play() with AbortError.
+      if (id === request.current) setStatus("error");
     }
-  };
+  }
 
-  return { sound, toggle, trace, onCue, unavailable };
+  function skip(delta: number) {
+    void play((index + delta + tracks.length) % tracks.length);
+  }
+
+  const bindings = {
+    ref: media,
+    onPlaying() {
+      if (!media.current?.paused && !media.current?.error) setStatus("playing");
+    },
+    onWaiting() {
+      if (!media.current?.paused && !media.current?.error) setStatus("loading");
+    },
+    onPause() {
+      const player = media.current;
+      if (player?.paused && !player.ended && !player.error && active) setStatus("paused");
+    },
+    onEnded() {
+      if (media.current?.ended && active) skip(1);
+    },
+    onError() {
+      if (media.current?.error) setStatus("error");
+    },
+  };
+  return { bindings, status, active, track: tracks[index], play, pause, skip };
 }
 
 export function StudioSound({ audio }: { audio: ReturnType<typeof useTapeAudio> }) {
+  const { bindings, status, active, track, play, pause, skip } = audio;
+  const action = active ? "暂停音乐" : status === "error" ? "重试播放" : "播放音乐";
   return (
-    <button type="button" className="studio-sound" aria-label={audio.unavailable ? "当前设备无法播放音效" : "磁带音效"}
-      aria-pressed={audio.sound} disabled={audio.unavailable} onClick={audio.toggle}>
-      <svg viewBox="0 0 48 20" fill="none" stroke="currentColor" aria-hidden="true">
-        <path className="studio-idle-wave" d={audio.sound
-          ? "M0 10h8l2-2 2 4 3-6 3 9 3-12 3 14 3-12 3 9 3-7 3 5 2-2h10"
-          : "M0 10H48"} />
-        <path ref={audio.trace} />
-      </svg>
-      <span aria-hidden="true">{audio.sound ? "ON" : "OFF"}</span>
-    </button>
+    <div className="studio-sound" role="group" aria-label="音乐播放器" data-status={status}>
+      <audio {...bindings} preload="none" />
+      <div className="studio-song" role="status" aria-atomic="true">
+        <span lang="en">{track.title}</span>
+        <small>
+          <span className="studio-level" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+          {labels[status]}
+        </small>
+      </div>
+      <button type="button" className="studio-skip-track" aria-label="上一首" title="上一首" onClick={() => skip(-1)}>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h2.5v14H3zM17 3v14L6 10z" /></svg>
+      </button>
+      <button type="button" className="studio-play" aria-label={action + " " + track.title}
+        title={action + " · " + track.title} onClick={active ? pause : () => void play()}>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d={active ? "M4 3h4v14H4zM12 3h4v14h-4z" : "M5 2v16l13-8z"} />
+        </svg>
+      </button>
+      <button type="button" className="studio-skip-track" aria-label="下一首" title="下一首" onClick={() => skip(1)}>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 3h-2.5v14H17zM3 3v14l11-7z" /></svg>
+      </button>
+    </div>
   );
 }

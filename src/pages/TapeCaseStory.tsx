@@ -1,5 +1,6 @@
+import type { CSSProperties } from "react";
 import type { Project } from "./HomePage";
-import { Arrow, track } from "./TapeCaseMedia";
+import { Arrow, Credit, track } from "./TapeCaseMedia";
 
 type Section = Project["sections"][number];
 
@@ -52,16 +53,30 @@ function Chapter({ section, number }: { section: Section; number: string }) {
   );
 }
 
+export function CasePlacard({ project }: { project: Project }) {
+  const title = project.id === "meeting-workflow" || project.id === "avora"
+    ? project.title.split(" / ")[0]
+    : project.id.replaceAll("-", " ").toUpperCase();
+  return (
+    <>
+      <h2 style={{ "--te-length": title.length } as CSSProperties}>{title}</h2>
+      <dl>
+        <div><dt>{project.category.toUpperCase()}</dt><dd><Credit project={project} /></dd></div>
+        <div><dt>本人职责</dt><dd>{project.role}</dd></div>
+        <div>
+          <dt>代表结果</dt>
+          <dd>{project.resultPoints?.length ? (
+            <ol>{project.resultPoints.map(point => <li key={point}>{point}</li>)}</ol>
+          ) : project.result}</dd>
+        </div>
+      </dl>
+    </>
+  );
+}
+
 export function TapeCaseStory({ project }: { project: Project }) {
   return (
     <article className="tw-story" aria-label={project.title + "项目复盘"}>
-      <dl className="tw-facts">
-        <dt>本人职责</dt><dd>{project.role}</dd>
-        <dt>代表结果</dt>
-        <dd>{project.resultPoints?.length ? (
-          <ol>{project.resultPoints.map(point => <li key={point}>{point}</li>)}</ol>
-        ) : project.result}</dd>
-      </dl>
       {project.sections.map((section, i) => <Chapter section={section} number={track(i)} key={section.label} />)}
     </article>
   );

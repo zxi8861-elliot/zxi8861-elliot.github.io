@@ -137,7 +137,7 @@ function ProjectTimeline({ onOpen, position }: { onOpen: (id: string) => void; p
           </div>
         </div>
       </div>
-      <div className="status-bar"><span>ZHANG XINYU / PROJECTS</span><span>SELECTED WORK · CURATED ORDER</span></div>
+      <div className="status-bar"><span>HSIN / PROJECTS</span><span>SELECTED WORK · CURATED ORDER</span></div>
     </section>
   );
 }
@@ -165,7 +165,7 @@ function ProjectCase({ project, onBack }: { project: Project; onBack: () => void
         <div className="project-case-meta">
           <span>{project.period} / {project.source === "company" ? "公司项目" : "个人项目"}</span>
           <span>/</span>
-          <span>ZHANG XINYU / PROJECTS</span>
+          <span>HSIN / PROJECTS</span>
         </div>
       </div>
       <div className="project-case-columns">
@@ -293,7 +293,7 @@ export function ProjectsPage() {
       <main className={`portfolio-shell${view.mode === "Notes" ? " notes-layout" : ""}${view.mode === "Projects" ? selected ? " project-case-layout" : " project-overview-layout" : ""}`} style={view.mode === "Notes" ? { "--notes-directory-width": `${directoryWidth}px` } as CSSProperties : undefined}>
         <aside className="nav-rail">
           <div className="brand-block">
-            <button className="brand-mark cursor-target" onClick={() => changeMode("Projects")}>Hsin</button>
+            <button className="brand-mark cursor-target" onClick={() => changeMode("Projects")}>HSIN</button>
             <span className="brand-year">AI PM / PORTFOLIO 2026</span>
           </div>
           <nav className="nav-links" aria-label="主导航">
@@ -314,7 +314,7 @@ export function ProjectsPage() {
                 onSelect={(id) => { window.location.hash = `notes?item=${encodeURIComponent(id)}`; }}
               /> : <Contact />}
             </div>
-            <div className="status-bar"><span>ZHANG XINYU / {view.mode.toUpperCase()}</span><span>{labels[view.mode]}</span></div>
+            <div className="status-bar"><span>HSIN / {view.mode.toUpperCase()}</span><span>{labels[view.mode]}</span></div>
           </section>
           {view.mode === "Notes" ? <>
             <div className="notes-panel-resizer" role="separator" aria-label="拖动调整目录与阅读区宽度" aria-orientation="vertical" aria-valuemin={260} aria-valuemax={maxNotesDirectoryWidth()} aria-valuenow={directoryWidth} tabIndex={0}

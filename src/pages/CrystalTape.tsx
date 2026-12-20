@@ -1,4 +1,5 @@
 import { memo, useEffect, useId, useRef } from "react";
+import { signalOpening } from "../opening";
 
 const Still = memo(function Still() {
   const id = useId();
@@ -83,6 +84,7 @@ export function CrystalTape({ running }: { running: boolean }) {
   useEffect(() => { playing.current = running; }, [running]);
 
   useEffect(() => {
+    signalOpening("mounted");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let dispose: (() => void) | undefined;
     let active = true;
@@ -90,12 +92,17 @@ export function CrystalTape({ running }: { running: boolean }) {
       if (motion.matches) {
         dispose?.();
         dispose = undefined;
+        signalOpening("frame");
       } else {
         void import("./crystalScene").then(({ mountCrystal }) => {
           if (active && host.current && !motion.matches && !dispose) {
             dispose = mountCrystal(host.current, () => playing.current);
+            // mountCrystal submits its first frame synchronously, or keeps Still visible.
+            signalOpening("frame");
           }
-        }).catch(() => { /* Keep the inline drawing on load or GPU failure. */ });
+        }).catch(() => {
+          if (active) signalOpening("frame");
+        });
       }
     }
     sync();

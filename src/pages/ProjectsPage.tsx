@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type RefObject } from "react";
 import TargetCursor from "../components/Target_cursor";
 import LuckySnake from "../components/LuckySnake";
 import { KnowledgeDirectory, KnowledgeReader } from "../components/KnowledgeLibrary";
@@ -7,10 +7,30 @@ import { Contact, projects, type Project } from "./HomePage";
 type Mode = "Projects" | "Notes" | "Contact";
 const modes: Mode[] = ["Projects", "Notes", "Contact"];
 const labels: Record<Mode, string> = { Projects: "项目实践", Notes: "知识沉淀", Contact: "联系我" };
-const timelineOrder = ["meeting-workflow", "avora", "ai-speed", "ai-design", "ai-ppt", "ai-ppt-lab", "heara", "baoda", "lingua-float", "muldo"];
+const timelineOrder = [
+  "meeting-workflow", "avora", "ai-speed", "ai-design",
+  "ai-ppt", "ai-ppt-lab", "heara", "baoda",
+  "mainline-rush", "furry-miles", "home-anywhere", "lingua-float",
+  "muldo",
+];
 const timelineProjects = timelineOrder.map((id) => projects.find((project) => project.id === id)).filter((project): project is Project => Boolean(project));
-const timelineRows = Math.ceil(timelineProjects.length / 4);
+const timelineColumns = 4;
+const timelineRows = Math.ceil(timelineProjects.length / timelineColumns);
 const portraitGalleryIds = new Set(["ai-speed", "avora", "meeting-workflow"]);
+
+function timelineColumn(index: number) {
+  const position = index % timelineColumns;
+  return Math.floor(index / timelineColumns) % 2 === 0 ? position + 1 : timelineColumns - position;
+}
+
+// Follow the same alternating rows as the cards, stopping at the last occupied column.
+const trackPath = timelineProjects.map((_, index) => {
+  const x = (timelineColumn(index) - 0.5) * (1000 / timelineColumns);
+  if (index === 0) return `M ${x} 150`;
+  if (index % timelineColumns) return `H ${x}`;
+  const turn = x > 500 ? 35 : -35;
+  return `c ${turn} 0 ${turn} 20 ${turn} 40 v 220 c 0 20 0 40 ${-turn} 40`;
+}).join(" ");
 
 function maxNotesDirectoryWidth() {
   const rail = window.innerWidth <= 1180 ? 90 : 110;
@@ -69,23 +89,32 @@ function ProjectArtwork({ project, detail = false }: { project: Project; detail?
   );
 }
 
-function ProjectTimeline({ onOpen }: { onOpen: (id: string) => void }) {
-  const trackPath = timelineRows === 2
-    ? "M 125 160 H 875 C 900 160 910 175 910 200 V 400 C 910 425 900 440 875 440 H 125"
-    : "M 125 150 H 875 C 900 150 910 165 910 190 V 410 C 910 435 900 450 875 450 H 125 C 100 450 90 465 90 490 V 710 C 90 735 100 750 125 750";
+type TimelinePosition = { page: number; panel: number };
+
+function ProjectTimeline({ onOpen, position }: { onOpen: (id: string) => void; position: RefObject<TimelinePosition> }) {
+  const scrollPanel = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const panel = scrollPanel.current!;
+    // The desktop timeline scrolls inside the panel. On mobile the document scrolls.
+    panel.scrollTop = position.current.panel;
+    window.scrollTo(0, position.current.page);
+    return () => {
+      position.current = { page: window.scrollY, panel: panel.scrollTop };
+    };
+  }, [position]);
+
   return (
     <section className="project-overview-panel">
       <div className="panel-toolbar"><span>// 项目实践</span><span>{String(timelineProjects.length).padStart(2, "0")} PROJECTS / CURATED ORDER</span></div>
-      <div className={`project-overview-scroll${timelineRows > 2 ? " has-extra-row" : ""}`}>
+      <div ref={scrollPanel} className={`project-overview-scroll${timelineRows > 2 ? " has-extra-row" : ""}`}>
         <div className={`project-timeline-board${timelineRows > 2 ? " has-extra-row" : ""}`}>
           <svg className="project-timeline-track" viewBox={`0 0 1000 ${timelineRows * 300}`} preserveAspectRatio="none" aria-hidden="true">
             <path d={trackPath} />
           </svg>
           <div className={`project-timeline-grid${timelineRows > 2 ? " has-extra-row" : ""}`} style={{ "--timeline-rows": timelineRows } as CSSProperties}>
             {timelineProjects.map((project, index) => {
-              const row = Math.floor(index / 4);
-              const positionInRow = index % 4;
-              const visualColumn = row % 2 === 0 ? positionInRow + 1 : 4 - positionInRow;
+              const row = Math.floor(index / timelineColumns);
+              const visualColumn = timelineColumn(index);
               return (
                 <button
                   className={`project-timeline-card cursor-target row-${row + 1} col-${visualColumn}`}
@@ -115,6 +144,7 @@ function ProjectTimeline({ onOpen }: { onOpen: (id: string) => void }) {
 
 function ProjectCase({ project, onBack }: { project: Project; onBack: () => void }) {
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string; label?: string } | null>(null);
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, [project.id]);
   useEffect(() => {
     if (!lightboxImage) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -207,7 +237,7 @@ function ProjectCase({ project, onBack }: { project: Project; onBack: () => void
               </figure>
             )) : <div className="project-case-art-fallback"><ProjectArtwork project={project} detail /></div>}
           </div>
-          {project.url ? <div className="project-case-visit-dock"><a className="project-visit-button cursor-target" href={project.url} target="_blank" rel="noreferrer">去访问 <span aria-hidden="true">↗</span></a></div> : <div className="project-case-link-note">项目链接暂未公开</div>}
+          {project.url ? <div className="project-case-visit-dock"><a className="project-visit-button cursor-target" href={project.url} target="_blank" rel="noreferrer">{project.visitLabel ?? "去访问"} <span aria-hidden="true">↗</span></a></div> : <div className="project-case-link-note">项目链接暂未公开</div>}
         </aside>
       </div>
       {lightboxImage && <div className="project-image-lightbox" role="dialog" aria-modal="true" aria-label={lightboxImage.label ?? "项目图片大图"} onClick={() => setLightboxImage(null)}>
@@ -223,6 +253,7 @@ function ProjectCase({ project, onBack }: { project: Project; onBack: () => void
 
 export function ProjectsPage() {
   const [view, setView] = useState(readLocation);
+  const timelinePosition = useRef<TimelinePosition>({ page: 0, panel: 0 });
   const [directoryWidth, setDirectoryWidth] = useState(initialNotesDirectoryWidth);
   const resizeStart = useRef<{ x: number; width: number } | null>(null);
   useEffect(() => {
@@ -274,7 +305,7 @@ export function ProjectsPage() {
           </nav>
         </aside>
 
-        {view.mode === "Projects" ? selected ? <ProjectCase project={selected} onBack={backToProjects} /> : <ProjectTimeline onOpen={openProject} /> : <>
+        {view.mode === "Projects" ? selected ? <ProjectCase key={selected.id} project={selected} onBack={backToProjects} /> : <ProjectTimeline onOpen={openProject} position={timelinePosition} /> : <>
           <section className="content-panel">
             <div className="panel-toolbar"><span>// {labels[view.mode]}</span><span>0{modes.indexOf(view.mode) + 1} / INDEX</span></div>
             <div className="work-index">

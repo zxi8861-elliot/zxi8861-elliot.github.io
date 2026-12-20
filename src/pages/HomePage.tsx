@@ -14,7 +14,7 @@ type Section = {
 export type Project = {
   id: string; title: string; short: string; category: "Work" | "Lab"; source: "company" | "personal"; period: string; status: string;
   tags: string[]; role: string; result: string; resultPoints?: string[]; sections: Section[]; cover?: string;
-  gallery?: Array<{ src: string; alt: string; label?: string }>; url?: string;
+  gallery?: Array<{ src: string; alt: string; label?: string }>; url?: string; visitLabel?: string;
 };
 const modes: Mode[] = ["Work", "Lab", "Notes", "Contact"];
 const labels: Record<Mode, string> = { Work: "工作作品", Lab: "个人实验", Notes: "知识沉淀", Contact: "联系我" };
@@ -56,10 +56,9 @@ export const projects: Project[] = [
   {
     id: "ai-ppt", title: "觅知网 AI PPT", short: "项目负责人 / AI 产品经理｜把生成能力接入觅知网 PPT 业务",
     category: "Work", source: "company", period: "2024.03–2024.12", status: "线上运行", role: "项目负责人 / AI 产品经理",
-    result: "约 1.5 个月完成功能上线；累计实现千万级营收；推动注册充值率翻倍提升",
+    result: "累计实现五百万元营收，并提升内部 PPT 内容生产效率",
     resultPoints: [
-      "约 1.5 个月完成功能上线，实现“需求输入 → 内容生成 → 编辑导出 → 付费转化”闭环，累计实现千万级营收。",
-      "推动注册充值率翻倍提升。",
+      "打通“需求输入 → 内容生成 → 编辑导出 → 付费转化”闭环，累计实现五百万元营收，并提升内部 PPT 内容生产效率。",
     ],
     url: "https://www.51miz.com/ai/ppt", tags: ["AI PPT", "主题 / 文档生成", "在线编辑"],
     gallery: [
@@ -105,10 +104,10 @@ export const projects: Project[] = [
   {
     id: "ai-design", title: "觅知网 AI 素材生成中台与前台", short: "从 AI 素材创作分发中台，到 Web、APP 与编辑器端产品",
     category: "Work", source: "company", period: "2025", status: "线上运行", role: "产品经理 / 项目负责人",
-    result: "中台累计节约外部设计师相关存储及带宽成本约 200 万元；前台产品累计实现百万级营收",
+    result: "中台累计节约百万级成本；前台产品累计实现近百万级营收",
     resultPoints: [
-      "提升素材生产与分发效率：除复杂设计场景外，其余场景生产效率提高 10 倍以上；累计节约外部设计师与审核师的招募、投稿成本，以及平台存储和带宽成本约 200 万元。",
-      "将中台能力产品化至网站、APP 与编辑器端，前台累计实现百万级营收。",
+      "提升素材生产与分发效率：除复杂设计场景外，其余场景生产效率提高 10 倍以上；降低外部设计师与审核师的招募、投稿成本，以及平台存储和带宽成本，累计节约百万级成本。",
+      "将中台能力产品化至网站、APP 与编辑器端，前台累计实现近百万级营收。",
     ],
     url: "https://www.51miz.com/ai/image", tags: ["AI 素材创作分发中台", "AI 生图应用", "Web"],
     gallery: [
@@ -342,6 +341,83 @@ export const projects: Project[] = [
       { label: "A / 让解压之外还有一点成就感", text: "我还加入了键盘输入统计：把每天的键盘活动换算成估算输出字数，按日、周、月、年查看，并生成可以保存和分享的成绩海报。这样它不只是敲一下、笑一下的桌面玩具，也给用户留下了可回看、可晒出的工作记录。" },
       { label: "R / 项目经验一：自己走通客户端落地", text: "从产品方案、界面设计到 Electron 客户端实现和 macOS / Windows 打包，我完整走了一遍桌面客户端的落地过程。现在我会把系统窗口、键盘事件、平台差异和安装包构建一起纳入产品设计，而不是等功能做完才补客户端适配。" },
       { label: "R / 项目经验二：角色动画与素材制作", text: "这次让我摸清了小尺寸角色动画的制作要点：角色、键帽和粒子分层，但帧序必须对齐；关键碰撞帧要在最终显示尺寸下检查；连续输入则要控制角色实例和特效数量。素材拆得清楚，运行时才有空间组合出变化，也更容易逐层调整。" },
+    ],
+  },
+  {
+    id: "mainline-rush", title: "主线突进 / 虚数潜航艇", short: "前方的敌人锁定了你。现在变道躲开，还是等它出手，再用重炮反击？",
+    category: "Lab", source: "personal", period: "2026", status: "在线试玩",
+    role: "驾驶与战斗玩法设计、关卡编排、网页端开发",
+    result: "32 章可自由挑战，每章 9 波战斗，支持触屏和键盘操作",
+    tags: ["FGO 同人", "驾驶射击", "Three.js"],
+    url: "https://mainline-rush.zxi8861.chatgpt.site/", visitLabel: "在线试玩",
+    gallery: [
+      { src: "/assets/portfolio/mainline-rush/01-fuyuki.jpg", alt: "从虚数潜航艇驾驶舱看向冬木街道，骷髅兵向车头逼近，路面亮起红色预警线", label: "01 / 冬木街道上的第一波交战" },
+      { src: "/assets/portfolio/mainline-rush/02-counter.jpg", alt: "雪山前的冰雪之狼锁定车道，机炮射出蓝色曳光，右侧显示迎击按钮", label: "02 / 冰雪之狼锁定车道，等待反击时机" },
+      { src: "/assets/portfolio/mainline-rush/03-mods.jpg", alt: "第二波结束后的三张改装卡，分别是重型撞角、电弧炮和动能回收", label: "03 / 波次间选择本局改装" },
+      { src: "/assets/portfolio/mainline-rush/04-garage.jpg", alt: "虚数潜航艇强化面板列出动力核心、复合装甲与充能回路的升级花费", label: "04 / 用沿途收集的 QP 强化潜航艇" },
+    ],
+    sections: [
+      { label: "玩法起点", text: "把 FGO 主线里的冬木、奥尔良和北欧做成可以亲自驾驶穿过的关卡。玩家从驾驶舱看出去，前方既是要走的路，也是战场。左右移动能躲避攻击，也能主动撞向敌人。" },
+      { label: "一局怎么玩", flow: ["选章出发", "撞击迎敌", "途中改装", "追击首领"], text: "潜航艇自动前进，机炮扫射两侧。用 A / D 或拖动屏幕切换位置，按 J 发射重炮。攒满能量后按 E 冲刺，可以冲散敌群、清除来袭攻击，顺路吸取各条车道的 QP。" },
+      { label: "机炮已经自动开火，玩家还要做什么？", cards: [
+        { title: "看路线，决定躲还是撞", text: "敌人锁定的是当时的车道。两条红线亮起后，横移就能避开这一击。若前方有机会撞散敌群，也可以留在原地准备迎击。" },
+        { title: "看动作，决定何时开炮", text: "敌人蓄力时开炮能打断攻击。再等一拍，等它出手后、命中前开炮，就能触发完美反击，波及周围敌人，获得更多冲刺能量。" },
+      ] },
+      { label: "两种升级，各自解决什么问题", text: "第 2、4、6、8 波后有改装机会。选重型撞角，就多找机会正面撞击。选电弧炮，则能一次打到多个目标。这些选择只影响当局。回到主界面，沿途收集的 QP 还能永久提升动力、装甲和充能能力。" },
+      { label: "设计复盘", text: "战斗节奏快，玩家很少有时间低头看数值。于是把危险范围画在路面上，用敌人的蓄力动作提示时机，再用金色冲击波、蓝色曳光和紫色电弧区分攻击来源。视线留在前方，就能做出下一次判断。" },
+    ],
+  },
+  {
+    id: "furry-miles", title: "毛茸茸的远方 / Furry Miles", short: "同一段山路，可以慢慢看风景，也可以和七位对手抢第一个弯。",
+    category: "Lab", source: "personal", period: "2026", status: "在线试玩",
+    role: "赛道与竞速规则设计、角色交互、网页端开发",
+    result: "4 条主题路线，16 个旅行目的地，支持单人旅行和八人竞速",
+    tags: ["休闲竞速", "道具赛", "Three.js"],
+    url: "https://furry-miles.zxi8861.chatgpt.site/", visitLabel: "在线试玩",
+    gallery: [
+      { src: "/assets/portfolio/furry-miles/01-snow.jpg", alt: "暮雪山巅封面上的小浣熊和四条路线，下方可选单人滑行与八人赛事", label: "01 / 选旅行伙伴，领一张单人或竞赛车票" },
+      { src: "/assets/portfolio/furry-miles/02-race.jpg", alt: "暮雪山巅欢乐道具赛的八位滑雪选手一同冲出起跑线", label: "02 / 欢乐道具赛，八位选手同时出发" },
+      { src: "/assets/portfolio/furry-miles/03-fork.jpg", alt: "小狐狸驾车来到秋日山路的岔口，路牌指向谷底连弯与山脊速降", label: "03 / 在谷底连弯与山脊速降之间选路" },
+      { src: "/assets/portfolio/furry-miles/04-river.jpg", alt: "小水獭划着皮艇沿山谷河道冲刺，前方有跃出水面的鱼", label: "04 / 小水獭的溪谷漂流" },
+      { src: "/assets/portfolio/furry-miles/05-selfie.jpg", alt: "漂流终点的纪念卡展示小水獭自拍、本次用时、星星和得分", label: "05 / 到站后收下这次旅行的自拍" },
+    ],
+    sections: [
+      { label: "一条赛道，两种心情", text: "有时打开游戏只想划一段水，看鱼从船边跃过。有时又想看看，刚刚那个弯能不能过得更快。把这两种玩法放在同一条路上，出发时用两张车票来选。" },
+      { label: "从车票选择节奏", cards: [
+        { title: "黄票 · 单人旅行", text: "一趟 1 公里，可以沿星轨练习跳跃和冲刺。切到自由旅行后，关掉计分和擦边减速，沿途仍能遇见小动物、选路和拍照。" },
+        { title: "红票 · 八人赛事", text: "与七位虚拟对手同场跑三圈。经典竞速比用时，欢乐道具赛能攻防，四季锦标赛则把四站的成绩累加排名。" },
+      ] },
+      { label: "新手能过弯，熟手怎么拉开差距？", process: [
+        { title: "把方向交给玩家，把跟弯交给游戏", detail: "角色自动前进并跟随道路转弯。擦到边缘只会短暂减速，回到路中间即可恢复。滑雪、漂流、骑行和自驾共用这套操作。" },
+        { title: "让松手的时机也有价值", detail: "沿箭头向弯道内侧压，等提示变绿再松手，就能触发小喷并补充冲刺能量。跟车时等气流变金，再从侧面切出去，还能借风超车。" },
+      ] },
+      { label: "岔路决定最后一张照片", flow: ["选路线", "两次选路", "抵达终点", "收藏自拍"], text: "每条路线在 190 米和 590 米各有一次选择。两次选择组合出四个终点，四条路线一共能收集 16 张自拍。下一趟想去哪里，可以先翻手帐看缺哪张照片。" },
+      { label: "设计复盘", text: "把单人最高分、赛事用时和旅行相册分开记录。想争名次的人可以反复练同一个弯，喜欢探索的人也有理由在下一个路口拐向另一边。" },
+    ],
+  },
+  {
+    id: "home-anywhere", title: "Home Anywhere / 3D 家装", short: "把沙发挪到窗边，再坐下来看看，从这里能看见多少中央公园。",
+    category: "Lab", source: "personal", period: "2026", status: "在线试玩",
+    role: "住宅场景策划、家装编辑与漫步交互设计、网页端开发",
+    result: "13 处旅居住宅，支持自选户型、室内外布置和独立存档",
+    tags: ["环球旅居", "自由装修", "Three.js"],
+    url: "https://home-anywhere.zxi8861.chatgpt.site/", visitLabel: "在线试玩",
+    gallery: [
+      { src: "/assets/portfolio/home-anywhere/01-living.jpg", alt: "曼哈顿公寓客厅全景，阳光从面向中央公园的落地窗照进来", label: "01 / 从客厅望向纽约中央公园" },
+      { src: "/assets/portfolio/home-anywhere/02-furniture.jpg", alt: "全景顶层的立体户型和家具目录，可选座椅、落地灯与绿植", label: "02 / 在立体户型中挑选和摆放家具" },
+      { src: "/assets/portfolio/home-anywhere/03-walls.jpg", alt: "俯视图展示房间与走道，右侧可选择内墙的高度或拆除隔墙", label: "03 / 切到俯视图调整隔墙" },
+      { src: "/assets/portfolio/home-anywhere/04-decor.jpg", alt: "装修面板展示整屋风格、分房间设置和材质色板", label: "04 / 选择整屋风格，再按房间调整材质" },
+      { src: "/assets/portfolio/home-anywhere/05-paris.jpg", alt: "巴黎左岸住宅的三角钢琴与绿色沙发，拱窗外是落日中的埃菲尔铁塔", label: "05 / 黄昏时分的巴黎左岸音乐客厅" },
+    ],
+    sections: [
+      { label: "从窗边开始", text: "第一次进屋，视角停在窗边的座位上。可以走到露台，挑张唱片，或换一座城市住上片刻。游戏没有货币、任务和倒计时，看到想改的地方，随时就能开始布置。" },
+      { label: "从看房到试住", flow: ["选住宅", "改户型", "摆家具", "走进房间"], text: "从曼哈顿顶层、巴黎左岸到乌布庭院，每处住宅都有自己的格局和窗景。可以沿用现成布置，也可以重新组合卧室、起居空间和厨卫。" },
+      { label: "平面图上放得下，住进去合适吗？", cards: [
+        { title: "俯视时，先看空间关系", text: "在俯视图里拖出隔墙，绿色表示可放置，红色提示长度不足或有阻挡。家具可以移动、旋转、换色，放不下时会回到原位。" },
+        { title: "坐下后，再看真实视线", text: "切回漫步模式，从门厅走到沙发旁，按 E 坐下。茶几会不会挡路，椅背会不会挡住窗景，换到人的视角更容易判断。" },
+      ] },
+      { label: "让窗景也有远近", text: "走近落地窗时，近处的树和楼房应该比远处的天际线移动得更快。近处街道、树木和车船放进三维场景，远处地标用全景插画表现。转头看窗户两侧，也能看到街区沿着建筑延伸。" },
+      { label: "设计复盘", text: "换城市和改户型都值得试一试，前提是还能回到自己布置好的家。每个地点按户型分别存档，局部调整可以撤销、重做，换设备前也能导出整份布置。" },
     ],
   },
   {

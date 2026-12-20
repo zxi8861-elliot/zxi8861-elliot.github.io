@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6fa" />
+    <link rel="preload" as="font" type="font/woff2" href="/hsin/fonts/DepartureMono-Regular.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/hsin/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2" crossorigin />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23f4f6fa'/%3E%3Cg fill='none' stroke='%2324232c' stroke-width='2.2' transform='translate(0 6)'%3E%3Cpath d='M10 20a8 8 0 1 1 7.16-11.58l1.68 3.36A8 8 0 1 0 26 4H10M26 4a8 8 0 1 1-7.16 11.58l-1.68-3.36A8 8 0 1 0 10 20h16'/%3E%3Ccircle cx='10' cy='12' r='2.4'/%3E%3Ccircle cx='26' cy='12' r='2.4'/%3E%3C/g%3E%3C/svg%3E" />
+    <title>HSIN · AI 产品经理作品集</title>
+    <meta name="description" content="HSIN 的 AI 产品作品集：工作案例、个人实验与知识沉淀。" />
+    <!-- Vite resolves this local import inline, before the app stylesheet. -->
+    <style>@font-face {
+  font-family: "HSIN Counter";
+  src: url("/hsin/fonts/DepartureMono-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+#hsin-retry:not([hidden]) {
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 22px;
+  font: 15px/1.6 system-ui, sans-serif;
+  color: #24232c;
+  background: linear-gradient(145deg, #ccdbea, #e4e6f2 52%, #d7e2f2);
+}
+
+#hsin-retry button {
+  padding: 10px 24px;
+  border-radius: 24px;
+  border: 0;
+  color: white;
+  background: #24232c;
+  cursor: pointer;
+  font: inherit;
+}
+
+#hsin-opening {
+  --diameter: min(32vw, 50vh, 540px);
+  --diameter: min(32vw, 50svh, 540px);
+  --ink: #24232c;
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pinch-zoom;
+  user-select: none;
+  color: var(--ink);
+  font: 400 14px/1 "HSIN Counter", "PingFang SC", "Microsoft YaHei", monospace;
+  background:
+    radial-gradient(ellipse at 50% 48%, #fbfcff 1%, transparent 61%),
+    radial-gradient(ellipse at 86% 13%, #d8d4f2, transparent 57%),
+    radial-gradient(ellipse at 39% 2%, #eedfe7, transparent 46%),
+    radial-gradient(ellipse at 5% 88%, #bccfed, transparent 60%),
+    linear-gradient(145deg, #ccdbea, #e4e6f2 52%, #d7e2f2);
+}
+
+#hsin-opening:not([hidden]) { display: grid; place-items: center; }
+
+#hsin-opening::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  background: conic-gradient(from 90deg at 58% 58%, white 90deg, transparent 0) 0 0 / 7px 7px;
+  mask-image: radial-gradient(ellipse, #0001 15%, #0006 45%, #000a 72%);
+  transform: perspective(100vmax) rotateX(15deg) rotateZ(-3deg);
+}
+
+.op-bar {
+  position: absolute;
+  inset: env(safe-area-inset-top, 0px) clamp(22px, 2.45vw, 56px) auto;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.op-bar span, .op-bar button { display: flex; align-items: center; gap: 9px; }
+
+.op-bar span svg { width: 35px; }
+
+.op-bar button {
+  color: inherit;
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.op-bar button:hover { color: #425b9e; }
+
+.op-bar button:focus-visible { outline: 2px solid #425b9e; outline-offset: 4px; }
+
+.op-deck {
+  position: relative;
+  width: var(--diameter);
+  height: var(--diameter);
+  display: grid;
+  place-items: center;
+}
+
+.op-mark {
+  position: absolute;
+  inset: 25% -81% 25% -83%;
+  display: flex;
+  justify-content: space-between;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9;
+}
+
+.op-mark svg { height: 100%; width: auto; overflow: visible; }
+
+.op-reel, .op-reel svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Stationary light and winding grooves under the moving drive assembly. */
+
+.op-reel::before, .op-reel::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.op-reel::before {
+  inset: 7.5%;
+  background:
+    radial-gradient(closest-side, transparent 84%, #2b254598 86%, #ffffffbf 91%, #d4ddff80 94%, #191b32 99%),
+    repeating-radial-gradient(closest-side, #14172d55 0 .5px, #fff2 1px, transparent 1.7px),
+    conic-gradient(from -40deg,
+      #252636, #bccbed 7%, #fff 9%, #8d94b9 10%, #323447 14%, #171827 23%,
+      #686d91 28%, #cedafa 31%, #948aab 35%, #232435 40%, #3d3b56 49%,
+      #8595bc 56%, #effbff 58%, #aab9d9 61%, #3e425c 67%, #1a1b2b 71%,
+      #626788 80%, #e5d9f9 83%, #fbfbff 84%, #525972 91%, #252636);
+  box-shadow:
+    0 2px 1px #41415b, 1px 5px 2px #73769880, 0 7px 8px #52567a40,
+    0 calc(var(--diameter) * .055) calc(var(--diameter) * .09) #4a53854d;
+}
+
+.op-reel::after {
+  inset: 8%;
+  background: linear-gradient(125deg, #e4fbff90 7%, #fff1 22%, transparent 30% 54%, #e3daff38 65%, transparent 71%);
+  box-shadow: inset 2px 2px 1px #fff, inset -2px -2px 2px #f4f0ffbb;
+}
+
+.op-rotor {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: op-wind 2.4s linear infinite;
+}
+
+@keyframes op-wind { to { transform: rotate(360deg); } }
+
+.op-progress {
+  position: relative;
+  font-size: calc(var(--diameter) * .104);
+  letter-spacing: -.065em;
+  padding-right: .065em;
+}
+
+.op-progress small {
+  margin-left: .08em;
+  font-size: .62em;
+}
+
+.op-label {
+  position: absolute;
+  top: calc(100% + clamp(15px, 3svh, 32px));
+  font-size: clamp(12px, 1vw, 16px);
+  letter-spacing: .18em;
+  padding-left: .18em;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  #hsin-opening { --diameter: min(72vw, 40svh, 480px); }
+  .op-mark {
+    inset: auto auto calc(100% + 3svh);
+    width: 114%;
+    height: 36%;
+  }
+}
+
+@media (max-width: 760px), (max-height: 480px) {
+  .op-bar { height: 60px; inset-inline: clamp(12px, 4vw, 20px); font-size: 13px; }
+  .op-bar span svg { width: 27px; }
+  #hsin-opening::before { background-size: 6px 6px; }
+}
+
+@media (max-height: 520px) and (max-aspect-ratio: 1/1) {
+  #hsin-opening { --diameter: 35svh; }
+  .op-deck { top: 5svh; }
+}
+
+@media (max-height: 315px) {
+  .op-bar { height: 44px; }
+  .op-label { display: none; }
+}
+
+/* Cut through the front plate without transforming the real WebGL stage. */
+
+@property --op-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+#hsin-opening[data-open] {
+  animation: op-iris .76s cubic-bezier(.65,0,.2,1) both;
+  mask-image: radial-gradient(circle, transparent var(--op-radius), black calc(var(--op-radius) + 1px));
+}
+
+#hsin-opening[data-open]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #fff var(--op-radius),
+    #d1faff calc(var(--op-radius) + 2px), #fff calc(var(--op-radius) + 4px),
+    #dccbff96 calc(var(--op-radius) + 9px), transparent calc(var(--op-radius) + 36px));
+}
+
+@keyframes op-iris {
+  from { --op-radius: 0px; }
+  75% { opacity: 1; }
+  to { --op-radius: 73vmax; opacity: 0; }
+}
+
+[data-open] .op-reel { animation: op-lift .62s cubic-bezier(.63,0,.23,1) both; }
+
+[data-open] .op-mark svg:first-child { animation: op-left .55s cubic-bezier(.48,0,.29,1) both; }
+
+[data-open] .op-mark svg:last-child { animation: op-right .56s .055s cubic-bezier(.48,0,.29,1) both; }
+
+[data-open] :is(.op-progress, .op-label, .op-bar) { animation: op-out .16s both; }
+
+@keyframes op-lift { to { transform: scale(1.42) rotate(55deg); } }
+
+@keyframes op-left { to { opacity: 0; transform: translate(-23%, -14%); } }
+
+@keyframes op-right { to { opacity: 0; transform: translate(25%, 14%); } }
+
+@keyframes op-out { to { opacity: 0; } }
+
+#hsin-opening[data-open][data-short] { animation: op-out .18s both; mask: none; }
+
+#hsin-opening[data-short]::after { display: none; }
+
+#hsin-opening:is([data-short], [data-skip]) * { animation: none; }
+
+#hsin-opening[data-skip] button { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  #hsin-opening, #hsin-opening * { animation: none !important; }
+}</style>
+    <script type="module" crossorigin src="/hsin/assets/index-avVlpj_W.js"></script>
+  </head>
+  <body>
+    <div id="root">
+      <!-- React replaces this fallback on its first commit. -->
+      <div id="hsin-retry" hidden>
+        <p role="alert">页面加载遇到问题，请检查网络后重试。</p>
+        <button type="button">重新加载</button>
+      </div>
+    </div>
+    <div id="hsin-opening" hidden>
+      <div class="op-bar">
+        <span aria-hidden="true">
+          <svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.65">
+            <path d="M10 20a8 8 0 1 1 7.16-11.58l1.68 3.36A8 8 0 1 0 26 4H10M26 4a8 8 0 1 1-7.16 11.58l-1.68-3.36A8 8 0 1 0 10 20h16" />
+            <circle cx="10" cy="12" r="2.4"/><circle cx="26" cy="12" r="2.4"/>
+          </svg>
+          C-90
+        </span>
+        <button type="button" aria-label="跳过开场" aria-keyshortcuts="Escape">
+          [ 跳过 <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><path d="M1 1v10l7-5zm7 0v10l7-5z"/></svg> ]
+        </button>
+      </div>
+      <div class="op-deck">
+        <div class="op-mark" aria-hidden="true">
+          <svg viewBox="0 0 152 100">
+            <path d="M5 1V99M63 1V99M5 49H63M146 27C145 -4 91 -3 91 26C91 55 147 40 147 73C147 103 90 103 89 72"/>
+          </svg>
+          <svg viewBox="0 0 122 100">
+            <path d="M5 1V99M48 99V5H50L115 95H117V1"/>
+          </svg>
+        </div>
+        <div class="op-reel" aria-hidden="true">
+          <svg viewBox="-200 -200 400 400" fill="none">
+            <defs>
+              <linearGradient id="op-chrome" x1=".12" x2=".79" y2="1">
+                <stop stop-color="#fdfdff"/><stop offset=".095" stop-color="#8591b2"/>
+                <stop offset=".16" stop-color="#fff"/><stop offset=".29" stop-color="#48506b"/>
+                <stop offset=".32" stop-color="#242539"/><stop offset=".47" stop-color="#d8e4fc"/>
+                <stop offset=".54" stop-color="#fff"/><stop offset=".66" stop-color="#a9b4d2"/>
+                <stop offset=".81" stop-color="#3d3951"/><stop offset=".87" stop-color="#d3c7ee"/>
+                <stop offset=".95" stop-color="#fff"/><stop offset="1" stop-color="#3d465e"/>
+              </linearGradient>
+              <linearGradient id="op-glass" x1=".25" x2=".75" y2="1">
+                <stop stop-color="#fff"/><stop offset=".23" stop-color="#c0ceed" stop-opacity=".4"/>
+                <stop offset=".4" stop-color="#fff" stop-opacity=".8"/>
+                <stop offset=".42" stop-color="#dfebff" stop-opacity=".3"/>
+                <stop offset=".82" stop-color="#f5f4ff" stop-opacity=".6"/><stop offset="1" stop-color="#acb6d2"/>
+              </linearGradient>
+              <g id="op-spoke">
+                <!-- Bevel, recessed slot, screw and inner drive tooth. -->
+                <path d="M-17 -101L-22 -139Q-23 -146 -15 -147Q0 -149 15 -147Q23 -146 22 -139L17 -101Z"
+                  fill="url(#op-glass)" stroke="url(#op-chrome)" stroke-width="3"/>
+                <path d="M-16 -102L-20 -140Q-21 -145 -13 -145M-16 -127L17 -139" stroke="white" stroke-width="1.6"/>
+                <circle cy="-127" r="7.5" stroke="#fff" fill="url(#op-chrome)"/>
+                <circle cy="-127" r="5" stroke="#38425b" fill="#b7c1d7"/>
+                <path d="M-3 -127H3M0 -130V-124" stroke="#363847" stroke-width="2"/>
+                <path d="M-10 -93H10L9 -77Q9 -74 6 -74H-6Q-9 -74 -9 -77Z"
+                  fill="url(#op-chrome)" stroke="#373952" stroke-width="1.4"/>
+                <path d="M-7 -91V-77H6" stroke="white" stroke-width="1.5"/>
+              </g>
+            </defs>
+            <circle r="191" pathLength="100" stroke="#30374a" stroke-opacity=".44" stroke-width="5" stroke-dasharray=".08 .92"/>
+            <circle r="191" pathLength="100" stroke="#30374a" stroke-width="11" stroke-dasharray=".1 4.9"/>
+            <circle class="op-meter" r="181" pathLength="100" stroke="currentColor" stroke-width="3"
+              stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90)"/>
+            <circle r="166" stroke="url(#op-chrome)" stroke-width="9"/>
+            <circle r="168" stroke="#fff" stroke-width="2"/>
+            <circle r="161" stroke="#373d54" stroke-width="1.5"/>
+            <circle r="155" stroke="#fff" stroke-opacity=".76" stroke-width="3"/>
+            <circle r="149" stroke="url(#op-chrome)" stroke-width="6"/>
+            <circle r="103" stroke="url(#op-chrome)" stroke-width="12"/>
+            <circle r="106" stroke="white" stroke-width="2.5"/>
+            <circle r="98" stroke="#292b37" stroke-width="2"/>
+            <circle r="93" stroke="url(#op-chrome)" stroke-width="6" fill="#e0e8f9"/>
+            <circle r="89" stroke="white" stroke-width="2" fill="url(#op-glass)"/>
+            <g class="op-rotor">
+              <use href="#op-spoke"/><use href="#op-spoke" transform="rotate(60)"/>
+              <use href="#op-spoke" transform="rotate(120)"/><use href="#op-spoke" transform="rotate(180)"/>
+              <use href="#op-spoke" transform="rotate(240)"/><use href="#op-spoke" transform="rotate(300)"/>
+            </g>
+            <circle r="70" stroke="url(#op-chrome)" stroke-width="3"/>
+            <circle r="67" stroke="white" fill="url(#op-glass)"/>
+            <path d="M-153 -41A159 159 0 0 1 -62 -146M145 65A159 159 0 0 1 85 134" stroke="white" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="op-progress" role="progressbar" aria-label="正在加载 HSIN 首页" aria-valuenow="0">
+          <span>0</span><small>%</small>
+        </div>
+        <div class="op-label" aria-hidden="true">LOADING</div>
+      </div>
+    </div>
+    <script>
+      // Remain skippable even on a slow or failed module request.
+      (() => {
+        const intro = document.getElementById("hsin-opening");
+        const root = document.getElementById("root");
+        const retry = document.getElementById("hsin-retry");
+        retry.querySelector("button").addEventListener("click", () => location.reload());
+        // A module request may stall before the entry script itself executes.
+        setTimeout(() => {
+          if (retry.isConnected) retry.hidden = false;
+        }, 5000);
+        const navigation = performance.getEntriesByType("navigation")[0];
+        if ((location.hash && location.hash !== "#home") || navigation?.type === "back_forward" || history.state?.tapePosition?.y) {
+          intro.remove();
+          return;
+        }
+        const listeners = new AbortController();
+        const options = { signal: listeners.signal };
+        function close() {
+          clearTimeout(safety);
+          listeners.abort();
+          root.inert = false;
+          intro.remove();
+        }
+        function skip() {
+          if (!retry.isConnected) return close();
+          // No page to uncover yet. Stop motion and release on the first commit.
+          intro.setAttribute("data-skip", "");
+          intro.querySelector("button").disabled = true;
+        }
+        const safety = setTimeout(close, 5000);
+        root.inert = true;
+        intro.hidden = false;
+        for (const event of ["pagehide", "hashchange", "popstate"]) addEventListener(event, close, options);
+        intro.addEventListener("finish", close, options);
+        intro.querySelector("button").addEventListener("click", skip, options);
+        addEventListener("keydown", event => {
+          if (event.key === "Escape") skip();
+          else if (["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "PageDown", "PageUp", "Home", "End"].includes(event.key)
+            || (event.key === " " && event.target === document.body)) event.preventDefault();
+        }, options);
+      })();
+    </script>
+  </body>
+</html>

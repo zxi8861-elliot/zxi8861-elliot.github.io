@@ -1,0 +1,213 @@
+@font-face {
+  font-family: "HSIN Counter";
+  src: url("/fonts/DepartureMono-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+#hsin-retry:not([hidden]) {
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 22px;
+  font: 15px/1.6 system-ui, sans-serif;
+  color: #24232c;
+  background: linear-gradient(145deg, #ccdbea, #e4e6f2 52%, #d7e2f2);
+}
+#hsin-retry button {
+  padding: 10px 24px;
+  border-radius: 24px;
+  border: 0;
+  color: white;
+  background: #24232c;
+  cursor: pointer;
+  font: inherit;
+}
+#hsin-opening {
+  --diameter: min(32vw, 50vh, 540px);
+  --diameter: min(32vw, 50svh, 540px);
+  --ink: #24232c;
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pinch-zoom;
+  user-select: none;
+  color: var(--ink);
+  font: 400 14px/1 "HSIN Counter", "PingFang SC", "Microsoft YaHei", monospace;
+  background:
+    radial-gradient(ellipse at 50% 48%, #fbfcff 1%, transparent 61%),
+    radial-gradient(ellipse at 86% 13%, #d8d4f2, transparent 57%),
+    radial-gradient(ellipse at 39% 2%, #eedfe7, transparent 46%),
+    radial-gradient(ellipse at 5% 88%, #bccfed, transparent 60%),
+    linear-gradient(145deg, #ccdbea, #e4e6f2 52%, #d7e2f2);
+}
+#hsin-opening:not([hidden]) { display: grid; place-items: center; }
+#hsin-opening::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  background: conic-gradient(from 90deg at 58% 58%, white 90deg, transparent 0) 0 0 / 7px 7px;
+  mask-image: radial-gradient(ellipse, #0001 15%, #0006 45%, #000a 72%);
+  transform: perspective(100vmax) rotateX(15deg) rotateZ(-3deg);
+}
+
+.op-bar {
+  position: absolute;
+  inset: env(safe-area-inset-top, 0px) clamp(22px, 2.45vw, 56px) auto;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.op-bar span, .op-bar button { display: flex; align-items: center; gap: 9px; }
+.op-bar span svg { width: 35px; }
+.op-bar button {
+  color: inherit;
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.op-bar button:hover { color: #425b9e; }
+.op-bar button:focus-visible { outline: 2px solid #425b9e; outline-offset: 4px; }
+
+.op-deck {
+  position: relative;
+  width: var(--diameter);
+  height: var(--diameter);
+  display: grid;
+  place-items: center;
+}
+.op-mark {
+  position: absolute;
+  inset: 25% -81% 25% -83%;
+  display: flex;
+  justify-content: space-between;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9;
+}
+.op-mark svg { height: 100%; width: auto; overflow: visible; }
+.op-reel, .op-reel svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Stationary light and winding grooves under the moving drive assembly. */
+.op-reel::before, .op-reel::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.op-reel::before {
+  inset: 7.5%;
+  background:
+    radial-gradient(closest-side, transparent 84%, #2b254598 86%, #ffffffbf 91%, #d4ddff80 94%, #191b32 99%),
+    repeating-radial-gradient(closest-side, #14172d55 0 .5px, #fff2 1px, transparent 1.7px),
+    conic-gradient(from -40deg,
+      #252636, #bccbed 7%, #fff 9%, #8d94b9 10%, #323447 14%, #171827 23%,
+      #686d91 28%, #cedafa 31%, #948aab 35%, #232435 40%, #3d3b56 49%,
+      #8595bc 56%, #effbff 58%, #aab9d9 61%, #3e425c 67%, #1a1b2b 71%,
+      #626788 80%, #e5d9f9 83%, #fbfbff 84%, #525972 91%, #252636);
+  box-shadow:
+    0 2px 1px #41415b, 1px 5px 2px #73769880, 0 7px 8px #52567a40,
+    0 calc(var(--diameter) * .055) calc(var(--diameter) * .09) #4a53854d;
+}
+.op-reel::after {
+  inset: 8%;
+  background: linear-gradient(125deg, #e4fbff90 7%, #fff1 22%, transparent 30% 54%, #e3daff38 65%, transparent 71%);
+  box-shadow: inset 2px 2px 1px #fff, inset -2px -2px 2px #f4f0ffbb;
+}
+.op-rotor {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: op-wind 2.4s linear infinite;
+}
+@keyframes op-wind { to { transform: rotate(360deg); } }
+.op-progress {
+  position: relative;
+  font-size: calc(var(--diameter) * .104);
+  letter-spacing: -.065em;
+  padding-right: .065em;
+}
+.op-progress small {
+  margin-left: .08em;
+  font-size: .62em;
+}
+.op-label {
+  position: absolute;
+  top: calc(100% + clamp(15px, 3svh, 32px));
+  font-size: clamp(12px, 1vw, 16px);
+  letter-spacing: .18em;
+  padding-left: .18em;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  #hsin-opening { --diameter: min(72vw, 40svh, 480px); }
+  .op-mark {
+    inset: auto auto calc(100% + 3svh);
+    width: 114%;
+    height: 36%;
+  }
+}
+@media (max-width: 760px), (max-height: 480px) {
+  .op-bar { height: 60px; inset-inline: clamp(12px, 4vw, 20px); font-size: 13px; }
+  .op-bar span svg { width: 27px; }
+  #hsin-opening::before { background-size: 6px 6px; }
+}
+@media (max-height: 520px) and (max-aspect-ratio: 1/1) {
+  #hsin-opening { --diameter: 35svh; }
+  .op-deck { top: 5svh; }
+}
+@media (max-height: 315px) {
+  .op-bar { height: 44px; }
+  .op-label { display: none; }
+}
+
+/* Cut through the front plate without transforming the real WebGL stage. */
+@property --op-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+#hsin-opening[data-open] {
+  animation: op-iris .76s cubic-bezier(.65,0,.2,1) both;
+  mask-image: radial-gradient(circle, transparent var(--op-radius), black calc(var(--op-radius) + 1px));
+}
+#hsin-opening[data-open]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #fff var(--op-radius),
+    #d1faff calc(var(--op-radius) + 2px), #fff calc(var(--op-radius) + 4px),
+    #dccbff96 calc(var(--op-radius) + 9px), transparent calc(var(--op-radius) + 36px));
+}
+@keyframes op-iris {
+  from { --op-radius: 0px; }
+  75% { opacity: 1; }
+  to { --op-radius: 73vmax; opacity: 0; }
+}
+[data-open] .op-reel { animation: op-lift .62s cubic-bezier(.63,0,.23,1) both; }
+[data-open] .op-mark svg:first-child { animation: op-left .55s cubic-bezier(.48,0,.29,1) both; }
+[data-open] .op-mark svg:last-child { animation: op-right .56s .055s cubic-bezier(.48,0,.29,1) both; }
+[data-open] :is(.op-progress, .op-label, .op-bar) { animation: op-out .16s both; }
+@keyframes op-lift { to { transform: scale(1.42) rotate(55deg); } }
+@keyframes op-left { to { opacity: 0; transform: translate(-23%, -14%); } }
+@keyframes op-right { to { opacity: 0; transform: translate(25%, 14%); } }
+@keyframes op-out { to { opacity: 0; } }
+#hsin-opening[data-open][data-short] { animation: op-out .18s both; mask: none; }
+#hsin-opening[data-short]::after { display: none; }
+#hsin-opening:is([data-short], [data-skip]) * { animation: none; }
+#hsin-opening[data-skip] button { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  #hsin-opening, #hsin-opening * { animation: none !important; }
+}

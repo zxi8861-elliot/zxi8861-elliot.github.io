@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6fa" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/DepartureMono-Regular.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2" crossorigin />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23f4f6fa'/%3E%3Cg fill='none' stroke='%2324232c' stroke-width='2.2' transform='translate(0 6)'%3E%3Cpath d='M10 20a8 8 0 1 1 7.16-11.58l1.68 3.36A8 8 0 1 0 26 4H10M26 4a8 8 0 1 1-7.16 11.58l-1.68-3.36A8 8 0 1 0 10 20h16'/%3E%3Ccircle cx='10' cy='12' r='2.4'/%3E%3Ccircle cx='26' cy='12' r='2.4'/%3E%3C/g%3E%3C/svg%3E" />
+    <title>HSIN · AI 产品经理作品集</title>
+    <meta name="description" content="HSIN 的 AI 产品作品集：工作案例、个人实验与知识沉淀。" />
+    <!-- Vite resolves this local import inline, before the app stylesheet. -->
+    <style>@import "./src/styles/opening.css";</style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- React replaces this fallback on its first commit. -->
+      <div id="hsin-retry" hidden>
+        <p role="alert">页面加载遇到问题，请检查网络后重试。</p>
+        <button type="button">重新加载</button>
+      </div>
+    </div>
+    <div id="hsin-opening" hidden>
+      <div class="op-bar">
+        <span aria-hidden="true">
+          <svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.65">
+            <path d="M10 20a8 8 0 1 1 7.16-11.58l1.68 3.36A8 8 0 1 0 26 4H10M26 4a8 8 0 1 1-7.16 11.58l-1.68-3.36A8 8 0 1 0 10 20h16" />
+            <circle cx="10" cy="12" r="2.4"/><circle cx="26" cy="12" r="2.4"/>
+          </svg>
+          C-90
+        </span>
+        <button type="button" aria-label="跳过开场" aria-keyshortcuts="Escape">
+          [ 跳过 <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><path d="M1 1v10l7-5zm7 0v10l7-5z"/></svg> ]
+        </button>
+      </div>
+      <div class="op-deck">
+        <div class="op-mark" aria-hidden="true">
+          <svg viewBox="0 0 152 100">
+            <path d="M5 1V99M63 1V99M5 49H63M146 27C145 -4 91 -3 91 26C91 55 147 40 147 73C147 103 90 103 89 72"/>
+          </svg>
+          <svg viewBox="0 0 122 100">
+            <path d="M5 1V99M48 99V5H50L115 95H117V1"/>
+          </svg>
+        </div>
+        <div class="op-reel" aria-hidden="true">
+          <svg viewBox="-200 -200 400 400" fill="none">
+            <defs>
+              <linearGradient id="op-chrome" x1=".12" x2=".79" y2="1">
+                <stop stop-color="#fdfdff"/><stop offset=".095" stop-color="#8591b2"/>
+                <stop offset=".16" stop-color="#fff"/><stop offset=".29" stop-color="#48506b"/>
+                <stop offset=".32" stop-color="#242539"/><stop offset=".47" stop-color="#d8e4fc"/>
+                <stop offset=".54" stop-color="#fff"/><stop offset=".66" stop-color="#a9b4d2"/>
+                <stop offset=".81" stop-color="#3d3951"/><stop offset=".87" stop-color="#d3c7ee"/>
+                <stop offset=".95" stop-color="#fff"/><stop offset="1" stop-color="#3d465e"/>
+              </linearGradient>
+              <linearGradient id="op-glass" x1=".25" x2=".75" y2="1">
+                <stop stop-color="#fff"/><stop offset=".23" stop-color="#c0ceed" stop-opacity=".4"/>
+                <stop offset=".4" stop-color="#fff" stop-opacity=".8"/>
+                <stop offset=".42" stop-color="#dfebff" stop-opacity=".3"/>
+                <stop offset=".82" stop-color="#f5f4ff" stop-opacity=".6"/><stop offset="1" stop-color="#acb6d2"/>
+              </linearGradient>
+              <g id="op-spoke">
+                <!-- Bevel, recessed slot, screw and inner drive tooth. -->
+                <path d="M-17 -101L-22 -139Q-23 -146 -15 -147Q0 -149 15 -147Q23 -146 22 -139L17 -101Z"
+                  fill="url(#op-glass)" stroke="url(#op-chrome)" stroke-width="3"/>
+                <path d="M-16 -102L-20 -140Q-21 -145 -13 -145M-16 -127L17 -139" stroke="white" stroke-width="1.6"/>
+                <circle cy="-127" r="7.5" stroke="#fff" fill="url(#op-chrome)"/>
+                <circle cy="-127" r="5" stroke="#38425b" fill="#b7c1d7"/>
+                <path d="M-3 -127H3M0 -130V-124" stroke="#363847" stroke-width="2"/>
+                <path d="M-10 -93H10L9 -77Q9 -74 6 -74H-6Q-9 -74 -9 -77Z"
+                  fill="url(#op-chrome)" stroke="#373952" stroke-width="1.4"/>
+                <path d="M-7 -91V-77H6" stroke="white" stroke-width="1.5"/>
+              </g>
+            </defs>
+            <circle r="191" pathLength="100" stroke="#30374a" stroke-opacity=".44" stroke-width="5" stroke-dasharray=".08 .92"/>
+            <circle r="191" pathLength="100" stroke="#30374a" stroke-width="11" stroke-dasharray=".1 4.9"/>
+            <circle class="op-meter" r="181" pathLength="100" stroke="currentColor" stroke-width="3"
+              stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90)"/>
+            <circle r="166" stroke="url(#op-chrome)" stroke-width="9"/>
+            <circle r="168" stroke="#fff" stroke-width="2"/>
+            <circle r="161" stroke="#373d54" stroke-width="1.5"/>
+            <circle r="155" stroke="#fff" stroke-opacity=".76" stroke-width="3"/>
+            <circle r="149" stroke="url(#op-chrome)" stroke-width="6"/>
+            <circle r="103" stroke="url(#op-chrome)" stroke-width="12"/>
+            <circle r="106" stroke="white" stroke-width="2.5"/>
+            <circle r="98" stroke="#292b37" stroke-width="2"/>
+            <circle r="93" stroke="url(#op-chrome)" stroke-width="6" fill="#e0e8f9"/>
+            <circle r="89" stroke="white" stroke-width="2" fill="url(#op-glass)"/>
+            <g class="op-rotor">
+              <use href="#op-spoke"/><use href="#op-spoke" transform="rotate(60)"/>
+              <use href="#op-spoke" transform="rotate(120)"/><use href="#op-spoke" transform="rotate(180)"/>
+              <use href="#op-spoke" transform="rotate(240)"/><use href="#op-spoke" transform="rotate(300)"/>
+            </g>
+            <circle r="70" stroke="url(#op-chrome)" stroke-width="3"/>
+            <circle r="67" stroke="white" fill="url(#op-glass)"/>
+            <path d="M-153 -41A159 159 0 0 1 -62 -146M145 65A159 159 0 0 1 85 134" stroke="white" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="op-progress" role="progressbar" aria-label="正在加载 HSIN 首页" aria-valuenow="0">
+          <span>0</span><small>%</small>
+        </div>
+        <div class="op-label" aria-hidden="true">LOADING</div>
+      </div>
+    </div>
+    <script>
+      // Remain skippable even on a slow or failed module request.
+      (() => {
+        const intro = document.getElementById("hsin-opening");
+        const root = document.getElementById("root");
+        const retry = document.getElementById("hsin-retry");
+        retry.querySelector("button").addEventListener("click", () => location.reload());
+        // A module request may stall before the entry script itself executes.
+        setTimeout(() => {
+          if (retry.isConnected) retry.hidden = false;
+        }, 5000);
+        const navigation = performance.getEntriesByType("navigation")[0];
+        if ((location.hash && location.hash !== "#home") || navigation?.type === "back_forward" || history.state?.tapePosition?.y) {
+          intro.remove();
+          return;
+        }
+        const listeners = new AbortController();
+        const options = { signal: listeners.signal };
+        function close() {
+          clearTimeout(safety);
+          listeners.abort();
+          root.inert = false;
+          intro.remove();
+        }
+        function skip() {
+          if (!retry.isConnected) return close();
+          // No page to uncover yet. Stop motion and release on the first commit.
+          intro.setAttribute("data-skip", "");
+          intro.querySelector("button").disabled = true;
+        }
+        const safety = setTimeout(close, 5000);
+        root.inert = true;
+        intro.hidden = false;
+        for (const event of ["pagehide", "hashchange", "popstate"]) addEventListener(event, close, options);
+        intro.addEventListener("finish", close, options);
+        intro.querySelector("button").addEventListener("click", skip, options);
+        addEventListener("keydown", event => {
+          if (event.key === "Escape") skip();
+          else if (["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "PageDown", "PageUp", "Home", "End"].includes(event.key)
+            || (event.key === " " && event.target === document.body)) event.preventDefault();
+        }, options);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

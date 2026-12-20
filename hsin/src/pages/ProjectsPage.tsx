@@ -7,13 +7,7 @@ import { Contact, projects, type Project } from "./HomePage";
 type Mode = "Projects" | "Notes" | "Contact";
 const modes: Mode[] = ["Projects", "Notes", "Contact"];
 const labels: Record<Mode, string> = { Projects: "项目实践", Notes: "知识沉淀", Contact: "联系我" };
-const timelineOrder = [
-  "meeting-workflow", "avora", "ai-speed", "ai-design",
-  "ai-ppt", "ai-ppt-lab", "heara", "baoda",
-  "mainline-rush", "furry-miles", "home-anywhere", "lingua-float",
-  "muldo",
-];
-export const timelineProjects = timelineOrder.map((id) => projects.find((project) => project.id === id)).filter((project): project is Project => Boolean(project));
+export const timelineProjects = projects;
 const timelineColumns = 4;
 const timelineRows = Math.ceil(timelineProjects.length / timelineColumns);
 export const portraitGalleryIds = new Set(["ai-speed", "avora", "meeting-workflow"]);
@@ -82,7 +76,7 @@ export function ProjectArtwork({ project, detail = false }: { project: Project; 
   return (
     <div className={`project-artwork project-artwork--${project.id}${detail ? " is-detail" : ""}`} aria-label={`${project.title}项目视觉封面`}>
       <span className="project-artwork-kicker">{project.source === "company" ? "COMPANY PROJECT" : "PERSONAL PROJECT"}</span>
-      <strong>{project.id === "avora" ? "AVORA" : project.id === "meeting-workflow" ? "MEETING → MAKING" : project.id === "muldo" ? "MulDo" : project.id === "lingua-float" ? "LINGUA / FLOAT" : "PPT / REIMAGINED"}</strong>
+      <strong>{project.id === "avora" ? project.title : project.id === "meeting-workflow" ? "MEETING → MAKING" : project.id === "muldo" ? "MulDo" : project.id === "lingua-float" ? "LINGUA / FLOAT" : "PPT / REIMAGINED"}</strong>
       <span className="project-artwork-caption">{project.id === "avora" ? "IMAGE · MUSIC · STORY" : project.id === "meeting-workflow" ? "AGENT SKILLS · CONTENT WORKFLOW" : project.id === "muldo" ? "PEOPLE · AGENTS · PROJECTS" : project.id === "lingua-float" ? "LOCAL AUDIO · LIVE CAPTIONS · TRANSLATION" : "A NEW GENERATION EXPERIENCE"}</span>
       <i aria-hidden="true" />
     </div>

@@ -139,7 +139,8 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-function drawWord(ctx: CanvasRenderingContext2D, style: CSSStyleDeclaration, text: string, w: number, h: number) {
+// Both glass surfaces sample the same live heading, including its CSS baseline.
+export function drawWord(ctx: CanvasRenderingContext2D, style: CSSStyleDeclaration, text: string, w: number, h: number) {
   ctx.resetTransform();
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   ctx.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;

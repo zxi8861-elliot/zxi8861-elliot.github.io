@@ -2,7 +2,7 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
 import "@fontsource-variable/inter-tight/wght.css";
 import "@fontsource/barlow-condensed/latin-500.css";
 import "./styles/global.css";
-import { projects } from "./pages/HomePage";
+import { timelineProjects } from "./pages/ProjectsPage";
 import { PaperGrid, TapeHome } from "./pages/TapeHome";
 import { TapeCase, TapeWorks } from "./pages/TapeWorks";
 import { StudioContactPage } from "./pages/StudioContactPage";
@@ -20,7 +20,7 @@ function readRoute() {
   if (slug === "contact") return { hash, page: "contact", title: "联系" } as const;
   if (["projects", "work", "lab"].includes(slug)) {
     const selected = id || params.get("selected");
-    const project = projects.find((entry) => entry.id === selected);
+    const project = timelineProjects.find((entry) => entry.id === selected);
     if (project) return { hash, page: "case", id: project.id, title: project.title } as const;
     return { hash, page: "projects", title: "全部作品" } as const;
   }
@@ -158,18 +158,19 @@ function StudioHeader({ page, audio }: { page: Route["page"]; audio: ReturnType<
 
   return (
     <header className="studio-bar" ref={bar}>
-      <a className="studio-brand" href="#home" aria-label="HSIN 首页" aria-current={page === "home" ? "page" : undefined}>
+      <a className="studio-brand" href="#home" aria-label="HSIN AI 产品与游戏 首页" aria-current={page === "home" ? "page" : undefined}>
         <svg viewBox="0 0 36 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.65">
           <path d="M10 20a8 8 0 1 1 7.16-11.58l1.68 3.36A8 8 0 1 0 26 4H10" />
           <path d="M26 4a8 8 0 1 1-7.16 11.58l-1.68-3.36A8 8 0 1 0 10 20h16" />
           <circle cx="10" cy="12" r="2.4" /><circle cx="26" cy="12" r="2.4" />
         </svg>
         <span>HSIN</span>
+        <small>AI 产品与游戏</small>
       </a>
       <StudioSound audio={audio} />
       <nav aria-label="主导航">
         <a href="#projects" aria-current={page === "projects" ? "page" : page === "case" ? "location" : undefined}>
-          <span>A / 全部作品</span><sup>{projects.length}</sup>
+          <span>A / 全部作品</span><sup>{timelineProjects.length}</sup>
         </a>
         <a href="#notes" aria-current={page === "notes" ? "page" : undefined}>B / 笔记</a>
         <a href="#contact" aria-current={page === "contact" ? "page" : undefined}>联系</a>
@@ -183,11 +184,13 @@ export default function App() {
   const audio = useTapeAudio();
   return (
     <div className="tape-site" data-page={route.page}>
-      {route.page === "notes" && <PaperGrid />}
+      {(route.page === "projects" || route.page === "notes" || route.page === "contact") && (
+        <div className="th-stage studio-backdrop" aria-hidden="true"><PaperGrid /></div>
+      )}
       <button className="studio-skip" onClick={() => content.current?.focus()}>跳至正文</button>
       <StudioHeader page={route.page} audio={audio} />
       <div className="studio-content" role={route.page === "home" ? "main" : undefined} ref={content} tabIndex={-1}>
-        {route.page === "home" && <TapeHome playing={audio.active} onPlay={audio.play} onPause={audio.pause} />}
+        {route.page === "home" && <TapeHome playing={audio.active} />}
         {route.page === "projects" && <TapeWorks />}
         {route.page === "case" && <TapeCase key={route.id} id={route.id} />}
         {route.page === "notes" && (

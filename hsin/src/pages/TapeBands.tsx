@@ -7,8 +7,7 @@ type BandProps = Label & { offset: number; angle: number; current: boolean };
 type Context = CanvasRenderingContext2D;
 
 const ink = "#15161c";
-const condensed = '"Barlow Condensed", "Arial Narrow", sans-serif';
-const sans = '"Inter Tight Variable", "PingFang SC", "IBM Plex Sans SC", sans-serif';
+const pixelFont = '"Departure Mono", "IBM Plex Sans SC", "PingFang SC", monospace';
 const serial = (n: number) => String(n).padStart(2, "0");
 const perspective = 0.19; // radius / camera distance
 
@@ -32,36 +31,99 @@ function sheet(w: number, h: number) {
   return el.getContext("2d")!;
 }
 
-// Half a revolution per print. Keep the whole name inside the front arc,
-// independent of how many times a short title repeats around the rim.
-function printLabel(label: Label, w: number, h: number, short: boolean, mono: string, mark: Path2D) {
+// The emulsion occupies the right arc of the print. Slide the exposures
+// *before* projecting the wall so the image and lettering share its curvature.
+function film(ctx: Context, w: number, h: number, photos: HTMLImageElement[]) {
+  const left = Math.round(.49 * w);
+  const top = Math.round(.018 * h);
+  const width = Math.round(.66 * w);
+  const height = Math.round(.65 * h);
+  const strip = sheet(width * 2, height);
+  strip.imageSmoothingQuality = "high";
+  function add(photo: HTMLImageElement, i: number) {
+    // Allow for the foreshortening at the right shoulder of the cylinder.
+    const scale = Math.max(.8 * width / photo.naturalWidth, height / photo.naturalHeight);
+    const sw = .8 * width / scale;
+    const sh = height / scale;
+    strip.drawImage(photo, (photo.naturalWidth - sw) / 2, (photo.naturalHeight - sh) / 2,
+      sw, sh, i * width, 0, width, height);
+  }
+  add(photos[0], 0);
+  const mask = ctx.createLinearGradient(left, 0, left + width, 0);
+  mask.addColorStop(0, "#fff0");
+  mask.addColorStop(.17, "#fffffff5");
+  mask.addColorStop(.8, "#fffffff5");
+  mask.addColorStop(1, "#fff0");
+  const light = ctx.createLinearGradient(0, top, 0, top + height);
+  light.addColorStop(0, "#ffffffb0");
+  light.addColorStop(.09, "#c0d8ff14");
+  light.addColorStop(.84, "#fff0");
+  light.addColorStop(1, "#dbdffc80");
+  let last = -1;
+  let secondReady = false;
+  return (progress: number) => {
+    if (progress > 0 && !secondReady && photos[1]) {
+      add(photos[1], 1);
+      secondReady = true;
+    }
+    const x = secondReady ? Math.round(progress * width) : 0;
+    if (last === x) return;
+    last = x;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(left, top, width, height);
+    ctx.clip();
+    ctx.clearRect(left, top, width, height);
+    ctx.drawImage(strip.canvas, x, 0, width, height, left, top, width, height);
+    ctx.fillStyle = light;
+    ctx.fillRect(left, top, width, height);
+    ctx.globalCompositeOperation = "destination-in";
+    ctx.fillStyle = mask;
+    ctx.fillRect(left, top, width, height);
+    ctx.restore();
+  };
+}
+
+function printLabel(label: Label, w: number, h: number, short: boolean, mark: Path2D, photos: HTMLImageElement[]) {
   const ctx = sheet(w * 2, h);
+  const mono = pixelFont;
+  const expose = photos.length ? film(ctx, w, h, photos) : null;
   const [title, translation] = titleParts(label);
   const chinese = /\p{Script=Han}/u.test(title);
   const compact = h > w * .46;
   ctx.fillStyle = ink;
   ctx.textAlign = "center";
-  const family = chinese ? sans : condensed;
-  const weight = chinese ? "400 " : "500 ";
-  ctx.font = weight + "100px " + family;
-  const metrics = ctx.measureText(title);
+  const lines = expose && title.length > 9 ? title.split(/\s+/) : [title];
+  const longest = lines.reduce((a, b) => a.length > b.length ? a : b);
+  ctx.font = "400 100px " + mono;
+  const metrics = ctx.measureText(longest);
   const cap = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent || 72;
-  const maxSize = h * (short || compact ? 51 : 55) / cap;
+  const maxSize = h * (lines.length > 1 ? 25 : short || compact ? 51 : 55) / cap;
   const naturalWidth = metrics.width * maxSize / 100;
   const repeats = Math.min(4, Math.max(2, Math.round(2 * w / (naturalWidth + .085 * w))));
   const interval = 2 * w / repeats;
-  const maxWidth = Math.min(interval - .076 * w, w * .78);
+  const maxWidth = expose ? .45 * w : Math.min(interval - .076 * w, w * .78);
   const size = Math.min(maxSize, maxWidth * (chinese ? 114 : 126) / metrics.width);
-  ctx.font = weight + size + "px " + family;
-  const box = ctx.measureText(title);
-  const baseline = h * (short ? .345 : .36) + (box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) * .5;
-  ctx.strokeStyle = ink;
+  ctx.font = "400 " + size + "px " + mono;
+  const box = ctx.measureText(longest);
+  const baseline = h * (short || expose ? .345 : .36) + (box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) * .5;
+  const metal = ctx.createLinearGradient(0, 0, 0, h * .68);
+  metal.addColorStop(0, "#444b5f");
+  metal.addColorStop(.44, ink);
+  metal.addColorStop(.49, "#42495e");
+  metal.addColorStop(.57, "#20212c");
+  metal.addColorStop(1, ink);
+  ctx.fillStyle = ctx.strokeStyle = metal;
   ctx.lineJoin = "round";
   ctx.lineWidth = size * (chinese ? .008 : .014);
-  for (let i = -1; i <= repeats; i++) {
-    const x = w / 2 + i * interval;
-    ctx.strokeText(title, x, baseline, maxWidth);
-    ctx.fillText(title, x, baseline, maxWidth);
+  const centers = expose ? [.26 * w, 1.54 * w]
+    : Array.from({ length: repeats + 2 }, (_, i) => w / 2 + (i - 1) * interval);
+  for (const x of centers) {
+    lines.forEach((line, i) => {
+      const y = baseline + (i - (lines.length - 1) / 2) * Math.min(.31 * h, size);
+      ctx.strokeText(line, x, y, maxWidth);
+      ctx.fillText(line, x, y, maxWidth);
+    });
   }
 
   const unit = Math.min(h * (short ? .081 : .069), w * .043);
@@ -135,7 +197,7 @@ function printLabel(label: Label, w: number, h: number, short: boolean, mono: st
   echo.globalCompositeOperation = "destination-in";
   echo.fillStyle = falloff;
   echo.fillRect(0, 0, echo.canvas.width, echo.canvas.height);
-  return { front: ctx.canvas, back: rear.canvas, echo: echo.canvas };
+  return { front: ctx.canvas, back: rear.canvas, echo: echo.canvas, expose };
 }
 
 // Local scattering is baked once per resize. The two faces see the same
@@ -197,14 +259,14 @@ function wall(width: number, back: boolean) {
   return { theta, scale };
 }
 
-function cylinder(ctx: Context, label: Label, width: number, height: number, mark: Path2D) {
+function cylinder(ctx: Context, label: Label, width: number, height: number, mark: Path2D, photos: HTMLImageElement[]) {
   const pixelRatio = Math.min(2, Math.max(1.3, window.devicePixelRatio), 1850 / width);
   const w = ctx.canvas.width = Math.round(width * pixelRatio);
   const h = Math.round(height * pixelRatio);
   const canvasHeight = ctx.canvas.height = Math.ceil(h + w * .35);
   ctx.canvas.style.height = canvasHeight / pixelRatio + "px";
-  const mono = getComputedStyle(ctx.canvas).getPropertyValue("--hs-pixel").trim() || "monospace";
-  const paper = printLabel(label, w * .95, h, height < 190 && width > 2 * height, mono, mark);
+  const makePrint = () => printLabel(label, w * .95, h, height < 190 && width > 2 * height, mark, photos);
+  let paper = makePrint();
   const { noise, mist } = frost(ctx, w, canvasHeight);
   const surfaces = [wall(w, true), wall(w, false)];
   const glaze = ctx.createLinearGradient(0, 0, w, 0);
@@ -223,7 +285,11 @@ function cylinder(ctx: Context, label: Label, width: number, height: number, mar
   rim.addColorStop(.87, "#fff");
   rim.addColorStop(1, "#53526795");
 
-  return (offset: number, turn: number) => {
+  function paint(offset: number, angle: number, preview: number) {
+    // Fade the preview out before the deck hands control to another band.
+    preview *= Math.max(0, 1 - 2 * Math.abs(offset));
+    const turn = angle + preview * .16;
+    paper.expose?.(preview);
     ctx.clearRect(0, 0, w, canvasHeight);
     // The opening reverses when a ring rises past eye level.
     const rest = h > w * .44 ? .24 : .202;
@@ -272,6 +338,18 @@ function cylinder(ctx: Context, label: Label, width: number, height: number, mar
         const sx = Math.max(0, Math.min(print.width - slice, (u - Math.floor(u)) * print.width - slice * .5));
         ctx.drawImage(print, sx, 0, slice, print.height, x, y(x, -1), 1, h * scale[x]);
       }
+      if (!back && preview > 0 && preview < 1) {
+        const x = w * (1.16 - preview * 1.32);
+        const gleam = ctx.createLinearGradient(x - .13 * w, mid, x + .13 * w, mid + .07 * w);
+        gleam.addColorStop(0, "#fff0");
+        gleam.addColorStop(.44, "#c9eaff57");
+        gleam.addColorStop(.50, "#ffffff99");
+        gleam.addColorStop(.63, "#ffe4db38");
+        gleam.addColorStop(1, "#fff0");
+        ctx.fillStyle = gleam;
+        ctx.globalAlpha = .68 * Math.sin(Math.PI * preview);
+        ctx.fill(glass);
+      }
       ctx.restore();
       ctx.globalAlpha = 1;
       ctx.save();
@@ -284,7 +362,8 @@ function cylinder(ctx: Context, label: Label, width: number, height: number, mar
       ctx.lineWidth = pixelRatio * (back ? .75 : 1.12);
       ctx.stroke(glass);
     }
-  };
+  }
+  return { paint, reprint: () => { paper = makePrint(); } };
 }
 
 export function TapeBand(props: BandProps) {
@@ -292,12 +371,19 @@ export function TapeBand(props: BandProps) {
   const anchor = useRef<HTMLAnchorElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const draw = useRef<ReturnType<typeof cylinder> | null>(null);
-  const pose = useRef({ offset, angle });
+  const pose = useRef({ offset, angle, preview: 0 });
+
+  function repaint() {
+    const { offset, angle, preview } = pose.current;
+    draw.current?.paint(offset, angle, preview);
+  }
 
   useLayoutEffect(() => {
-    pose.current = { offset, angle };
-    draw.current?.(offset, angle);
-  }, [offset, angle]);
+    pose.current.offset = offset;
+    pose.current.angle = angle;
+    if (!current) pose.current.preview = 0;
+    repaint();
+  }, [offset, angle, current]);
 
   useLayoutEffect(() => {
     const node = anchor.current!;
@@ -307,25 +393,107 @@ export function TapeBand(props: BandProps) {
     const path = node.querySelector(".tw-stamp path")?.getAttribute("d");
     const mark = new Path2D(path || "M8 1L15 8 8 15 1 8Z");
     let disposed = false;
+    const photos: HTMLImageElement[] = [];
     function resize() {
       if (disposed || !ctx || !node.clientWidth || !node.clientHeight) return;
-      draw.current = cylinder(ctx, { project, number, count, medium, line }, node.clientWidth, node.clientHeight, mark);
-      draw.current(pose.current.offset, pose.current.angle);
+      draw.current = cylinder(ctx, { project, number, count, medium, line }, node.clientWidth, node.clientHeight, mark, photos);
+      repaint();
       node.dataset.printed = "";
     }
     const observer = new ResizeObserver(resize);
     observer.observe(node);
-    if (document.fonts) {
-      const missing = ['500 48px "Barlow Condensed"', '400 16px "Departure Mono"']
-        .filter(font => !document.fonts.check(font));
-      if (missing.length) void Promise.allSettled(missing.map(font => document.fonts.load(font))).then(resize);
+
+    function reprint() {
+      if (disposed || !draw.current) return;
+      draw.current.reprint();
+      repaint();
     }
+    const font = '400 48px "Departure Mono"';
+    if (document.fonts && !document.fonts.check(font)) {
+      void document.fonts.load(font).then(reprint, () => {});
+    }
+    // Gallery and cover URLs already include Vite's base in the shared data.
+    const sources = new Set(project.gallery?.map(image => image.src));
+    if (project.cover) sources.add(project.cover);
+    async function loadFrames() {
+      const limit = window.matchMedia("(any-hover: hover) and (prefers-reduced-motion: no-preference)").matches ? 2 : 1;
+      for (const src of sources) {
+        if (disposed || photos.length >= limit) break;
+        const photo = new Image();
+        photo.src = src;
+        try {
+          await photo.decode();
+        } catch {
+          continue;
+        }
+        if (disposed) return;
+        photos.push(photo);
+        // The second exposure shares the existing print and is only sampled
+        // when the pointer or keyboard actually requests a transition.
+        if (photos.length === 1) reprint();
+        else if (pose.current.preview > 0) repaint();
+      }
+    }
+    void loadFrames();
     return () => {
       disposed = true;
       observer.disconnect();
       draw.current = null;
+      delete node.dataset.printed;
     };
   }, [project, number, count, medium, line]);
+
+  useLayoutEffect(() => {
+    if (!current) return;
+    const node = anchor.current!;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let hovering = false;
+    let focused = false;
+    function update() {
+      cancelAnimationFrame(frame);
+      const start = pose.current.preview;
+      const end = !reduced.matches && (hovering || focused) ? 1 : 0;
+      if (start === end) return;
+      if (reduced.matches) {
+        pose.current.preview = 0;
+        repaint();
+        return;
+      }
+      const begin = performance.now();
+      const duration = (end ? 700 : 520) * Math.abs(end - start);
+      function tick(now: number) {
+        const t = Math.max(0, Math.min(1, (now - begin) / duration));
+        pose.current.preview = start + (end - start) * t * t * (3 - 2 * t);
+        repaint();
+        if (t < 1) frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function enter(event: PointerEvent) {
+      if (event.pointerType === "touch") return;
+      hovering = true;
+      update();
+    }
+    function leave() { hovering = false; update(); }
+    function focus() { focused = node.matches(":focus-visible"); update(); }
+    function blur() { focused = false; update(); }
+    node.addEventListener("pointerenter", enter);
+    node.addEventListener("pointerleave", leave);
+    node.addEventListener("pointercancel", leave);
+    node.addEventListener("focus", focus);
+    node.addEventListener("blur", blur);
+    reduced.addEventListener("change", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      node.removeEventListener("pointerenter", enter);
+      node.removeEventListener("pointerleave", leave);
+      node.removeEventListener("pointercancel", leave);
+      node.removeEventListener("focus", focus);
+      node.removeEventListener("blur", blur);
+      reduced.removeEventListener("change", update);
+    };
+  }, [current]);
 
   const style = { "--offset": offset, "--distance": Math.abs(offset), "--mono": "var(--hs-pixel)" } as CSSProperties;
   return (
@@ -336,7 +504,7 @@ export function TapeBand(props: BandProps) {
       <span className="th-type">
         <span>{serial(number)} / {serial(count)}　{medium}</span>
         <Stamp id={project.id} />
-        <strong>{project.title}</strong>
+        <strong style={{ fontFamily: pixelFont }}>{project.title}</strong>
         <span>{line} ↗</span>
       </span>
     </a>

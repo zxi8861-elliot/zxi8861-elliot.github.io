@@ -36,6 +36,7 @@ export default function LuckySnake() {
   const [score, setScore] = useState(0);
   const [status, setStatus] = useState<GameStatus>("ready");
   const [burst, setBurst] = useState<Cell | null>(null);
+  const gameRef = useRef<HTMLElement>(null);
   const snakeRef = useRef(snake);
   const directionRef = useRef<Direction>("right");
   const queuedDirectionRef = useRef<Direction>("right");
@@ -86,6 +87,7 @@ export default function LuckySnake() {
   };
 
   const start = () => {
+    gameRef.current?.focus({ preventScroll: true });
     const nextSnake = initialSnake();
     snakeRef.current = nextSnake;
     setSnake(nextSnake);
@@ -100,6 +102,7 @@ export default function LuckySnake() {
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (status === "ready" || status === "celebrating" || event.altKey || event.ctrlKey || event.metaKey) return;
     const keyMap: Record<string, Direction> = {
       ArrowUp: "up", w: "up", W: "up",
       ArrowRight: "right", d: "right", D: "right",
@@ -107,14 +110,15 @@ export default function LuckySnake() {
       ArrowLeft: "left", a: "left", A: "left"
     };
     const next = keyMap[event.key];
-    if (next) {
+    if (next && status === "playing") {
       event.preventDefault();
       setDirection(next);
     }
     if (event.code === "Space") {
       event.preventDefault();
-      if (status === "ready" || status === "over") start();
-      else if (status !== "celebrating") setStatus((value) => value === "playing" ? "paused" : "playing");
+      if (event.repeat) return;
+      if (status === "over") start();
+      else setStatus(status === "playing" ? "paused" : "playing");
     }
   };
 
@@ -126,7 +130,7 @@ export default function LuckySnake() {
   ];
 
   return (
-    <section className="lucky-snake" tabIndex={0} onKeyDown={handleKeyDown} aria-label="好运贪吃蛇小游戏">
+    <section ref={gameRef} className="lucky-snake" tabIndex={-1} onKeyDown={handleKeyDown} aria-label="好运贪吃蛇小游戏">
       <div className="lucky-snake-heading">
         <span className="eyebrow">A LITTLE LUCKY BREAK</span>
         <h2>接住今天的好运。</h2>
@@ -200,6 +204,7 @@ export default function LuckySnake() {
               key={direction}
               type="button"
               className="snake-direction cursor-target"
+              disabled={status !== "playing" && status !== "paused"}
               aria-label={label}
               onClick={() => setDirection(direction)}
             >{symbol}</button>

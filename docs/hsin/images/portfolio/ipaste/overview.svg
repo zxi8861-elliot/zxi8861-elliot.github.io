@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" fill="#fff" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', sans-serif">
+  <defs>
+    <linearGradient id="night" x1=".2" y1="0" x2=".74" y2="1">
+      <stop stop-color="#10133b"/><stop offset=".34" stop-color="#342187"/><stop offset=".65" stop-color="#5934ad"/><stop offset="1" stop-color="#090c2f"/>
+    </linearGradient>
+    <radialGradient id="iris">
+      <stop stop-color="#cfabff"/><stop offset=".55" stop-color="#8463ff" stop-opacity=".67"/><stop offset="1" stop-color="#6343ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sky" x1=".28" y1="0" x2=".53" y2=".87">
+      <stop stop-color="#151855"/><stop offset=".37" stop-color="#3038bb"/><stop offset=".76" stop-color="#566fff"/><stop offset="1" stop-color="#7eddff"/>
+    </linearGradient>
+    <linearGradient id="flare" x1=".1" y1=".1" x2=".85" y2=".6">
+      <stop stop-color="#ffd1e6"/><stop offset=".25" stop-color="#ef83d9"/><stop offset=".72" stop-color="#9c43ff"/><stop offset="1" stop-color="#322bba"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".2" y1=".06" x2=".34" y2="1">
+      <stop stop-color="#ffbefa"/><stop offset=".18" stop-color="#993fff"/><stop offset=".51" stop-color="#4c28c3"/><stop offset="1" stop-color="#141041"/>
+    </linearGradient>
+    <linearGradient id="blue" x1=".14" y1=".68" x2=".96" y2=".22">
+      <stop stop-color="#181453"/><stop offset=".47" stop-color="#5145ff"/><stop offset=".78" stop-color="#259afa"/><stop offset="1" stop-color="#97faff"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".07" y1="0" x2=".65" y2="1">
+      <stop stop-color="#383459"/><stop offset=".37" stop-color="#24223b"/><stop offset=".79" stop-color="#17172a"/><stop offset="1" stop-color="#20213b"/>
+    </linearGradient>
+    <linearGradient id="border" x2=".4" y2="1">
+      <stop stop-color="#dedcff" stop-opacity=".87"/><stop offset=".5" stop-color="#aba6e1" stop-opacity=".25"/><stop offset="1" stop-color="#b1bcff" stop-opacity=".48"/>
+    </linearGradient>
+    <linearGradient id="violet" x2=".27" y2="1">
+      <stop stop-color="#b38aff"/><stop offset="1" stop-color="#8452ed"/>
+    </linearGradient>
+    <linearGradient id="amber" x2=".38" y2="1">
+      <stop stop-color="#ffc160"/><stop offset="1" stop-color="#f08027"/>
+    </linearGradient>
+    <linearGradient id="azure" x2=".24" y2="1">
+      <stop stop-color="#7ab9ff"/><stop offset="1" stop-color="#3778e7"/>
+    </linearGradient>
+    <linearGradient id="lime" x2=".24" y2="1">
+      <stop stop-color="#a9df72"/><stop offset="1" stop-color="#64a941"/>
+    </linearGradient>
+    <linearGradient id="dawn" x2="0" y2="1">
+      <stop stop-color="#7868fa"/><stop offset=".42" stop-color="#f599b0"/><stop offset=".72" stop-color="#ffd47b"/><stop offset="1" stop-color="#f5876c"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#f47784"/><stop offset="1" stop-color="#442579"/>
+    </linearGradient>
+    <filter id="diffuse" x="-35%" y="-75%" width="170%" height="250%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="34"/></filter>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+    <rect id="panel" x="88" y="171" width="1424" height="558" rx="46"/>
+    <rect id="tile" width="314" height="334" rx="27"/>
+    <path id="header" d="M27 0H287Q314 0 314 27V92H0V27Q0 0 27 0Z"/>
+    <g id="base">
+      <use xlink:href="#tile" y="6" filter="url(#soft)" fill="#020318" opacity=".45"/>
+      <use xlink:href="#tile" fill="#292938" stroke="#ffffff" stroke-opacity=".19" stroke-width="2"/>
+      <path d="M0 280H314" stroke="#fff" stroke-opacity=".14"/>
+      <rect x="233" y="292" width="60" height="30" rx="8" fill="#424251" stroke="#fff" stroke-opacity=".15"/>
+      <path transform="translate(255 307)" d="M-3 -3H-6A3 3 0 1 1 -3 -6V6A3 3 0 1 1 -6 3H6A3 3 0 1 1 3 6V-6A3 3 0 1 1 6 -3H-3" stroke-width="1.8" stroke="#e0dfee" fill="none"/>
+    </g>
+    <rect id="icon" x="232" y="15" width="62" height="62" rx="17" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".37" stroke-width="1.4"/>
+    <g id="palette">
+      <path d="M1 10C-6 10 -11 6 -11 0C-11 -7 -6 -11 0 -11C7 -11 11 -6 11 0C11 5 9 5 5 5C1 5 6 10 1 10Z" fill="none" stroke-width="2.1"/>
+      <circle cx="-6" cy="0" r="1.7"/><circle cx="-3" cy="-5" r="1.7"/><circle cx="3" cy="-5" r="1.7"/><circle cx="6" cy="0" r="1.7"/>
+    </g>
+  </defs>
+
+  <path fill="url(#night)" d="M0 0H1600V900H0Z"/>
+  <ellipse cx="1130" cy="160" rx="750" ry="493" fill="url(#iris)"/>
+  <path d="M0 0H882C546 53 395 347 0 413Z" fill="url(#sky)"/>
+  <path d="M0 0H594C259 44 220 197 0 215Z" fill="#121342" opacity=".62"/>
+  <path d="M0 401C517 280 641 -38 991 0C630 77 750 445 0 653Z" fill="url(#flare)"/>
+  <path d="M0 404C426 289 620 0 921 0" fill="none" stroke="#ffcbf7" stroke-width="3" opacity=".65"/>
+  <path d="M1600 0H1211C1490 210 1019 547 1600 857Z" fill="url(#fold)"/>
+  <path d="M1486 0H1600V572C1401 404 1648 218 1486 0Z" fill="#190c62" opacity=".75"/>
+  <path d="M0 539C416 784 834 471 1208 900H0Z" fill="url(#fold)"/>
+  <path d="M0 741C303 784 575 674 891 900H0Z" fill="#22115d" opacity=".7"/>
+  <path d="M615 900C944 820 1368 833 1600 511V900Z" fill="url(#blue)"/>
+  <path d="M862 900C1026 831 1411 885 1600 590V900Z" fill="url(#sky)"/>
+  <path d="M1035 900C1167 853 1432 901 1600 732V900Z" fill="#15114d" opacity=".71"/>
+  <use xlink:href="#panel" y="23" fill="#04021d" opacity=".52" filter="url(#diffuse)"/>
+  <use xlink:href="#panel" fill="url(#glass)" fill-opacity=".96" stroke="url(#border)" stroke-width="2.5"/>
+  <rect x="753" y="183" width="94" height="6" rx="3" fill="#fff" opacity=".25"/>
+
+  <g transform="translate(130 209)">
+    <rect width="392" height="62" rx="31" fill="#141324" fill-opacity=".86" stroke="#6ea0ff" stroke-width="3"/>
+    <circle cx="33" cy="29" r="12" fill="none" stroke="#eff3ff" stroke-width="3.6"/>
+    <path d="M42 38L51 47" stroke="#eff3ff" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M67 15V47" stroke="#64a8ff" stroke-width="3"/>
+    <text x="77" y="40" font-size="25" fill="#abaabe">搜索</text>
+    <rect x="418" y="3" width="166" height="56" rx="28" fill="#696781" stroke="#d8d9f8" stroke-opacity=".34"/>
+    <g stroke="#fff" fill="none" stroke-width="2.8" stroke-linecap="round">
+      <circle cx="452" cy="31" r="13"/><path d="M452 23V31L458 35"/>
+    </g>
+    <text x="478" y="40" font-size="25" font-weight="600">剪贴板</text>
+    <g fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".11" stroke-width="1.5">
+      <rect x="600" y="3" width="163" height="56" rx="28"/><rect x="779" y="3" width="155" height="56" rx="28"/>
+      <rect x="950" y="3" width="165" height="56" rx="28"/><circle cx="1158" cy="31" r="27"/>
+    </g>
+    <circle cx="630" cy="31" r="7" fill="#ffb449"/><circle cx="810" cy="31" r="7" fill="#5edbbd"/><circle cx="981" cy="31" r="7" fill="#b698ff"/>
+    <g fill="#e4e3f1" font-size="24" font-weight="500">
+      <text x="651" y="40">灵感库</text><text x="831" y="40">开发</text><text x="1002" y="40">私密</text>
+    </g>
+    <rect x="1066" y="28" width="17" height="14" rx="4" fill="#dad9ef"/>
+    <path d="M1069 29V25A5.5 5.5 0 0 1 1080 25V29M1148 31H1168M1158 21V41" fill="none" stroke="#dad9ef" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="1284" cy="31" r="4"/><circle cx="1298" cy="31" r="4"/><circle cx="1312" cy="31" r="4"/>
+  </g>
+
+  <g transform="translate(130 294)" font-size="21" font-weight="500">
+    <rect width="167" height="44" rx="22" fill="#337bf4"/>
+    <g fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+      <g stroke="#fff"><circle cx="29" cy="22" r="11"/><path d="M23 18H35M25 22H33M28 26H30"/></g>
+      <path d="M201 15H222M201 20H215M201 25H222M201 30H211" stroke="#79acff"/>
+      <path d="M344 11H356L362 17V33H344ZM356 11V17H362M348 22H357M348 27H355" stroke="#b798ff"/>
+      <path d="M514 25L521 18M521 24L526 19A5 5 0 0 0 519 12L514 17M514 20L509 25A5 5 0 0 0 516 32L521 27" stroke="#44d3b0"/>
+      <g stroke="#ffb44e"><rect x="651" y="13" width="23" height="18" rx="3"/><path d="M652 29L658 23L663 27L668 21L673 27"/><circle cx="657" cy="18" r="1"/></g>
+      <path d="M795 11H807L813 17V33H795ZM807 11V17H813" stroke="#ff8689"/>
+    </g>
+    <use xlink:href="#palette" transform="translate(948 22)" stroke="#b0e77b" fill="#b0e77b"/>
+    <text x="53" y="30">全部类型</text>
+    <g fill="#deddee">
+      <text x="234" y="30">文本</text><text x="375" y="30">富文本</text><text x="542" y="30">链接</text>
+      <text x="687" y="30">图片</text><text x="827" y="30">文件</text><text x="972" y="30">颜色</text>
+    </g>
+  </g>
+
+  <g transform="translate(130 360)">
+    <use xlink:href="#base"/><use xlink:href="#header" fill="url(#violet)"/>
+    <text x="23" y="39" font-size="26" font-weight="700">富文本</text>
+    <text x="23" y="69" font-size="19" fill-opacity=".85">刚刚</text>
+    <use xlink:href="#icon"/>
+    <rect x="241" y="24" width="44" height="44" rx="10" fill="#ffcd48"/>
+    <path d="M241 36H285V58Q285 68 275 68H251Q241 68 241 58Z"/>
+    <path d="M248 43H278M248 50H278M248 57H270" stroke="#afabc5" stroke-width="2" stroke-linecap="round"/>
+    <text x="23" y="138" font-size="26" font-weight="650">周末采集清单</text>
+    <g stroke="#b09afa" stroke-width="2.2" fill="none">
+      <circle cx="35" cy="175" r="10" fill="#aa88ff"/><circle cx="35" cy="212" r="10"/><circle cx="35" cy="249" r="10"/>
+      <path d="M30 175L34 179L41 171" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g font-size="22" fill="#eeedf6">
+      <text x="59" y="183" fill="#b7b5c9">灯塔下的海风</text><text x="59" y="220">木栈道上的脚步声</text><text x="59" y="257">最后一班渡轮</text>
+    </g>
+    <g font-size="19" fill="#d4d3e5"><text x="23" y="314">29 个字符</text><text x="272" y="314" font-weight="600">1</text></g>
+  </g>
+
+  <g transform="translate(472 360)">
+    <use xlink:href="#base"/><use xlink:href="#header" fill="url(#amber)"/>
+    <rect x="-6" y="-6" width="326" height="346" rx="32" fill="none" stroke="#4192ff" stroke-width="7"/>
+    <text x="23" y="39" font-size="26" font-weight="700">图片</text>
+    <text x="23" y="69" font-size="19" fill-opacity=".9">2 分钟前</text>
+    <use xlink:href="#icon"/>
+    <rect x="241" y="24" width="44" height="44" rx="11" fill="#355aac"/>
+    <circle cx="272" cy="36" r="6" fill="#ffd464"/>
+    <path d="M241 53L253 40L267 56L275 48L285 59Q285 68 274 68H252Q241 68 241 58Z" fill="#83cffa"/>
+    <path d="M244 65L259 53L266 59L276 48L285 58Q285 68 274 68H252Q247 68 244 65Z" fill="#52c596"/>
+    <path fill="url(#dawn)" d="M0 92H314V280H0Z"/>
+    <circle cx="228" cy="192" r="37" fill="#fff4bc"/>
+    <text x="15" y="143" font-size="41" font-weight="600" letter-spacing="-2">06:42</text>
+    <path d="M0 196L55 167L96 178L145 213H0ZM314 172L284 190L259 195L224 214H314Z" fill="#a7598a"/>
+    <path d="M0 207L37 177L76 206L98 192L140 210L165 206L191 220H0ZM314 190L268 201L237 216H314Z" fill="#723f85"/>
+    <path d="M0 212H314V280H0Z" fill="url(#water)"/>
+    <path d="M191 213H258L236 217L254 220L218 222L246 225L231 228L240 231L199 230L219 226L203 224L213 218Z" fill="#ffcb95"/>
+    <path d="M0 228L57 218L83 192L122 189L143 204L157 207L173 227L201 233L159 237L187 242L98 250L0 257Z" fill="#36265d"/>
+    <path d="M0 257L79 249L47 245L150 239L108 244L152 247L43 254L91 259L0 265ZM132 258L196 253L173 260Z" opacity=".48" fill="#34225c"/>
+    <g transform="translate(14 1)">
+      <path d="M100 191L105 151H116L121 193Z" fill="#fff7dc"/>
+      <path d="M102 170H118L119 180H101ZM104 151H117V159H104Z" fill="#ed5036"/>
+      <path d="M101 151H120M106 151V141H115V151" fill="#fff294" stroke="#5d354d" stroke-width="2"/>
+      <path d="M100 142L110 134L121 142Z" fill="#8e3548"/>
+    </g>
+    <path d="M157 176Q162 174 166 179Q170 174 176 175M181 160Q185 159 188 163Q193 159 197 159" fill="none" stroke="#663b72" stroke-width="2"/>
+    <rect x="199" y="230" width="101" height="37" rx="18.5" fill="#090818" fill-opacity=".85" stroke="#fff" stroke-opacity=".5"/>
+    <path d="M215 244V240H220M228 240H233V244M215 253V257H220M228 257H233V253M219 246H229M219 251H227" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="243" y="255" font-size="19" font-weight="700">OCR</text>
+    <g font-size="19" fill="#d4d3e5"><text x="23" y="314">1570 × 940</text><text x="272" y="314" font-weight="600">2</text></g>
+  </g>
+
+  <g transform="translate(814 360)">
+    <use xlink:href="#base"/><use xlink:href="#header" fill="url(#azure)"/>
+    <text x="23" y="39" font-size="26" font-weight="700">文本</text>
+    <text x="23" y="69" font-size="19" fill-opacity=".88">5 分钟前</text>
+    <use xlink:href="#icon"/>
+    <rect x="241" y="24" width="44" height="44" rx="11" fill="#191e38"/>
+    <path d="M254 40L247 46L254 52M272 40L279 46L272 52M266 36L260 56" stroke="#9adaff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.1" fill="none"/>
+    <g font-size="21" font-family="Menlo, Consolas, monospace">
+      <text x="21" y="131"><tspan fill="#f5a8ed">const</tspan> <tspan fill="#82d7ff">sky</tspan> = {</text>
+      <text x="46" y="163">time: <tspan fill="#a3ebbd">"06:42"</tspan>,</text>
+      <text x="46" y="195">tint: <tspan fill="#a3ebbd">"#7868FA"</tspan>,</text>
+      <text x="46" y="227">light: <tspan fill="#ffbc74">0.8</tspan></text>
+      <text x="21" y="259">}</text>
+    </g>
+    <g font-size="19" fill="#d4d3e5"><text x="23" y="314">64 个字符</text><text x="272" y="314" font-weight="600">3</text></g>
+  </g>
+
+  <g transform="translate(1156 360)">
+    <use xlink:href="#base"/><use xlink:href="#header" fill="url(#lime)"/>
+    <text x="23" y="39" font-size="26" font-weight="700">颜色</text>
+    <text x="23" y="69" font-size="19" fill-opacity=".9">8 分钟前</text>
+    <use xlink:href="#icon"/>
+    <rect x="241" y="24" width="44" height="44" rx="11" fill="#fff"/>
+    <g fill-opacity=".86">
+      <circle cx="263" cy="36" r="9" fill="#ff6465"/><circle cx="273" cy="43" r="9" fill="#ffbf44"/>
+      <circle cx="269" cy="54" r="9" fill="#54d982"/><circle cx="257" cy="54" r="9" fill="#4e9fff"/><circle cx="253" cy="43" r="9" fill="#b670fb"/>
+    </g>
+    <path d="M0 92H314V280H0Z" fill="#7868fa"/>
+    <rect x="77" y="161" width="160" height="50" rx="25" fill="#100738" fill-opacity=".28"/>
+    <text x="157" y="195" text-anchor="middle" font-size="26" font-weight="700" font-family="Menlo, Consolas, monospace">#7868FA</text>
+    <g font-size="19" fill="#d4d3e5"><text x="23" y="314">#7868FA</text><text x="272" y="314" font-weight="600">4</text></g>
+  </g>
+</svg>

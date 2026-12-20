@@ -93,7 +93,8 @@ function projectWall(rail: HTMLElement, title: string) {
   else {
     // Typographic wings for the original concept covers. No synthetic screenshots.
     plate.fillStyle = "#d5e0ff98";
-    plate.font = "500 " + h * .48 + 'px "Barlow Condensed", sans-serif';
+    const pixel = getComputedStyle(rail).getPropertyValue("--hs-pixel").trim();
+    plate.font = `400 ${h * .48}px ${pixel}`;
     plate.textAlign = "center";
     for (const x of [side / 2, w - side / 2]) plate.fillText(title, x, h * .65, side * 1.48);
   }
@@ -159,11 +160,13 @@ export function TapeExhibition({ project, open }: { project: Project; open: (i: 
       if (!frame) frame = requestAnimationFrame(() => { frame = 0; paint(); });
     };
     const photos = node.querySelectorAll("img");
+    if (!photos.length) document.fonts.addEventListener("loadingdone", schedule);
     photos.forEach(photo => photo.addEventListener("load", schedule));
     const observer = new ResizeObserver(schedule);
     observer.observe(node);
     observer.observe(node.querySelector(".te-focus")!);
     return () => {
+      document.fonts.removeEventListener("loadingdone", schedule);
       photos.forEach(photo => photo.removeEventListener("load", schedule));
       observer.disconnect();
       cancelAnimationFrame(frame);

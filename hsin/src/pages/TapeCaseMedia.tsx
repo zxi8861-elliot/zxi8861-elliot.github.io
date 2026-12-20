@@ -14,6 +14,9 @@ export function isPortrait(project: Project, index: number) {
 
 // A small one-colour stamp for each track, drawn on a 16 × 16 grid.
 const stamps: Record<string, string> = {
+  isnap: "M1 6V2h4M11 2h4v4M15 10v4h-4M5 14H1v-4M5 8h6M8 5v6",
+  ipaste: "M5 3H2v12h12V3h-3M5 1h6v4H5zM5 8h6M5 11h4",
+  "penguin-todo": "M1 2l2 2 3-3M8 3h7M1 7l2 2 3-3M8 8h7M1.5 11.5h3v3h-3zM8 13h7",
   "meeting-workflow": "M1 6v4m3-6v8m3-11v14m3-11v8m3-7v6m2-4v2",
   avora: "M6 11V4l8-2v7M6 7l8-2M2 11h4v3H2zM10 9h4v3h-4z",
   "ai-speed": "M1 3h10v10H1zM11 7l4-2v6l-4-2M4 6l3 2-3 2z",

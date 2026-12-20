@@ -2,6 +2,7 @@ import {
   CanvasTexture, LinearFilter, LinearSRGBColorSpace, PerspectiveCamera, Scene,
   ShaderMaterial, Vector2, Vector3, Vector4, WebGLRenderer, WebGLRenderTarget,
 } from "three";
+import { drawWord } from "./ribbonGlass";
 import { buildCartridge } from "./crystalModel";
 import { crystalFragment, crystalVertex } from "./crystalGlass";
 
@@ -30,28 +31,6 @@ function silkScreen(ctx: CanvasRenderingContext2D) {
   ctx.letterSpacing = "2px";
   ctx.font = '500 45px "Inter Tight Variable", sans-serif';
   ctx.fillText("C-90", 1360, 64);
-}
-
-// Rasterise the heading only at layout/font changes. Its screen rectangle
-// moves independently while the cover is being lifted out of the page.
-function drawWord(ctx: CanvasRenderingContext2D, heading: HTMLElement, ink: Vector4) {
-  const style = getComputedStyle(heading);
-  const w = heading.offsetWidth, h = heading.offsetHeight;
-  const text = heading.textContent?.trim();
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-  if (!text || !w || !h) return;
-  const rgb = style.color.match(/[\d.]+/g)?.map(Number);
-  if (rgb) ink.set(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255, 1);
-  ctx.save();
-  ctx.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-  ctx.letterSpacing = style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
-  const metrics = ctx.measureText(text);
-  // .th-word is max-content. Match its actual advance even when canvas
-  // rounds the variable font's tracking differently from the DOM.
-  ctx.scale(ctx.canvas.width / (metrics.width || w), ctx.canvas.height / h);
-  const baseline = (h + metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 2;
-  ctx.fillText(text, 0, baseline);
-  ctx.restore();
 }
 
 export function mountCrystal(host: HTMLDivElement, running: () => boolean) {
@@ -110,8 +89,15 @@ export function mountCrystal(host: HTMLDivElement, running: () => boolean) {
       renderer.setSize(size.x, size.y, false);
       target.setSize(size.x, size.y);
     }
-    if (heading) drawWord(word.ctx, heading, ink);
-    word.texture.needsUpdate = true;
+    if (heading) {
+      const style = getComputedStyle(heading);
+      const rgb = style.color.match(/[\d.]+/g)?.map(Number);
+      if (rgb) ink.set(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255, ink.w);
+      const width = parseFloat(style.width) || heading.offsetWidth;
+      const height = parseFloat(style.height) || heading.offsetHeight;
+      drawWord(word.ctx, style, heading.textContent?.trim() ?? "", width, height);
+      word.texture.needsUpdate = true;
+    }
   }
 
   function alignWord() {
@@ -135,8 +121,7 @@ export function mountCrystal(host: HTMLDivElement, running: () => boolean) {
     const dt = last ? Math.min(.075, (now - last) / 1000) : 0;
     last = now;
     time += dt;
-    // Two damped stages give the case inertia without overshooting its hit
-    // area. CSS carries the page lift, the model turns about its own centre.
+    // CSS carries the page lift. Two damped stages give the case inertia.
     input.z = readExit();
     lead.lerp(input, 1 - Math.exp(-dt * 16));
     pose.lerp(lead, 1 - Math.exp(-dt * 8));

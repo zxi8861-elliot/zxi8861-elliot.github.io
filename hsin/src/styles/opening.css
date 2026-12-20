@@ -87,14 +87,12 @@
 }
 .op-mark {
   position: absolute;
-  inset: 25% -81% 25% -83%;
+  inset: 0 -82%;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 9;
+  font-size: calc(var(--diameter) * .7);
 }
-.op-mark svg { height: 100%; width: auto; overflow: visible; }
 .op-reel, .op-reel svg {
   position: absolute;
   inset: 0;
@@ -154,9 +152,9 @@
 @media (max-aspect-ratio: 1/1) {
   #hsin-opening { --diameter: min(72vw, 40svh, 480px); }
   .op-mark {
-    inset: auto auto calc(100% + 3svh);
-    width: 114%;
-    height: 36%;
+    inset: auto auto calc(100% + 1svh);
+    width: max-content;
+    font-size: calc(var(--diameter) * .46);
   }
 }
 @media (max-width: 760px), (max-height: 480px) {
@@ -197,8 +195,8 @@
   to { --op-radius: 73vmax; opacity: 0; }
 }
 [data-open] .op-reel { animation: op-lift .62s cubic-bezier(.63,0,.23,1) both; }
-[data-open] .op-mark svg:first-child { animation: op-left .55s cubic-bezier(.48,0,.29,1) both; }
-[data-open] .op-mark svg:last-child { animation: op-right .56s .055s cubic-bezier(.48,0,.29,1) both; }
+[data-open] .op-mark span:first-child { animation: op-left .55s cubic-bezier(.48,0,.29,1) both; }
+[data-open] .op-mark span:last-child { animation: op-right .56s .055s cubic-bezier(.48,0,.29,1) both; }
 [data-open] :is(.op-progress, .op-label, .op-bar) { animation: op-out .16s both; }
 @keyframes op-lift { to { transform: scale(1.42) rotate(55deg); } }
 @keyframes op-left { to { opacity: 0; transform: translate(-23%, -14%); } }

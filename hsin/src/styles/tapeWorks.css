@@ -18,27 +18,6 @@
   overflow-x: clip;
   min-height: 100svh;
 }
-.tw-archive::before, .tw-archive .tw-field {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-.tw-archive::before {
-  content: "";
-  background:
-    radial-gradient(ellipse 46% 97% at 106% 44%, #93b6f7 0%, #a5befbba 35%, transparent 100%),
-    radial-gradient(ellipse 62% 67% at 39% 87%, #f5dfef 6%, transparent 88%),
-    radial-gradient(ellipse 48% 80% at 20% 8%, #e5e0fb, transparent),
-    radial-gradient(ellipse 40% 68% at -7% 70%, #b4cbf9, transparent),
-    linear-gradient(133deg, #e9e5f7, #ccd3f6 56%, #dad9f7);
-}
-.tw-archive .tw-field {
-  top: -36px;
-  width: 100%;
-  height: calc(100% + 72px);
-  max-width: none;
-}
 :is(.tw-archive, .tw-case) :where(h1, h2, h3, p, ol, figure, dl, dd) { margin: 0; }
 :where(.tw-archive, .tw-case) button { padding: 0; background: transparent; }
 .tw-stamp, .tw-arrow { width: 1.45em; height: 1.45em; flex: none; display: block; }
@@ -55,8 +34,10 @@
 .tw-credit { gap: .32em .82em; }
 .tw-credit > span + span::before { content: "/"; opacity: .45; margin-right: .82em; }
 .tw-name {
+  /* ProjectName measures Latin at .55em. Departure Mono uses 7/11em. */
+  --tw-name-size: calc(86cqw / var(--tw-units));
   display: block;
-  font: 410 clamp(22px, 92cqw / var(--tw-units), 86px)/1.1 var(--studio-sans);
+  font: 400 clamp(22px, var(--tw-name-size), 86px)/1.16 var(--hs-pixel);
   letter-spacing: -.025em;
   text-wrap: balance;
   text-transform: none;
@@ -321,13 +302,13 @@
 }
 .tw-trim {
   display: grid;
-  grid-template-columns: 7cqw minmax(0, 1fr) 7cqw;
+  grid-template-columns: minmax(max-content, 7cqw) minmax(0, 1fr) 7cqw;
   gap: 1.65cqw;
   margin-top: auto;
   align-items: center;
   justify-items: center;
 }
-.tw-id { display: grid; justify-items: center; gap: 3px; font: 400 max(10px, 2.55cqw)/1.2 var(--hs-pixel); }
+.tw-id { display: grid; justify-items: center; gap: 3px; white-space: nowrap; font: 400 max(10px, 2.55cqw)/1.2 var(--hs-pixel); }
 .tw-id .tw-stamp { width: 5.85cqw; height: 5.85cqw; stroke-width: 1.8; }
 .tw-trim .tw-tags { justify-content: center; gap: .2em .88em; font-size: clamp(11px, 2.95cqw, 15px); }
 .tw-trim .tw-tags > span::before {
@@ -407,7 +388,7 @@
 .tw-thumb .tw-phones img { max-width: 100%; }
 .tw-thumb .tw-unavailable { font-size: 0; }
 .tw-thumb .tw-unavailable svg { width: 26px; height: 26px; }
-.tw-row h2 { font-weight: 440; font-size: clamp(17px, 1.5vw, 26px); letter-spacing: -.018em; text-wrap: balance; }
+.tw-row h2 { font-family: var(--hs-pixel); font-weight: 440; font-size: clamp(17px, 1.5vw, 26px); letter-spacing: -.018em; text-wrap: balance; }
 .tw-row .tw-tags { gap: 2px 1em; }
 .tw-row .tw-credit { font-size: 11px; }
 .tw-row .tw-credit > span:first-child { width: 100%; }
@@ -423,7 +404,7 @@
 }
 :is(.tw-end a, .tw-case-nav a, .tw-back, .tw-gallery a, .tw-attributes button, .tw-next-work):hover { color: var(--blue); }
 
-/* The two projects without screenshots keep their original cover typography. */
+/* Concept covers retain their own artwork and captions. */
 .tw-concept {
   position: absolute;
   inset: 0;
@@ -441,20 +422,15 @@
 .tw-concept .project-artwork::before, .tw-concept .project-artwork::after { display: none; }
 .tw-concept .project-artwork strong {
   color: white;
-  max-width: 47cqw;
-  font: 500 11.5cqw/1 var(--condensed);
+  max-width: 53cqw;
+  font: 400 10.5cqw/1.14 var(--hs-pixel);
   letter-spacing: -.02em;
   text-wrap: balance;
 }
-.tw-concept .project-artwork--muldo strong { font: 400 12.5cqw/1 var(--studio-sans); letter-spacing: -.045em; }
 .tw-concept .project-artwork span, .tw-concept > span { font: 500 2.25cqw/1.3 var(--mono); color: #c2cff9; }
 .tw-concept .project-artwork-caption { max-width: 38cqw; }
 .tw-concept > span { position: absolute; right: 4cqw; bottom: 3cqw; }
 .tw-window .tw-print { width: 118%; left: -10%; }
-.tw-archive .tw-concept .project-artwork strong {
-  max-width: 53cqw;
-  font: 400 10.5cqw/1.14 var(--hs-pixel);
-}
 .tw-unavailable {
   display: grid;
   gap: .65em;
@@ -651,8 +627,24 @@
   background: linear-gradient(#e9eef8, transparent 90%);
 }
 .tw-heading { container-type: inline-size; }
+.tw-heading h1, .tw-chapter h2, .tw-chapter h3, .tw-gallery h2 { font-family: var(--hs-pixel); }
 .tw-heading h1 { text-transform: none; }
-.tw-heading .tw-subname { font-size: max(19px, .55em); font-weight: 390; }
+.tw-heading .tw-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .08em .18em;
+}
+.tw-heading .tw-name > span:first-child {
+  font-size: min(1em, var(--tw-name-size));
+  white-space: nowrap;
+}
+.tw-heading .tw-subname {
+  margin-left: 0;
+  max-width: 100%;
+  font-size: max(19px, .55em);
+  font-weight: 390;
+}
 .tw-heading p {
   max-width: 32em;
   font-size: clamp(14px, 1.25vw, 21px);
@@ -799,7 +791,7 @@
   text-wrap: balance;
   margin-bottom: .85em;
 }
-.tw-chapter h2 > span { color: var(--blue); font: 500 1.06em/1.2 var(--condensed); }
+.tw-chapter h2 > span { color: var(--blue); font: 400 1.06em/1.2 var(--hs-pixel); }
 .tw-chapter h3 { font-weight: 520; color: var(--tw-ink); font-size: 1.09em; line-height: 1.5; letter-spacing: -.02em; margin-bottom: .45em; }
 .tw-point + .tw-point, .tw-point dl { margin-top: 1.2em; }
 .tw-point + .tw-point { padding-top: 1.2em; border-top: 1px dashed var(--tw-hairline); }
@@ -932,14 +924,14 @@
 .tw-next-work { display: grid; gap: 1em 3vw; grid-template-columns: minmax(0, 1fr) auto; align-items: center; text-align: right; }
 .tw-next-work > span { font: var(--tw-micro); }
 .tw-next-work strong {
-  font: 390 clamp(26px, 4.1vw, 74px)/1.23 var(--studio-sans);
+  font: 400 clamp(26px, 4.1vw, 74px)/1.23 var(--hs-pixel);
   letter-spacing: -.025em;
   text-wrap: balance;
 }
 .tw-next-work .tw-arrow { font-size: clamp(26px, 4vw, 68px); grid-area: 1 / 2 / 3 / 3; }
 
 @media (min-width: 761px) and (max-height: 820px) {
-  .tw-heading .tw-name { font-size: clamp(25px, 92cqw / var(--tw-units), min(5.2vw, 8.4svh)); }
+  .tw-heading .tw-name { font-size: clamp(25px, var(--tw-name-size), min(5.2vw, 8.4svh)); }
   .tw-heading p { font-size: clamp(14px, 1.15vw, 16px); margin-top: 10px; }
   .tw-attributes { gap: 10px; }
   .tw-attributes .tw-credit, .tw-attributes .tw-tags { font-size: 12px; }
@@ -961,7 +953,7 @@
     padding: 58px 5vw 32px;
   }
   .tw-heading { grid-column: 1 / -1; }
-  .tw-heading .tw-name { font-size: clamp(25px, 92cqw / var(--tw-units), 60px); }
+  .tw-heading .tw-name { font-size: clamp(25px, var(--tw-name-size), 60px); }
   .tw-heading p { margin-top: 12px; }
   .tw-round { grid-area: 2 / 2; }
   .tw-round > :is(button, a) { font-size: 13px; gap: .35em; }

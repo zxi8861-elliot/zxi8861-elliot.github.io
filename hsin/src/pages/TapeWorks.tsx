@@ -29,48 +29,14 @@ function ArchiveHeader({ compact, change }: { compact: boolean; change: (index: 
   );
 }
 
-// Project an evenly spaced mesh onto a bowed screen. The overscan is used for
-// parallax, so scrolling translates a single raster without resampling the grid.
-function drawScreen(canvas: HTMLCanvasElement) {
-  const ctx = canvas.getContext("2d");
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
-  if (!ctx || !w || !h) return;
-  const ratio = Math.min(2, window.devicePixelRatio, Math.sqrt(5000000 / (w * h)));
-  const width = Math.round(w * ratio);
-  const height = Math.round(h * ratio);
-  if (canvas.width === width && canvas.height === height) return;
-  canvas.width = width;
-  canvas.height = height;
-  ctx.scale(width / w, height / h);
-  ctx.fillStyle = "white";
-  const step = w < 740 ? 4.8 : 5.5;
-  for (let row = -h * .61; row < h * .61; row += step) {
-    const v = row * 2 / h;
-    const shift = .028 * Math.sin(2.7 * v);
-    for (let col = -w * .52; col < w * .52; col += step) {
-      const u = col * 2 / w;
-      const depth = u * u * (.93 + .18 * v) + .17 * v * v;
-      const x = w * (.5 + shift) + col * (1 + .083 * depth);
-      const y = h * (.5 + .036 * Math.sin(4 * u + v)) + row * (1 + .25 * depth);
-      const side = step * (.30 + .29 * depth + .04 * u);
-      ctx.globalAlpha = Math.min(.98, .46 + .53 * depth + .12 * u);
-      ctx.fillRect(x, y, side, side);
-    }
-  }
-}
-
 const clamp = (value: number) => Math.max(-1, Math.min(1, value));
 
-// Read the fixed cells, never the rotating surfaces. Glare, tilt and the
-// projected mesh use the same frame and come to a complete stop when idle.
+// Measure the fixed cells so the rotating card surfaces never affect pointer tracking.
 function useCardLight(compact: boolean) {
   const list = useRef<HTMLOListElement>(null);
-  const screen = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const grid = list.current;
-    const field = screen.current;
-    if (!grid || !field) return;
+    if (!grid || compact) return;
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const cards = Array.from(grid.children, (cell, index) => ({
       cell: cell as HTMLElement,
@@ -85,9 +51,6 @@ function useCardLight(compact: boolean) {
       raf = 0;
       const animate = motion.matches;
       const height = window.innerHeight;
-      const offset = animate ? Math.sin(window.scrollY / 860) * 30 : 0;
-      field.style.transform = "translateY(" + offset.toFixed(1) + "px)";
-      if (compact) return;
       const bounds = cards.map(card => card.cell.getBoundingClientRect());
       cards.forEach(card => {
         const { top, bottom, left, width, height: h } = bounds[card.index];
@@ -133,20 +96,18 @@ function useCardLight(compact: boolean) {
         card.phase = phase;
       });
     };
-    const resize = () => { drawScreen(field); schedule(); };
     const move = (event: PointerEvent) => {
-      if (!motion.matches || compact || !event.isPrimary) return;
+      if (!motion.matches || !event.isPrimary) return;
       pointer = { x: event.clientX, y: event.clientY };
       schedule();
     };
     const leave = () => { pointer = null; schedule(); };
     const release = (event: PointerEvent) => { if (event.pointerType === "touch") leave(); };
-    drawScreen(field);
     update();
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
     observer?.observe(grid);
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", schedule);
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("pointerdown", move, { passive: true });
     window.addEventListener("pointerup", release);
@@ -157,7 +118,7 @@ function useCardLight(compact: boolean) {
       cancelAnimationFrame(raf);
       observer?.disconnect();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", schedule);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerdown", move);
       window.removeEventListener("pointerup", release);
@@ -166,7 +127,7 @@ function useCardLight(compact: boolean) {
       motion.removeEventListener("change", leave);
     };
   }, [compact]);
-  return { list, screen };
+  return list;
 }
 
 function WorkCard({ project, index }: { project: Project; index: number }) {
@@ -213,7 +174,7 @@ function IndexRow({ project, index }: { project: Project; index: number }) {
 
 export function TapeWorks() {
   const [compact, setCompact] = useState(() => history.state?.tapeView === "index");
-  const { list, screen } = useCardLight(compact);
+  const list = useCardLight(compact);
   function changeView(index: boolean) {
     // Keep the view with its own history entry so the shell restores the right layout.
     history.replaceState({ ...history.state, tapeView: index ? "index" : "cards" }, "");
@@ -221,7 +182,6 @@ export function TapeWorks() {
   }
   return (
     <main className="tw-archive">
-      <canvas ref={screen} className="tw-field" aria-hidden="true" />
       <ArchiveHeader compact={compact} change={changeView} />
       <ol className={compact ? "tw-index" : "tw-wall"} ref={list} aria-label="项目实践">
         {timelineProjects.map((project, index) => (

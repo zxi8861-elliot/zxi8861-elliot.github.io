@@ -1,0 +1,319 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" fill="#24251f" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <linearGradient id="linen" x2=".92" y2=".7">
+      <stop stop-color="#dadbca"/><stop offset=".45" stop-color="#f3efe2"/><stop offset="1" stop-color="#d7d3bd"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".85" y2="1">
+      <stop stop-color="#fffef9"/><stop offset="1" stop-color="#f9f8f4"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#493a23" stop-opacity=".29"/><stop offset="1" stop-color="#644632" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-30%" y="-50%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="fiber" width="144" height="144" patternUnits="userSpaceOnUse">
+      <rect width="144" height="144" fill="#faf8f2" filter="url(#grain)" opacity=".095"/>
+    </pattern>
+
+    <!-- Ceramic washes and the flared lip shared by the small planters. -->
+    <linearGradient id="clay" x2=".97" y2=".2">
+      <stop stop-color="#ae6340"/><stop offset=".25" stop-color="#e7a376"/><stop offset=".63" stop-color="#d5895d"/><stop offset="1" stop-color="#914926"/>
+    </linearGradient>
+    <linearGradient id="celadon" x2="1" y2=".2">
+      <stop stop-color="#7d887a"/><stop offset=".28" stop-color="#ced1b3"/><stop offset=".62" stop-color="#aeb69b"/><stop offset="1" stop-color="#546e63"/>
+    </linearGradient>
+    <linearGradient id="ivory" x2="1" y2=".12">
+      <stop stop-color="#b4a28c"/><stop offset=".19" stop-color="#f5e8cc"/><stop offset=".44" stop-color="#fff3dc"/><stop offset=".84" stop-color="#d5c0a1"/><stop offset="1" stop-color="#95816d"/>
+    </linearGradient>
+    <g id="pot">
+      <ellipse cy="-1" rx="35" ry="5" fill="url(#shade)"/>
+      <path d="M-20-23Q-18-7-14-2Q-2 2 14-2L20-23Z" stroke="#774c30" stroke-opacity=".38"/>
+      <path d="M-19-20Q0-16 19-20L18-16Q0-15-18-16" fill="#613921" opacity=".25"/>
+      <path d="M-22-26Q-2-30 22-26L21-20Q1-17-21-20Z"/>
+      <ellipse cy="-26" rx="20" ry="2.2" fill="#65513a"/>
+      <path d="M-19-22Q-10-20 7-21M-14-15L-11-5" fill="none" stroke="#fff4db" stroke-width="2" opacity=".44"/>
+    </g>
+
+    <!-- Camellia. Each blade is painted in two overlapping washes. -->
+    <linearGradient id="jade" x1=".12" y1=".92" x2=".86" y2=".1">
+      <stop stop-color="#153f32"/><stop offset=".47" stop-color="#446c41"/><stop offset="1" stop-color="#9da963"/>
+    </linearGradient>
+    <g id="blade">
+      <path d="M0 0Q11-19 31-22L30-20Q48-26 71-12L70-10Q84-4 98-3Q84 1 75 8L74 7Q57 21 39 19L37 17Q19 20 0 0Z" fill="currentColor"/>
+      <path d="M0 0Q30-4 56-3L98-3Q76 4 64 13Q30 29 0 0" fill="#0d3b30" opacity=".32"/>
+      <path d="M5-2Q29-24 50-17Q31-16 5-2M42-20Q63-16 80-7Q61-12 42-20" fill="#ffedb0" opacity=".24"/>
+      <path d="M-8 1Q35-6 93-3M16-2L29-15M29-3L44-19M44-4L61-13M60-3L70-9M21-2L35 13M39-3L52 12M55-3L66 7" fill="none" stroke="#dedb92" stroke-width="1.15" opacity=".58"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0Q11-19 31-22L30-20Q48-26 71-12L70-10Q84-4 98-3Q84 1 75 8L74 7Q57 21 39 19L37 17Q19 20 0 0Z" fill="url(#jade)"/>
+      <use xlink:href="#blade" color="#3c6339" opacity=".47"/>
+    </g>
+    <g id="shoot" color="#89a550"><use xlink:href="#blade"/></g>
+    <radialGradient id="coral" cx=".48" cy=".86" r=".89">
+      <stop stop-color="#a32124"/><stop offset=".44" stop-color="#db3930"/><stop offset=".8" stop-color="#f4614b"/><stop offset="1" stop-color="#f99377"/>
+    </radialGradient>
+    <g id="petal">
+      <path d="M0 3C-9-3-32-20-25-38Q-21-50-10-48Q-4-55 4-50C19-56 31-39 25-25Q21-10 0 3Z" fill="url(#coral)"/>
+      <path d="M-24-29Q-25-46-9-46Q-16-43-16-39L-19-38L-17-29ZM6-47Q23-48 23-29L15-40Z" fill="#ffd3af" opacity=".43"/>
+      <path d="M-12-39Q-12-23-3-12M10-35L4-14M18-34L10-22" fill="none" stroke="#af3023" opacity=".25"/>
+    </g>
+    <g id="rosette">
+      <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(59) scale(1 .94)"/>
+      <use xlink:href="#petal" transform="rotate(120)"/><use xlink:href="#petal" transform="rotate(181) scale(.99 .9)"/>
+      <use xlink:href="#petal" transform="rotate(240)"/><use xlink:href="#petal" transform="rotate(296) scale(1 .92)"/>
+    </g>
+    <g id="bloom">
+      <use xlink:href="#rosette"/>
+      <use xlink:href="#rosette" transform="rotate(31) scale(.78 .68)"/>
+      <use xlink:href="#rosette" transform="rotate(-9) scale(.45 .42)"/>
+      <path d="M-12 0L-9-7L-5-6L-2-12L2-8L8-10L9-3L14 1L9 4L5 10L2 7L-4 11L-5 6L-11 7Z" fill="#e4a035"/>
+      <path d="M-8-4L-6 0M-3-9L-2-5M4-6L3-2M9-3L7 1M-2 3L-3 6M3 3L5 5M-9 3H-8" stroke="#ffe6a0" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="bud">
+      <path d="M0 0C-24-10-16-37 3-38C18-34 17-12 0 0Z" fill="url(#coral)"/>
+      <path d="M-11-25Q-4-35 4-36L-5-24" fill="#ffb490"/>
+      <path d="M0 2Q-16-2-17-21Q-8-17-4-10Q1-20 16-23Q12-3 0 2" fill="url(#jade)"/>
+    </g>
+    <g id="camellia">
+      <ellipse cx="12" cy="-6" rx="130" ry="15" fill="url(#shade)"/>
+      <path d="M-67-92L-50-7Q-46 1 0 0Q43 0 48-6Q61-44 68-93Z" fill="url(#ivory)" stroke="#aa9376" stroke-width="1.5"/>
+      <path d="M-65-83L-62-66Q0-60 61-70L65-85Z" fill="#796548" opacity=".26"/>
+      <path d="M-51-60Q-49-32-42-13L-34-12L-44-61M-21-53L-16-10L-9-16L-15-54Z" fill="#fffef3" opacity=".47"/>
+      <path d="M-54-19Q-10-8 52-18M-55-25Q-7-16 54-24M-62-62Q3-54 62-62" fill="none" stroke="#76563d" stroke-width="1.8" opacity=".55"/>
+      <path d="M-73-99Q-69-109 0-107Q68-107 73-98L71-82Q2-71-71-82Z" fill="url(#ivory)" stroke="#aa9376" stroke-width="1.4"/>
+      <ellipse cy="-98" rx="69" ry="7.5" fill="#947a55"/>
+      <path d="M-63-96Q-49-101-34-100L-23-104L4-101L20-105L56-100L65-96Q5-86-63-96Z" fill="#544229"/>
+      <path d="M-68-94Q-24-86 52-92M-61-84L-22-82" fill="none" stroke="#fff7df" stroke-width="3" opacity=".8"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M-5-97Q5-137-11-168T-8-226L-22-272M-5-147Q35-171 64-224L95-249M-4-124Q-63-143-91-194L-112-215" stroke="#59412a" stroke-width="7"/>
+        <path d="M-6-97L-3-134L-15-178L-8-221M-8-151L33-178L68-231M-5-127L-65-162L-83-192" stroke="#ae8149" stroke-width="2.3"/>
+        <path d="M-13-183L-58-224L-77-267M36-183L86-163L134-198M-68-167L-123-150M-14-227L25-257L42-294M3-123L53-139L88-132" stroke="#634e2d" stroke-width="4.5"/>
+      </g>
+      <use xlink:href="#leaf" transform="translate(-67 -165) rotate(168) scale(.96 .93)"/>
+      <use xlink:href="#shoot" transform="translate(-74 -175) rotate(-169) scale(1 .75)"/>
+      <use xlink:href="#leaf" transform="translate(-79 -184) rotate(-126) scale(.82 1.08)"/>
+      <use xlink:href="#leaf" transform="translate(-58 -220) rotate(-152) scale(1.09 .94)"/>
+      <use xlink:href="#shoot" transform="translate(-53 -220) rotate(-108) scale(.91 .78)"/>
+      <use xlink:href="#leaf" transform="translate(-5 -208) rotate(-69) scale(1.05 1.1)"/>
+      <use xlink:href="#shoot" transform="translate(17 -248) rotate(-22) scale(1 .9)"/>
+      <use xlink:href="#leaf" transform="translate(53 -205) rotate(-18) scale(1.16 1)"/>
+      <use xlink:href="#leaf" transform="translate(41 -188) rotate(22) scale(1.15 1.1)"/>
+      <use xlink:href="#shoot" transform="translate(80 -164) rotate(-1) scale(1 .95)"/>
+      <use xlink:href="#leaf" transform="translate(69 -170) rotate(46) scale(.96 1)"/>
+      <use xlink:href="#leaf" transform="translate(19 -136) rotate(6) scale(.95 .98)"/>
+      <use xlink:href="#leaf" transform="translate(-9 -166) rotate(-148) scale(1 .89)"/>
+      <use xlink:href="#bud" transform="translate(-121 -202) rotate(-37) scale(.98)"/>
+      <use xlink:href="#bud" transform="translate(35 -281) rotate(26) scale(.8)"/>
+      <use xlink:href="#bud" transform="translate(132 -193) rotate(43) scale(.98)"/>
+      <use xlink:href="#bloom" transform="translate(-33 -258) rotate(-19) scale(1.08 .96)"/>
+      <use xlink:href="#bloom" transform="translate(77 -229) rotate(16) scale(.84 .75)"/>
+      <use xlink:href="#leaf" transform="translate(-11 -187) rotate(-32) scale(.92 .86)"/>
+      <use xlink:href="#leaf" transform="translate(-24 -143) rotate(157) scale(.98 1.06)"/>
+      <use xlink:href="#shoot" transform="translate(-2 -123) rotate(132) scale(.71 .81)"/>
+      <use xlink:href="#leaf" transform="translate(-1 -128) rotate(60) scale(.64 .86)"/>
+      <use xlink:href="#bloom" transform="translate(-76 -167) rotate(-23) scale(.76 .69)"/>
+      <use xlink:href="#bloom" transform="translate(15 -164) rotate(12) scale(.94 .84)"/>
+    </g>
+
+    <!-- The other plants share a baseline at the foot of the pot. -->
+    <g id="ginkgo-fan">
+      <path d="M0 0Q-5-11-16-15L-11-22L-6-24L-2-25L0-15L3-26L10-23L12-20L17-16Q6-10 0 0" fill="currentColor"/>
+      <path d="M0 1L-10-17M0 1L-4-19M0 0L7-21M0 0L12-16" stroke="#fff1a1" opacity=".74"/>
+    </g>
+    <g id="ginkgo">
+      <use xlink:href="#pot" fill="url(#celadon)"/>
+      <path d="M0-26L-3-53L1-79M-2-44L-26-61M-2-56L25-67M-2-65L-18-76M1-38L19-53" fill="none" stroke="#88612e" stroke-width="2.6"/>
+      <g color="#e3a328">
+        <use xlink:href="#ginkgo-fan" transform="translate(0 -75) rotate(12)"/>
+        <use xlink:href="#ginkgo-fan" transform="translate(-14 -71) rotate(-40)"/>
+        <use xlink:href="#ginkgo-fan" transform="translate(18 -63) rotate(42)"/>
+        <use xlink:href="#ginkgo-fan" transform="translate(-20 -58) rotate(-68)"/>
+        <use xlink:href="#ginkgo-fan" transform="translate(11 -48) rotate(84)"/>
+      </g>
+      <g color="#f1c74d">
+        <use xlink:href="#ginkgo-fan" transform="translate(0 -59) rotate(-15)"/>
+        <use xlink:href="#ginkgo-fan" transform="translate(-9 -44) rotate(-55)"/>
+        <use xlink:href="#ginkgo-fan" transform="translate(6 -49) rotate(27) scale(.87)"/>
+        <use xlink:href="#ginkgo-fan" transform="translate(-2 -38) rotate(-102) scale(.82)"/>
+      </g>
+    </g>
+    <g id="spike">
+      <path d="M0 0Q4-28 0-60M1-8L-6-30M1-12L10-32" stroke="#718248" stroke-width="2" fill="none"/>
+      <path d="M1-39Q-7-41-5-47L0-44Q-6-49-3-54L1-51Q-3-60 0-64Q5-60 3-55Q9-57 6-51L3-48Q9-51 6-44Z" fill="#735592"/>
+      <path d="M0-45L-5-47M1-50L5-53M0-56L-2-59" stroke="#bca3de" stroke-linecap="round" stroke-width="3"/>
+    </g>
+    <g id="lavender">
+      <use xlink:href="#pot" fill="url(#ivory)"/>
+      <g transform="translate(0 -26)">
+        <use xlink:href="#spike" transform="rotate(-35) scale(.8)"/>
+        <use xlink:href="#spike" transform="translate(-6) rotate(-15) scale(.99)"/>
+        <use xlink:href="#spike" transform="rotate(-4) scale(1.16)"/>
+        <use xlink:href="#spike" transform="rotate(12) scale(.9)"/>
+        <use xlink:href="#spike" transform="translate(6) rotate(24)"/>
+        <use xlink:href="#spike" transform="rotate(44) scale(.71)"/>
+        <path d="M-12 0Q-28-8-37-21L-14-10L-23-33L-6-8L-10-30L1-9L9-34L8-8L26-26L16-7L36-17Q28-4 10 1Z" fill="url(#jade)"/>
+      </g>
+    </g>
+    <g id="split">
+      <path d="M0 0Q-21-11-21 10L-7 16L-22 14L-20 23L-8 27L-19 26Q-11 39 0 44Q11 39 17 28L6 31L19 24L22 15L6 20L22 11Q21-10 0 0Z" fill="url(#jade)"/>
+      <path d="M0 1V40M0 13L12 6M0 9L-11 4M0 20L-12 18" stroke="#b9c67d" stroke-width="1.4"/>
+    </g>
+    <g id="monstera">
+      <use xlink:href="#pot" fill="url(#clay)"/>
+      <path d="M0-26Q-1-54-24-68M0-26Q-8-66 7-90M1-26Q14-68 32-64" fill="none" stroke="#567243" stroke-width="3"/>
+      <use xlink:href="#split" transform="translate(-19 -68) rotate(35) scale(.82)"/>
+      <use xlink:href="#split" transform="translate(6 -90) rotate(-23) scale(.94)"/>
+      <use xlink:href="#split" transform="translate(28 -61) rotate(-9) scale(.81)"/>
+      <use xlink:href="#split" transform="translate(-4 -57) rotate(12) scale(.73)"/>
+    </g>
+    <g id="sprout">
+      <use xlink:href="#pot" fill="url(#clay)"/>
+      <path d="M0-26Q-6-42 0-59" fill="none" stroke="#617845" stroke-width="2.6"/>
+      <use xlink:href="#shoot" transform="translate(-2 -44) rotate(-147) scale(.35 .47)"/>
+      <use xlink:href="#leaf" transform="translate(-1 -49) rotate(-28) scale(.38 .55)"/>
+      <use xlink:href="#shoot" transform="translate(0 -57) rotate(-69) scale(.23 .26)"/>
+    </g>
+    <g id="pine-bough">
+      <path d="M-30 0L-26-5L-29-8L-22-9L-20-14L-16-12L-17-17L-9-16L-7-22L-5-20L-1-25L3-20L6-23L10-16L16-18L17-13L23-14L22-10L31-8L27-5L33-2Q1 7-30 0Z" fill="url(#jade)"/>
+      <path d="M-21-4L-16-10L-13-4L-9-12M-5-11L-1-19L2-12L8-16M7-4L12-11L14-5L19-9" fill="none" stroke="#a1b069" stroke-width="2.7" opacity=".65"/>
+    </g>
+    <g id="pine">
+      <use xlink:href="#pot" transform="scale(1.35 .68)" fill="url(#celadon)"/>
+      <path d="M-12-18Q19-46-7-51T3-79L8-75Q-26-58 3-55T4-18Z" fill="#66442a"/>
+      <path d="M6-42L-32-46M-7-54L27-59M-15-64L-24-64" stroke="#654930" stroke-width="3"/>
+      <use xlink:href="#pine-bough" transform="translate(-24 -43) scale(.83 .81)"/>
+      <use xlink:href="#pine-bough" transform="translate(23 -54) scale(.82 .88)"/>
+      <use xlink:href="#pine-bough" transform="translate(-22 -62) scale(.72)"/>
+      <use xlink:href="#pine-bough" transform="translate(6 -74)"/>
+    </g>
+    <g id="check">
+      <rect x="-11" y="-11" width="22" height="22" rx="6" fill="none" stroke="#aba99d" stroke-width="1.7"/>
+    </g>
+    <g id="done">
+      <rect x="-11" y="-11" width="22" height="22" rx="6" fill="#62795c"/>
+      <path d="M-5 0L-1 4L6-4" fill="none" stroke="#fffef7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#linen)"/>
+  <g filter="url(#blur)">
+    <path d="M-30 26L264-12H406L-40 393ZM996-37H1101L457 942H340Z" fill="#fffef3" opacity=".7"/>
+    <rect x="82" y="76" width="1436" height="784" rx="26" fill="#53472d" opacity=".22"/>
+  </g>
+  <rect x="82" y="56" width="1436" height="788" rx="24" fill="url(#paper)" stroke="#ffffff" stroke-width="2"/>
+  <path d="M976 120H1517V820Q1517 843 1494 843H976Z" fill="#f5f3eb"/>
+  <path d="M82 120H1518M976 120V844" stroke="#d9d6cc"/>
+  <circle cx="122" cy="88" r="7.5" fill="#e97e6c"/>
+  <circle cx="148" cy="88" r="7.5" fill="#eac166"/>
+  <circle cx="174" cy="88" r="7.5" fill="#86ad78"/>
+  <g transform="translate(735 88)">
+    <rect x="-17" y="-17" width="34" height="34" rx="9" fill="#22241e"/>
+    <path d="M-11 8Q-11-8-5-9Q-1-10 0-6Q3-11 7-8Q11-6 11 8Q0 15-11 8" fill="#fffdf5"/>
+    <circle cx="-5" cy="-3" r="1.6"/><circle cx="5" cy="-3" r="1.6"/>
+    <path d="M-4 1L0-1L4 1L0 4Z" fill="#e5943e"/>
+    <text x="29" y="7" font-size="20" font-weight="600" letter-spacing="1">拖延症清单</text>
+  </g>
+  <g fill="none" stroke="#55544e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="1415" cy="86" r="8"/><path d="M1421 92L1428 99"/>
+    <rect x="1456" y="78" width="26" height="20" rx="4"/><path d="M1473 79V97"/>
+  </g>
+
+  <!-- May 2026, Monday first. -->
+  <g font-family="Songti SC, STSong, Noto Serif CJK SC, Georgia, serif">
+    <text x="127" y="196" font-size="42" font-weight="600">2026 年 5 月</text>
+  </g>
+  <g fill="none" stroke="#57584d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M390 171L382 179L390 187M421 171L429 179L421 187"/>
+    <rect x="455" y="160" width="74" height="38" rx="19" stroke="#d3d1c7" stroke-width="1.4"/>
+  </g>
+  <text x="492" y="185" text-anchor="middle" font-size="17">今天</text>
+  <rect x="740" y="158" width="186" height="42" rx="21" fill="#efeee7"/>
+  <rect x="802" y="160" width="62" height="38" rx="19" fill="#24251f"/>
+  <g font-size="18" text-anchor="middle" fill="#646459">
+    <text x="772" y="186">周</text><text x="833" y="186" fill="#fff">月</text><text x="894" y="186">年</text>
+  </g>
+  <g font-size="17" text-anchor="middle" fill="#76766c">
+    <text x="185" y="246">周一</text><text x="299" y="246">周二</text>
+    <text x="413" y="246">周三</text><text x="527" y="246">周四</text>
+    <text x="641" y="246">周五</text><text x="755" y="246" fill="#9f6845">周六</text>
+    <text x="869" y="246" fill="#9f6845">周日</text>
+  </g>
+  <path d="M128 267H926M128 374H926M128 481H926M128 588H926M128 695H926M128 802H926" fill="none" stroke="#dcdad0" stroke-width="1.2"/>
+  <path d="M242 267V802M356 267V802M470 267V802M584 267V802M698 267V802M812 267V802" stroke="#ebe9df"/>
+  <rect x="357" y="589" width="112" height="105" rx="12" fill="#eaf0df" stroke="#708860" stroke-width="2"/>
+  <circle cx="381" cy="611" r="16" fill="#354f36"/>
+  <g font-family="Georgia, Times New Roman, serif" font-size="21" text-anchor="middle">
+    <g fill="#bcbab0">
+      <text x="153" y="297">27</text><text x="267" y="297">28</text><text x="381" y="297">29</text><text x="495" y="297">30</text>
+    </g>
+    <text x="609" y="297">1</text><text x="723" y="297">2</text><text x="837" y="297">3</text>
+    <text x="153" y="404">4</text><text x="267" y="404">5</text><text x="381" y="404">6</text>
+    <text x="495" y="404">7</text><text x="609" y="404">8</text><text x="723" y="404">9</text><text x="837" y="404">10</text>
+    <text x="153" y="511">11</text><text x="267" y="511">12</text><text x="381" y="511">13</text>
+    <text x="495" y="511">14</text><text x="609" y="511">15</text><text x="723" y="511">16</text><text x="837" y="511">17</text>
+    <text x="153" y="618">18</text><text x="267" y="618">19</text><text x="381" y="618" fill="#fff">20</text>
+    <text x="495" y="618">21</text><text x="609" y="618">22</text><text x="723" y="618">23</text><text x="837" y="618">24</text>
+    <text x="153" y="725">25</text><text x="267" y="725">26</text><text x="381" y="725">27</text>
+    <text x="495" y="725">28</text><text x="609" y="725">29</text><text x="723" y="725">30</text><text x="837" y="725">31</text>
+  </g>
+  <use xlink:href="#sprout" transform="translate(650 362) scale(.8)"/>
+  <use xlink:href="#lavender" transform="translate(764 362) scale(.83)"/>
+  <use xlink:href="#monstera" transform="translate(879 362) scale(.79)"/>
+  <use xlink:href="#pine" transform="translate(196 469) scale(.69)"/>
+  <use xlink:href="#camellia" transform="translate(313 454) scale(.207)"/>
+  <use xlink:href="#ginkgo" transform="translate(425 469) scale(.74)"/>
+  <use xlink:href="#sprout" transform="translate(536 469) scale(-.71 .71)"/>
+  <use xlink:href="#monstera" transform="translate(653 469) scale(-.73 .73)"/>
+  <use xlink:href="#lavender" transform="translate(764 469) scale(.72 .8)"/>
+  <use xlink:href="#pine" transform="translate(880 469) scale(-.74 .74)"/>
+  <use xlink:href="#lavender" transform="translate(194 576) scale(.8)"/>
+  <use xlink:href="#monstera" transform="translate(310 576) scale(.72)"/>
+  <use xlink:href="#sprout" transform="translate(423 576) scale(.91)"/>
+  <use xlink:href="#camellia" transform="translate(537 576) scale(-.216 .216)"/>
+  <use xlink:href="#pine" transform="translate(651 576) scale(.75)"/>
+  <use xlink:href="#ginkgo" transform="translate(766 576) scale(-.73 .73)"/>
+  <use xlink:href="#sprout" transform="translate(878 576) scale(.7)"/>
+  <use xlink:href="#ginkgo" transform="translate(196 683) scale(.73)"/>
+  <use xlink:href="#lavender" transform="translate(309 683) scale(.84)"/>
+  <use xlink:href="#camellia" transform="translate(425 685) scale(.221)"/>
+  <g font-size="14" fill="#918c7e">
+    <text x="254" y="466" fill="#617c43">立夏</text>
+    <text x="483" y="681" fill="#617c43">小满</text>
+  </g>
+  <g fill="#898d66">
+    <circle cx="492" cy="638" r="3.5"/><circle cx="504" cy="638" r="3.5" fill="#d99255"/>
+    <circle cx="720" cy="638" r="3.5" fill="#9483ab"/><circle cx="150" cy="745" r="3.5"/>
+    <circle cx="378" cy="745" r="3.5" fill="#d99255"/><circle cx="834" cy="745" r="3.5"/>
+  </g>
+
+  <!-- Detail pane -->
+  <use xlink:href="#camellia" transform="translate(1247 469) scale(1.02)"/>
+  <text x="1024" y="538" font-family="Songti SC, STSong, Noto Serif CJK SC, serif" font-weight="600" font-size="34">今日待办</text>
+  <text x="1182" y="535" font-size="17" fill="#716f65">5 月 20 日 · 周三</text>
+  <circle cx="1402" cy="527" r="11" fill="none" stroke="#deddd2" stroke-width="4"/>
+  <path d="M1402 516A11 11 0 0 1 1402 538" stroke="#62795c" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="1470" y="534" text-anchor="end" font-family="Georgia, serif" font-size="21" fill="#5a7053">2 / 4</text>
+  <path d="M1024 560H1470M1024 611H1470M1024 662H1470M1024 713H1470M1024 764H1470" stroke="#dedbd0"/>
+  <use xlink:href="#check" x="1037" y="586"/><use xlink:href="#check" x="1037" y="637"/>
+  <use xlink:href="#done" x="1037" y="688"/><use xlink:href="#done" x="1037" y="739"/>
+  <g font-size="20">
+    <text x="1066" y="593">画一张山茶花明信片</text>
+    <text x="1066" y="644">去公园散步</text>
+    <g fill="#89877c">
+      <text x="1066" y="695">给窗台的植物浇水</text>
+      <text x="1066" y="746">整理本周读书笔记</text>
+      <path d="M1065 688H1227M1065 739H1227" stroke="#89877c" stroke-width="1.5"/>
+    </g>
+    <text x="1066" y="803" fill="#868478">添加待办</text>
+  </g>
+  <path d="M1028 796H1046M1037 787V805" stroke="#89877c" stroke-width="2" stroke-linecap="round"/>
+  <g font-family="Georgia, serif" font-size="18" text-anchor="end" fill="#757468">
+    <text x="1470" y="592">14:30</text><text x="1470" y="643">17:00</text>
+  </g>
+  <rect width="1600" height="900" fill="url(#fiber)" pointer-events="none"/>
+</svg>

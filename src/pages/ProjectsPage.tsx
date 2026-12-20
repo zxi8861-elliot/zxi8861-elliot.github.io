@@ -13,10 +13,10 @@ const timelineOrder = [
   "mainline-rush", "furry-miles", "home-anywhere", "lingua-float",
   "muldo",
 ];
-const timelineProjects = timelineOrder.map((id) => projects.find((project) => project.id === id)).filter((project): project is Project => Boolean(project));
+export const timelineProjects = timelineOrder.map((id) => projects.find((project) => project.id === id)).filter((project): project is Project => Boolean(project));
 const timelineColumns = 4;
 const timelineRows = Math.ceil(timelineProjects.length / timelineColumns);
-const portraitGalleryIds = new Set(["ai-speed", "avora", "meeting-workflow"]);
+export const portraitGalleryIds = new Set(["ai-speed", "avora", "meeting-workflow"]);
 
 function timelineColumn(index: number) {
   const position = index % timelineColumns;
@@ -66,7 +66,7 @@ function projectImage(project: Project) {
   return project.gallery?.[0]?.src ?? project.cover;
 }
 
-function ProjectArtwork({ project, detail = false }: { project: Project; detail?: boolean }) {
+export function ProjectArtwork({ project, detail = false }: { project: Project; detail?: boolean }) {
   if (!detail && portraitGalleryIds.has(project.id) && project.gallery?.length) {
     const previews = project.id === "meeting-workflow" ? project.gallery.slice(2, 5) : project.gallery.slice(0, 3);
     return (

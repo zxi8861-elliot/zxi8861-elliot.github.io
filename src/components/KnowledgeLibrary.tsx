@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type FolderId = "agent" | "experience" | "ppt" | "editor" | "muldo";
-type KnowledgeSelection = string;
 
 type ExperienceArticleData = {
   kicker: string;
@@ -602,7 +601,8 @@ const experienceArticles: Record<string, ExperienceArticleData> = {
       { label: "OpenHands：社区版与团队/企业托管能力边界", href: "https://github.com/OpenHands/OpenHands" },
     ],
   },
-  ...(import.meta.env.DEV ? { "ppt-structured-interactive": {
+  // Keep unpublished drafts out of the reader in both preview and production.
+  ...(false ? { "ppt-structured-interactive": {
     kicker: "AI PPT / INTERACTIVE GENERATION",
     title: "互动课件如何从生成结果变成可操作的网页？",
     summary: "拆开课件大纲、Widget 配置、HTML 页面与课堂动作：JSON 负责描述和约束，HTML/CSS/JavaScript 才负责真正运行交互。",
@@ -1108,83 +1108,90 @@ function AgentExecutionFlow() {
   </div>;
 }
 
-function folderForSelection(selection: KnowledgeSelection): FolderId {
-  if (selection.startsWith("muldo-")) return "muldo";
-  if (selection.startsWith("editor")) return "editor";
-  if (selection.startsWith("ppt-")) return "ppt";
-  if (selection === "experience" || selection.startsWith("uiux-") || selection.startsWith("motion-")) return "experience";
-  return "agent";
-}
+type Note = { id: string; title: string };
 
-export function KnowledgeDirectory({ activeId, onSelect }: { activeId: string; onSelect: (id: string) => void }) {
-  const [openFolders, setOpenFolders] = useState<FolderId[]>(["agent"]);
-  const activeFolder = folderForSelection(activeId);
+// The route and both directory layouts share the same explicit public list.
+const entries: Record<FolderId, Note[]> = {
+  agent: /* @__PURE__ */ agentArticleOrder.map(id => agentArticles.find(article => article.id === id)!),
+  experience: [
+    { id: "uiux-libraries", title: "前端组件与效果参考库" },
+    { id: "motion-earth-rendering", title: "真实交互地球的材质与光照" },
+    { id: "motion-audio-waveform", title: "让声纹响应真实声音" },
+  ],
+  ppt: [],
+  editor: editorArticles,
+  muldo: [
+    { id: "muldo-competitor-landscape", title: "AI 协作工具与开源实现" },
+    { id: "muldo-opportunity-sectors", title: "多人协作 Agent 的赛道机会" },
+  ],
+};
+
+export const publishedNotes = /* @__PURE__ */ folders.flatMap(folder => entries[folder.id].map(({ id, title }) => ({
+  id, title, folder: folder.id, href: "#notes?item=" + encodeURIComponent(id),
+})));
+
+export function KnowledgeDirectory({ activeId, onSelect }: { activeId?: string; onSelect?: (id: string) => void }) {
+  const selected = publishedNotes.find(note => note.id === activeId);
+  const [expanded, setExpanded] = useState<FolderId[]>(() =>
+    selected ? [selected.folder] : history.state?.tapeFolders ?? folders.map(folder => folder.id));
+  const list = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    setOpenFolders((current) => current.includes(activeFolder) ? current : [...current, activeFolder]);
-  }, [activeFolder]);
+    if (!selected) return;
+    setExpanded(previous => previous.includes(selected.folder) ? previous : [...previous, selected.folder]);
+  }, [selected]);
 
-  const toggleFolder = (folderId: FolderId) => {
-    setOpenFolders((current) => current.includes(folderId)
-      ? current.filter((id) => id !== folderId)
-      : [...current, folderId]);
-    if (folderId === "experience") onSelect("uiux-libraries");
-    if (folderId === "agent") onSelect("agent-edit-message");
-    if (folderId === "ppt") onSelect("ppt-draft");
-    if (folderId === "editor") onSelect("editor-canvas");
-    if (folderId === "muldo") onSelect("muldo-competitor-landscape");
-  };
+  useEffect(() => {
+    const panel = list.current;
+    const link = panel?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!panel || !link || !panel.clientHeight) return;
+    const rect = link.getBoundingClientRect();
+    const bounds = panel.getBoundingClientRect();
+    if (rect.top < bounds.top || rect.bottom > bounds.bottom) {
+      panel.scrollTop += rect.top - bounds.top - panel.clientHeight / 2;
+    }
+  }, [selected, expanded]);
+
+  function toggle(id: FolderId) {
+    const next = expanded.includes(id) ? expanded.filter(item => item !== id) : [...expanded, id];
+    setExpanded(next);
+    if (!selected) history.replaceState({ ...history.state, tapeFolders: next }, "");
+  }
 
   return (
-    <div className="mode-panel knowledge-directory-panel">
-      <span className="eyebrow">NOTES & THINKING / FIELD GUIDE</span>
-      <div className="knowledge-directory-heading">
-        <h1>项目实战经验</h1>
-      </div>
-      <nav className="knowledge-folder-list" aria-label="知识沉淀分类目录">
-        {folders.map((folder) => {
-          const isOpen = openFolders.includes(folder.id);
-          const isActive = activeFolder === folder.id;
-          return (
-            <section className={`knowledge-folder${isActive ? " is-active" : ""}`} key={folder.id}>
-              <button className="knowledge-folder-trigger cursor-target" onClick={() => toggleFolder(folder.id)} aria-expanded={isOpen}>
-                <span className="knowledge-folder-index">{folder.index}</span>
-                <span className="knowledge-folder-name"><strong>{folder.title}</strong></span>
-                <span className="knowledge-folder-toggle" aria-hidden="true">{isOpen ? "−" : "+"}</span>
-              </button>
-              {isOpen ? <div className="knowledge-folder-entries">
-                {folder.id === "agent" ? [...agentArticles].sort((a, b) => agentArticleOrder.indexOf(a.id) - agentArticleOrder.indexOf(b.id)).map((article, index) => <button className={`knowledge-entry cursor-target${activeId === article.id ? " is-selected" : ""}`} key={article.id} onClick={() => onSelect(article.id)}>
-                  <span>{String(index + 1).padStart(2, "0")}</span><strong>{article.title}</strong><em>↗</em>
-                </button>) : null}
-                {folder.id === "experience" ? <>
-                  <button className={`knowledge-entry cursor-target${activeId === "uiux-libraries" ? " is-selected" : ""}`} onClick={() => onSelect("uiux-libraries")}>
-                    <span>01</span><strong>前端组件与效果参考库</strong><em>↗</em>
-                  </button>
-                  <button className={`knowledge-entry cursor-target${activeId === "motion-earth-rendering" ? " is-selected" : ""}`} onClick={() => onSelect("motion-earth-rendering")}>
-                    <span>02</span><strong>真实交互地球的材质与光照</strong><em>↗</em>
-                  </button>
-                  <button className={`knowledge-entry cursor-target${activeId === "motion-audio-waveform" ? " is-selected" : ""}`} onClick={() => onSelect("motion-audio-waveform")}>
-                    <span>03</span><strong>让声纹响应真实声音</strong><em>↗</em>
-                  </button>
-                </> : null}
-                {folder.id === "ppt" ? <div className="knowledge-folder-empty">内容暂不公开</div> : null}
-                {folder.id === "editor" ? editorArticles.map((entry, index) => <button className={`knowledge-entry cursor-target${activeId === entry.id ? " is-selected" : ""}`} key={entry.id} onClick={() => onSelect(entry.id)}>
-                  <span>{String(index + 1).padStart(2, "0")}</span><strong>{entry.title}</strong><em>↗</em>
-                </button>) : null}
-                {folder.id === "muldo" ? <>
-                  <button className={`knowledge-entry cursor-target${activeId === "muldo-competitor-landscape" ? " is-selected" : ""}`} onClick={() => onSelect("muldo-competitor-landscape")}>
-                    <span>01</span><strong>AI 协作工具与开源实现</strong><em>↗</em>
-                  </button>
-                  <button className={`knowledge-entry cursor-target${activeId === "muldo-opportunity-sectors" ? " is-selected" : ""}`} onClick={() => onSelect("muldo-opportunity-sectors")}>
-                    <span>02</span><strong>多人协作 Agent 的赛道机会</strong><em>↗</em>
-                  </button>
-                </> : null}
-              </div> : null}
-            </section>
-          );
-        })}
-      </nav>
-    </div>
+    <nav className="studio-catalog" ref={list} aria-label="知识沉淀分类目录">
+      {folders.map(folder => {
+        const notes = publishedNotes.filter(note => note.folder === folder.id);
+        const open = expanded.includes(folder.id);
+        const heading = <><span>{folder.index}</span><strong>{folder.title}</strong></>;
+        return (
+          <section key={folder.id} className="studio-folder">
+            {notes.length ? <>
+              <h2>
+                <button type="button" aria-expanded={open} onClick={() => toggle(folder.id)}>
+                  {heading}
+                  <span aria-hidden="true">{open ? "−" : "+"}</span>
+                </button>
+              </h2>
+              {open && <ol>
+                {notes.map((note, index) => (
+                  <li key={note.id}>
+                    <a href={note.href} aria-current={note.id === activeId ? "page" : undefined}
+                      onClick={onSelect ? event => { event.preventDefault(); onSelect(note.id); } : undefined}>
+                      <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                      {note.title}
+                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                        <path d="M3 17 17 3M4 3h13v13" />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ol>}
+            </> : <h2 className="studio-draft">{heading}</h2>}
+          </section>
+        );
+      })}
+    </nav>
   );
 }
 
@@ -1533,7 +1540,7 @@ function AgentArticle({ article }: { article: AgentArticleData }) {
 }
 
 export function KnowledgeReader({ activeId }: { activeId: string }) {
-  if (activeId.startsWith("ppt-") && !(import.meta.env.DEV && activeId === "ppt-structured-interactive")) {
+  if (!publishedNotes.some(note => note.id === activeId)) {
     return <div className="knowledge-empty-reader"><span className="eyebrow">03 / DRAFT</span><h1>搭建中</h1><span className="knowledge-empty-mark" aria-hidden="true">＋</span></div>;
   }
 
@@ -1543,11 +1550,6 @@ export function KnowledgeReader({ activeId }: { activeId: string }) {
   const editorArticle = editorArticles.find(({ id }) => id === activeId)?.article;
   if (editorArticle) return <ProjectExperienceArticle article={editorArticle} />;
 
-  if (activeId === "experience" || activeId === "editor") {
-    const folder = folders.find(({ id }) => id === activeId)!;
-    return <div className="knowledge-empty-reader"><span className="eyebrow">{folder.index} / KNOWLEDGE FOLDER</span><h1>{folder.title}</h1><span className="knowledge-empty-mark" aria-hidden="true">＋</span></div>;
-  }
-
-  const agentArticle = agentArticles.find(({ id }) => id === activeId) ?? agentArticles[0];
-  return <AgentArticle article={agentArticle} />;
+  const agentArticle = agentArticles.find(({ id }) => id === activeId);
+  return agentArticle ? <AgentArticle article={agentArticle} /> : null;
 }

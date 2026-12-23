@@ -131,11 +131,10 @@ const fragmentShader = /* glsl */ `
     float glint = .91 * band(seam + .069, .022, .024) + .73 * band(slope - .71, .065, .058);
     glint += .56 * band(inner, .016, .012);
     glass = mix(glass, vec4(1.), min(.995, arc + glint));
-    // Keep the arcs visible above and below the front label, and quiet the
-    // reflections directly behind its type while the project rings are up.
-    vec2 centre = abs(pixel / uSize - vec2(.5, .53));
-    float label = (1. - smoothstep(.27, .46, centre.x)) * (1. - smoothstep(.105, .26, centre.y));
-    gl_FragColor = vec4(glass.rgb / glass.a, glass.a * (1. - .58 * label * uFocus));
+    // Drop reflections under the captions and keep the glass quiet behind the exhibits.
+    vec2 uv = pixel / uSize;
+    float clearArea = uSize.x > uSize.y ? smoothstep(.24,.48,uv.x) : smoothstep(.37,.55,uv.y);
+    gl_FragColor = vec4(glass.rgb / glass.a, glass.a * mix(1., .05+.59*clearArea, uFocus));
   }
 `;
 

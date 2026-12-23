@@ -2,6 +2,7 @@ import {
   CanvasTexture, LinearFilter, LinearSRGBColorSpace, PerspectiveCamera, Scene,
   ShaderMaterial, Vector2, Vector3, Vector4, WebGLRenderer, WebGLRenderTarget,
 } from "three";
+import { registerFrame } from "./spliceSource";
 import { drawWord } from "./ribbonGlass";
 import { buildCartridge } from "./crystalModel";
 import { crystalFragment, crystalVertex } from "./crystalGlass";
@@ -69,7 +70,7 @@ export function mountCrystal(host: HTMLDivElement, running: () => boolean) {
   const fallback = host.querySelector("svg");
   const readExit = () => Number(intro?.style.getPropertyValue("--exit")) || 0;
   // Initialise at the current cut when returning from a detail page.
-  const input = new Vector3(0, 0, readExit()), lead = input.clone(), pose = input.clone();
+  const input = new Vector3(0, 0, readExit() * .22), lead = input.clone(), pose = input.clone();
   let alive = true, frame = 0, last = 0, time = 0, speed = 0, rotation = 0, failed = false;
   renderer.debug.onShaderError = () => { failed = true; };
 
@@ -122,7 +123,7 @@ export function mountCrystal(host: HTMLDivElement, running: () => boolean) {
     last = now;
     time += dt;
     // CSS carries the page lift. Two damped stages give the case inertia.
-    input.z = readExit();
+    input.z = readExit() * .22;
     lead.lerp(input, 1 - Math.exp(-dt * 16));
     pose.lerp(lead, 1 - Math.exp(-dt * 8));
     const { x, y, z: lift } = pose;
@@ -158,12 +159,18 @@ export function mountCrystal(host: HTMLDivElement, running: () => boolean) {
     }
   }
 
+  const source = registerFrame(canvas, () => {
+    cancelAnimationFrame(frame);
+    last = 0;
+    render(performance.now());
+  });
   const observer = new ResizeObserver(resize);
   function dispose() {
     if (!alive) return;
     alive = false;
     cancelAnimationFrame(frame);
     observer.disconnect();
+    source.dispose();
     window.removeEventListener("pointermove", point);
     window.removeEventListener("blur", reset);
     document.removeEventListener("pointerleave", reset);

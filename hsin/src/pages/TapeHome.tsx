@@ -4,27 +4,12 @@ import {
 } from "react";
 import { timelineProjects } from "./ProjectsPage";
 import { CrystalTape } from "./CrystalTape";
-import { TapeBand } from "./TapeBands";
+import { Stamp } from "./TapeCaseMedia";
+import { captions, WorldStage } from "./worlds/WorldStage";
 import { TapeRibbon } from "./TapeRibbon";
 import "../styles/tapeHome.css";
 
-// The A-side owns the sequence. Only the copy printed on each band lives here.
-const captions: Record<string, { line: string; medium: string }> = {
-  isnap: { line: "截一块，贴在手边。", medium: "SNAP & PIN" },
-  ipaste: { line: "刚才复制的那句，还在。", medium: "CLIPBOARD" },
-  "penguin-todo": { line: "明天再拖，今天先勾一项。", medium: "TO-DO LIST" },
-  "ai-ppt-lab": { line: "这道题，拖一拖就懂了。", medium: "EDUCATION" },
-  heara: { line: "闭上眼，听卡伦堡的浪。", medium: "SOUND MAP" },
-  baoda: { line: "这一拳，送给周一。", medium: "PIXEL PET" },
-  "mainline-rush": { line: "先躲一炮，再还两炮。", medium: "SHOOTER" },
-  "furry-miles": { line: "下个弯，抄近路还是看风景？", medium: "RACING GAME" },
-  "home-anywhere": { line: "把沙发挪到中央公园旁。", medium: "3D INTERIOR" },
-  "lingua-float": { line: "没听清？字幕替你留了一份。", medium: "LIVE CAPTIONS" },
-  muldo: { line: "给任务找几个搭档。", medium: "TEAM AGENTS" },
-};
-const mix = timelineProjects.map(project => ({ project, ...captions[project.id] }));
-
-const stops = ["HSIN", ...mix.map(cut => cut.project.title), "作品与笔记"];
+const stops = ["HSIN", ...timelineProjects.map(project => project.title), "作品与笔记"];
 const last = stops.length - 1;
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const smooth = (x: number) => x * x * (3 - 2 * x);
@@ -33,7 +18,8 @@ const motionQuery = "(prefers-reduced-motion: reduce)";
 // Project the four corners of each dot onto one curved sheet. Rasterise only
 // on resize so scrolling translates the entire sheet without resampling its grid.
 function paintGrid(canvas: HTMLCanvasElement) {
-  const ctx = canvas.getContext("2d");
+  let ctx: CanvasRenderingContext2D | null;
+  try { ctx = canvas.getContext("2d"); } catch { return; }
   const { clientWidth: w, clientHeight: h } = canvas;
   if (!ctx || !w || !h) return;
   const scale = Math.min(2, Math.sqrt(6_000_000 / (w * h)));
@@ -88,20 +74,24 @@ export function PaperGrid({ progress = 0 }: { progress?: number }) {
     style={{ "--grid-progress": progress } as CSSProperties} />;
 }
 
-// Native scrolling sets the playhead. Only explicit navigation animates it.
-function useDeck() {
+// Native scrolling owns the playhead until it rests inside a transition.
+function useDeck(hash: string, stop: number) {
   const roll = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState(0);
+  const [position, setPosition] = useState(stop);
   const [reduced, setReduced] = useState(() => window.matchMedia(motionQuery).matches);
   const frame = useRef(0);
+  const settleTimer = useRef(0);
   const requestedY = useRef<number | null>(null);
   const selectedStop = useRef<number | null>(null);
+  const landing = useRef<number | null>(null);
 
   function cancel() {
+    window.clearTimeout(settleTimer.current);
     window.cancelAnimationFrame(frame.current);
     requestedY.current = null;
     selectedStop.current = null;
+    landing.current = null;
   }
 
   function limits() {
@@ -110,11 +100,12 @@ function useDeck() {
     return { start: window.scrollY + top, step, width: window.innerWidth, at: last * clamp(-top / (step * last)) };
   }
 
-  function seek(to: number) {
+  function seek(to: number, settling = false) {
     cancel();
     const { start, step, at } = limits();
     const target = Math.max(0, Math.min(last, to));
     selectedStop.current = target;
+    if (settling) landing.current = target;
     const write = (value: number) => {
       requestedY.current = start + value * step;
       window.scrollTo({ top: requestedY.current, behavior: "instant" });
@@ -123,19 +114,69 @@ function useDeck() {
       write(target);
       return;
     }
-    const duration = Math.min(1150, 480 + Math.abs(target - at) * 200);
+    const duration = settling ? 230 + 610 * Math.abs(target - at) : Math.min(1440, 740 + Math.abs(target - at) * 280);
     const begin = performance.now();
     function tick(now: number) {
       const t = clamp((now - begin) / duration);
-      write(at + (target - at) * smooth(t));
+      write(at + (target - at) * (.62 * t + .38 * smooth(t)));
       if (t < 1) frame.current = window.requestAnimationFrame(tick);
+      else landing.current = null;
     }
     frame.current = window.requestAnimationFrame(tick);
   }
 
   useLayoutEffect(() => {
     const media = window.matchMedia(motionQuery);
+    cancel();
     let previous = limits();
+    if (stop && !history.state?.tapePosition) {
+      window.scrollTo({ top: previous.start + previous.step * stop, behavior: "instant" });
+    }
+    // Ignore the parent route's layout-time restoration, including fractional stops.
+    let restoring = true;
+    const ready = window.requestAnimationFrame(() => { restoring = false; });
+    let pressed = false;
+    let touching = false;
+    let movedWhileHeld = false;
+    let anchor = previous.at;
+    let lastInput = -Infinity;
+    function wheel(event: WheelEvent) {
+      if (!event.deltaY || event.ctrlKey) return;
+      if (landing.current !== null) anchor = previous.at;
+      cancel();
+    }
+    function settle() {
+      window.clearTimeout(settleTimer.current);
+      if (restoring || media.matches || selectedStop.current !== null) return;
+      movedWhileHeld = pressed || touching;
+      if (movedWhileHeld) return;
+      const { at } = previous;
+      const nearest = Math.round(at);
+      const delta = at - anchor;
+      let destination = nearest;
+      // A short deliberate flick from rest can complete one full cut.
+      // After passing a stop, always favour the closest assembled object.
+      if (Math.abs(anchor - nearest) <= .13 && Math.abs(delta) >= .105 && Math.abs(at-nearest) >= .105) {
+        destination += Math.sign(delta);
+      }
+      if (Math.abs(at - destination) <= .13) return;
+      settleTimer.current = window.setTimeout(() => {
+        if (!document.hidden && !media.matches && selectedStop.current === null &&
+          Math.abs(limits().at - at) < .001) seek(destination, true);
+      }, 260);
+    }
+    function pointer(event: PointerEvent) {
+      // Touch scrolling emits pointercancel long before the finger lifts.
+      if (event.pointerType === "touch" || !event.isPrimary) return;
+      pressed = event.type === "pointerdown";
+      if (pressed) cancel();
+      else if (movedWhileHeld) settle();
+    }
+    function touch(event: TouchEvent) {
+      touching = event.touches.length > 0;
+      if (touching) { anchor = limits().at; cancel(); }
+      else if (movedWhileHeld) settle();
+    }
     const read = () => {
       const before = previous;
       const next = limits();
@@ -150,6 +191,15 @@ function useDeck() {
         cancel();
       }
       setPosition(next.at);
+    };
+    const scroll = () => {
+      // Measure the last presented stop, not scrollY in the wheel handler.
+      // The compositor may have scrolled before the main thread sees a wheel.
+      const now = performance.now();
+      if (now - lastInput > 255 && !touching && !pressed) anchor = previous.at;
+      lastInput = now;
+      read();
+      settle();
     };
     const changeMotion = () => {
       cancel();
@@ -171,22 +221,35 @@ function useDeck() {
       }
     }
     read();
-    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("pointerdown", pointer, { passive: true });
+    window.addEventListener("pointerup", pointer, { passive: true });
+    window.addEventListener("pointercancel", pointer, { passive: true });
+    window.addEventListener("touchstart", touch, { passive: true });
+    window.addEventListener("touchend", touch, { passive: true });
+    window.addEventListener("touchcancel", touch, { passive: true });
     window.addEventListener("resize", read);
-    window.addEventListener("wheel", cancel, { passive: true });
+    window.addEventListener("wheel", wheel, { passive: true });
     window.addEventListener("touchmove", cancel, { passive: true });
     window.addEventListener("keydown", key);
     media.addEventListener("change", changeMotion);
     return () => {
-      window.cancelAnimationFrame(frame.current);
-      window.removeEventListener("scroll", read);
+      cancel();
+      window.cancelAnimationFrame(ready);
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("pointerdown", pointer);
+      window.removeEventListener("pointerup", pointer);
+      window.removeEventListener("pointercancel", pointer);
+      window.removeEventListener("touchstart", touch);
+      window.removeEventListener("touchend", touch);
+      window.removeEventListener("touchcancel", touch);
       window.removeEventListener("resize", read);
-      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("wheel", wheel);
       window.removeEventListener("touchmove", cancel);
       window.removeEventListener("keydown", key);
       media.removeEventListener("change", changeMotion);
     };
-  }, []);
+  }, [hash, stop]);
 
   return { roll, stage, position, reduced, active: Math.round(position), seek, cancel };
 }
@@ -199,12 +262,26 @@ function Arrow({ down = false }: { down?: boolean }) {
   );
 }
 
+function RulerLabel({ index }: { index: number }) {
+  const project = timelineProjects[index - 1];
+  const title = project ? captions[project.id].name : index === 0 ? "HSIN" : "A / B";
+  const [first, second] = stops[index].split(" / ");
+  const label = index === 0 ? "首页" : /\p{Script=Han}/u.test(first) ? first : second;
+  return (
+    <span className="th-tip" aria-hidden="true">
+      <span className="th-code">{project ? String(index).padStart(2, "0") : index === 0 ? "IN" : "OUT"}</span>
+      {project && <Stamp id={project.id} />}
+      <span className="th-tip-title">{title}<span>{label}</span></span>
+    </span>
+  );
+}
+
 function Cassette({ deck, playing }: { deck: ReturnType<typeof useDeck>; playing: boolean }) {
   const exit = deck.reduced ? Number(deck.active > 0) : smooth(clamp((deck.position - 0.06) / 0.72));
   return (
     <div className="th-intro" aria-hidden={deck.active !== 0} style={{ "--exit": exit } as CSSProperties}>
       <h1 className="th-word" data-hsin-wordmark="">HSIN</h1>
-      {exit < 1 && (
+      {deck.position < .94 && (
         <div className="th-object" aria-hidden="true">
           <CrystalTape running={playing} />
         </div>
@@ -217,19 +294,19 @@ function Outro({ offset, current }: { offset: number; current: boolean }) {
   return (
     <div className="th-scene" style={{ "--offset": offset } as CSSProperties} inert={!current}>
       <div className="th-outro">
-        <a href="#projects"><span>A</span><strong>WORKS</strong><span>全部 {mix.length} 件作品 <Arrow /></span></a>
+        <a href="#projects"><span>A</span><strong>WORKS</strong><span>全部 {timelineProjects.length} 件作品 <Arrow /></span></a>
         <a href="#notes"><span>B</span><strong>NOTES</strong><span>我的笔记 <Arrow /></span></a>
       </div>
     </div>
   );
 }
 
-export function TapeHome({ playing }: { playing: boolean }) {
-  const deck = useDeck();
+export function TapeHome({ playing, hash, stop }: { playing: boolean; hash: string; stop: number }) {
+  const deck = useDeck(hash, stop);
   const { position, active, reduced, seek } = deck;
   const progress = position / last;
   const cursor = reduced ? active : position;
-  const fade = smooth(clamp(Math.min(cursor, last - cursor)));
+
   const step = Math.floor(cursor);
   const eased = step + smooth(cursor - step);
 
@@ -239,30 +316,30 @@ export function TapeHome({ playing }: { playing: boolean }) {
         onFocus={event => { if (event.target.closest("a")) deck.cancel(); }}>
         <PaperGrid progress={progress} />
         <Cassette deck={deck} playing={playing} />
-        <div className="th-ribbon" aria-hidden="true" style={{ opacity: 1 - fade * .58 }}>
+        <div className="th-ribbon" aria-hidden="true">
           <TapeRibbon progress={cursor / last} />
         </div>
-        <div className="th-stack" style={{ opacity: fade }}>
-          {mix.map((cut, i) => Math.abs(cursor - i - 1) < 1.45 && fade > 0 && (
-            <TapeBand key={cut.project.id} project={cut.project} medium={cut.medium} line={cut.line}
-              number={i + 1} count={mix.length} offset={i + 1 - eased} angle={(cursor - i - 1) * .68}
-              current={active === i + 1} />
-          ))}
-        </div>
+        {timelineProjects.map((project, index) => {
+          const distance = cursor - (index + 1);
+          return Math.abs(distance) < .94 && (
+            <WorldStage key={project.id} project={project} progress={distance} active={active === index + 1}
+              index={index} count={timelineProjects.length} reduced={reduced} playing={playing} />
+          );
+        })}
         {cursor > last - 1 && <Outro offset={last - eased} current={active === last} />}
 
         <nav className="th-ruler" aria-label="磁带进度">
           {stops.map((name, i) => (
             <button key={name} type="button" style={{ top: (i / last * 100) + "%" }}
-              aria-label={name} title={name} aria-current={active === i ? "step" : undefined}
-              onClick={() => seek(i)} />
+              aria-label={name} aria-current={active === i ? "step" : undefined}
+              onClick={() => seek(i)}><RulerLabel index={i} /></button>
           ))}
           <span aria-hidden="true" style={{ top: (progress * 100) + "%" }}>{Math.round(progress * 100)}%</span>
         </nav>
         {active === last
           ? <a className="th-next" href="#contact">联系我 <Arrow /></a>
           : <button className="th-next" type="button" onClick={() => seek(active + 1)} aria-label={"下一段 " + stops[active + 1]}>
-              SCROLL <Arrow down />
+              SCROLL <span className="th-drop" aria-hidden="true"><Arrow down /><Arrow down /></span>
             </button>}
       </div>
     </div>

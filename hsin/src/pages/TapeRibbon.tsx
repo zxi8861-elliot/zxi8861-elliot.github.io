@@ -1,5 +1,6 @@
 import { memo, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { timelineProjects } from "./ProjectsPage";
+import { createSplice } from "./glassSplice";
 import { createRibbonGlass } from "./ribbonGlass";
 
 type Three = typeof import("three");
@@ -16,7 +17,7 @@ const poses: Knot[][] = [
     [65, 46, -9, -302], [72, 38, -5, -345], [78, 20, 5, -372], [88, 16, 10, -396],
     [92, 32, 12, -362], [98, 44, 4, -467], [109, 46, -4, -551], [140, 0, -8, -563],
   ],
-  // The same strip now feeds up through the cylinder, orbiting the centre.
+  // The same strip feeds upward, orbiting the exhibit.
   [
     [24, 146, -10, 54], [21, 105, -8, 17], [27, 84, -6, -11], [49, 76, -3, -37],
     [69, 70, 4, -114], [70, 61, 10, -159], [61, 55, 9, -188], [44, 52, 3, -229],
@@ -40,7 +41,7 @@ const poses: Knot[][] = [
     [66, 28, -11, -315], [61, 18, -9, -344], [44, 18, -2, -359], [36, 31, 5, -395],
     [30, 27, 11, -443], [34, 9, 12, -494], [43, -9, 6, -529], [47, -48, -6, -585],
   ],
-  // The road opens out below the ring and recedes into the upper bend.
+  // The strip opens out and recedes into the upper bend.
   [
     [15, 150, 14, 35], [18, 105, 12, 12], [31, 78, 9, -42], [53, 76, 6, -76],
     [76, 81, 2, -127], [82, 69, 0, -168], [72, 59, -2, -198], [49, 57, -5, -235],
@@ -116,8 +117,7 @@ function makeStrip() {
     const key = Math.min(Math.floor(frame), lastPose - 1);
     const t = frame - key;
     const blend = smooth(t);
-    // Feed the slack sideways while the winding reverses, so opposing
-    // S-curves don't collapse down the centre of the transparent ring.
+    // Feed the slack sideways while the winding reverses.
     const feed = Math.sin(Math.PI * blend) * (key === 1 ? 1 : key === 3 ? -1 : 0);
     const pull = Math.abs(feed) * (2 - Math.abs(feed));
     const a = curves[key];
@@ -126,7 +126,10 @@ function makeStrip() {
     const opening = key === 0 ? 1 - blend : 0;
     const unwind = key === 0 ? Math.sin(Math.PI * blend) : 0;
     const portrait = clamp((1.14 - w / h) * 1.7) * opening;
-    const radius = (3.42 + 0.56 * portrait) * unit * mix(widths[key], widths[key + 1], blend);
+    const exhibit = smooth(clamp(Math.min(cut, intervals-cut) * 1.32));
+    const tall = w <= h;
+    const orbit = cut * 1.32;
+    const radius = (1 - .51 * exhibit) * (3.42 + 0.56 * portrait) * unit * mix(widths[key], widths[key + 1], blend);
     const vertical = Math.min(h, h * 0.89 + 0.14 * w) / 100;
     const turn = Math.sin(Math.PI * cut);
     const driftPhase = (cut - 1 + opening) * 0.62;
@@ -163,6 +166,18 @@ function makeStrip() {
       spine[p + 3] = mix(a[offset + 3], b[offset + 3], blend) * Math.PI / 180 -
         Math.PI * cut + turn * 0.87 * Math.cos(phase * 3.4 - 0.62) +
         slack * (0.29 * Math.sin(wave - 1.62) + 0.11 * wake + 0.48 * surge);
+      // Curl the leader around the model, leaving the title and controls
+      // on the clear side of the arc. Reuse the same centreline for shards.
+      if (exhibit > 0) {
+        const u = i / segments - .5;
+        const angle = u * Math.PI * 2.54 + orbit * .48;
+        const reach = Math.min(w * (tall ? .435 : .285), h * (tall ? .29 : .47));
+        const x = w * (tall ? 0 : .15) + reach * (Math.cos(angle) + .12 * Math.sin(2 * angle + orbit) + u * .52);
+        const y = (tall ? .157 : .005) * h + reach * (.52 * Math.sin(angle) + u * 1.1 + .12 * Math.cos(angle * 2 + orbit));
+        const tail = smooth(clamp((Math.abs(u)-.32)/.18));
+        spine[p] = mix(spine[p], x + w * tail * u * 1.96 + unit * (drift + surge), exhibit);
+        spine[p+1] = mix(spine[p+1], y + h * tail * u * .58 + unit * (1.26*wake + surge), exhibit);
+      }
       // Broader lenses on the two passes over the H and either side of
       // the high fold over the N. Keep the connecting runs thin.
       const u = s + 0.12 * drift;
@@ -258,7 +273,7 @@ function createFoil(THREE: Three, canvas: HTMLCanvasElement) {
   mesh.frustumCulled = false;
   const sweep = makeStrip();
   return {
-    mesh,
+    mesh, positions,
     update(w: number, h: number, progress: number, time: number, tension: number) {
       const focus = smooth(clamp(Math.min(progress, 1 - progress) * intervals));
       glass.align(w, h, focus);
@@ -284,7 +299,9 @@ function mountRibbon(
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera();
   const foil = createFoil(THREE, canvas);
-  scene.add(foil.mesh);
+  const stage = canvas.closest<HTMLElement>(".th-stage")!;
+  const splice = createSplice(THREE, stage, renderer);
+  scene.add(foil.mesh, splice.mesh);
 
   let width = 0;
   let height = 0;
@@ -299,6 +316,7 @@ function mountRibbon(
   let failed = false;
 
   function resize() {
+    splice.clear();
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (width && height) {
@@ -342,7 +360,10 @@ function mountRibbon(
     previous = value;
     try {
       foil.update(width, height, value, time, tension);
+      splice.update(value * intervals, ringCount, foil.positions, section.length * 3);
+      foil.mesh.material.depthWrite = !splice.mesh.visible;
       renderer.render(scene, camera);
+      if (!failed && splice.mesh.visible && !stage.hasAttribute("data-splicing")) stage.dataset.splicing = "";
     } catch {
       fail();
     }
@@ -356,6 +377,7 @@ function mountRibbon(
 
   function lost() {
     cancelAnimationFrame(frame);
+    splice.clear();
     ready = false;
     show(false);
   }
@@ -387,6 +409,7 @@ function mountRibbon(
     document.removeEventListener("visibilitychange", resume);
     canvas.removeEventListener("webglcontextlost", lost);
     canvas.removeEventListener("webglcontextrestored", resize);
+    splice.dispose();
     foil.dispose();
     renderer.dispose();
     renderer.forceContextLoss();

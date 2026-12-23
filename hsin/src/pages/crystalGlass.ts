@@ -16,15 +16,9 @@ export const crystalVertex = /* glsl */ `
   }
 `;
 
-export const crystalFragment = /* glsl */ `
-  uniform sampler2D uWord, uInside, uPrint;
-  uniform vec4 uWordRect, uInk;
-  uniform vec2 uSize;
-  uniform mat3 normalMatrix;
-  varying vec3 vLocal, vEye, vNormal;
-  varying vec2 vOptics;
-  varying float vSlope;
-
+// Shared verbatim so the two objects reflect the same lights and use the
+// same glass response. Each scene projects the ray in its own model units.
+export const crystalStudio = /* glsl */ `
   // The studio is a set of broad diffusers, narrow white strips and black
   // flags at different angles. All reflections stay in camera space.
   float band(float p, float width, float fade) {
@@ -49,6 +43,58 @@ export const crystalFragment = /* glsl */ `
     vec3 high = max(c - .885, 0.);
     return min(c, .885) + high / (1. + 8.7 * high);
   }
+`.trim();
+
+export const crystalPaper = /* glsl */ `const vec3 paper = vec3(.88,.895,.94);`;
+
+export const crystalRim = /* glsl */ `
+  // Outward direction and signed distance along the rounded perimeter.
+  vec3 rimAt(vec2 p, vec2 halfSize, float r) {
+    vec2 d = max(abs(p) - halfSize + r, 0.);
+    float len = length(d);
+    return vec3(sign(p) * d / max(len, .001), len - r);
+  }
+`.trim();
+
+export const crystalRefraction = /* glsl */ `
+    vec3 r = reflect(ray, n);
+    vec3 env = min(studio(r), vec3(1.47));
+    float ndv = clamp(-dot(n, ray), 0., 1.);
+    float grazing = pow(1. - ndv, 3.);
+    vec3 bent = refract(ray, n, .665);
+    vec2 travel = bent.xy / max(.28, -bent.z) - ray.xy / -ray.z;
+`.trim();
+
+export const crystalTransmission = /* glsl */ `
+    vec2 shift = travel * scale * path;
+    vec2 hit = uv + shift;
+    vec4 imageA = transmit(hit, lid);
+    vec3 glass = imageA.rgb;
+    float clarity = imageA.a;
+`.trim();
+
+export const crystalLighting = /* glsl */ `
+    float flag = 1. - smoothstep(.08,.44,env.g);
+    float strip = smoothstep(.9,1.45,env.g);
+    float loss = .009 * length(travel) * path + .105 * edge;
+    glass *= exp(-vec3(1.22,.87,.52) * loss);
+    glass *= 1. - facet * (.47 * flag + .17 * band(slope - .32,.035,.17));
+    float reflectance = .024 + .31 * edge + .29 * grazing + facet * (.11 + .31 * strip);
+    glass = mix(glass, env, min(.9, reflectance));
+`.trim();
+
+export const crystalOutput = /* glsl */ `gl_FragColor = vec4(clamp(glass - paper * passthrough, 0., 1. - passthrough), 1. - passthrough);`;
+
+export const crystalFragment = /* glsl */ `
+  uniform sampler2D uWord, uInside, uPrint;
+  uniform vec4 uWordRect, uInk;
+  uniform vec2 uSize;
+  uniform mat3 normalMatrix;
+  varying vec3 vLocal, vEye, vNormal;
+  varying vec2 vOptics;
+  varying float vSlope;
+
+  ${crystalStudio}
 
   float wordAt(vec2 uv) {
     return texture2D(uWord, (uv - uWordRect.xy) / uWordRect.zw).a * uInk.a;
@@ -56,7 +102,7 @@ export const crystalFragment = /* glsl */ `
 
   // Reconstruct the colour over a neutral reference. Alpha here measures
   // how much of the real page can pass through both panes without a glyph.
-  const vec3 paper = vec3(.88,.895,.94);
+  ${crystalPaper}
   vec4 transmit(vec2 uv, bool lid) {
     float ink = wordAt(uv);
     vec4 core = lid ? texture2D(uInside, uv) : vec4(0.);
@@ -64,12 +110,7 @@ export const crystalFragment = /* glsl */ `
                 (1. - core.a) * (1. - ink));
   }
 
-  // Outward direction and signed distance along the rounded perimeter.
-  vec3 rimAt(vec2 p, vec2 halfSize, float r) {
-    vec2 d = max(abs(p) - halfSize + r, 0.);
-    float len = length(d);
-    return vec3(sign(p) * d / max(len, .001), len - r);
-  }
+  ${crystalRim}
 
   void main() {
     float part = floor(vOptics.x + .5);
@@ -153,18 +194,9 @@ export const crystalFragment = /* glsl */ `
       }
     }
 
-    vec3 r = reflect(ray, n);
-    vec3 env = min(studio(r), vec3(1.47));
-    float ndv = clamp(-dot(n, ray), 0., 1.);
-    float grazing = pow(1. - ndv, 3.);
-    vec3 bent = refract(ray, n, .665);
-    vec2 travel = bent.xy / max(.28, -bent.z) - ray.xy / -ray.z;
+    ${crystalRefraction}
     vec2 scale = (240. / -vEye.z) / vec2(132.,106.);
-    vec2 shift = travel * scale * path;
-    vec2 hit = uv + shift;
-    vec4 imageA = transmit(hit, lid);
-    vec3 glass = imageA.rgb;
-    float clarity = imageA.a;
+    ${crystalTransmission}
     // On the reels, spend the second sample on the nearly parallel flange
     // behind the cuts. Fine strokes stay continuous through the silver film.
     float flangeInk = 0.;
@@ -188,13 +220,7 @@ export const crystalFragment = /* glsl */ `
 
     // In the dark flags keep reflected ink black. Only a strip light
     // crossing the cut can wash out a stroke or light up the side wall.
-    float flag = 1. - smoothstep(.08,.44,env.g);
-    float strip = smoothstep(.9,1.45,env.g);
-    float loss = .009 * length(travel) * path + .105 * edge;
-    glass *= exp(-vec3(1.22,.87,.52) * loss);
-    glass *= 1. - facet * (.47 * flag + .17 * band(slope - .32,.035,.17));
-    float reflectance = .024 + .31 * edge + .29 * grazing + facet * (.11 + .31 * strip);
-    glass = mix(glass, env, min(.9, reflectance));
+    ${crystalLighting}
 
     if (part == 1. && (abs(p.x) > 46. || abs(p.y) > 29.)) {
       // Thin internal returns and a dark reflected flag on the edge face.
@@ -261,6 +287,6 @@ export const crystalFragment = /* glsl */ `
       passthrough = clarity * (1. - wordAt(uv)) * (lid ? .9 : .74);
       passthrough *= (1. - .87 * facet) * smoothstep(.48,.83,glass.g);
     }
-    gl_FragColor = vec4(clamp(glass - paper * passthrough, 0., 1. - passthrough), 1. - passthrough);
+    ${crystalOutput}
   }
 `;

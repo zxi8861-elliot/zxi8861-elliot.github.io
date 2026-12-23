@@ -1,0 +1,180 @@
+.ws-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  color: #24232c;
+  pointer-events: none;
+}
+.th-stage[data-splicing] .ws-art,
+.th-stage[data-splicing] .th-object {
+  opacity: 0 !important;
+}
+/* Keep the transparent canvas directly over the paper grid. Allow for
+   the 84% maximum projection while turning, plus the ruler and player. */
+.ws-art {
+  position: absolute;
+  left: 65%;
+  top: calc(50% + (var(--bar) - var(--bottom) - 48px) / 2);
+  transform: translate(-50%, -50%);
+  width: min(63vw, 92dvh, (100dvh - var(--bar) - var(--bottom) - 68px) / .84);
+  aspect-ratio: 1;
+}
+/* The renderer needs its full margin, but the link only covers the framed object. */
+.ws-stage:not([inert]) .ws-link,
+.ws-stage:not([inert]) .ws-art:not([inert]) :is(.ws-model, .ws-still)::after {
+  pointer-events: auto;
+}
+:is(.ws-model, .ws-still)::after {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border-radius: 24%;
+  touch-action: pan-y pinch-zoom;
+}
+.ws-model { user-select: none; -webkit-user-drag: none; }
+.ws-model, .ws-still {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  aspect-ratio: 1;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+.ws-art:not([data-world="muldo"]) .ws-model::before {
+  content: "";
+  position: absolute;
+  inset: var(--shade-top, 76%) 13% auto;
+  height: 14%;
+  background: radial-gradient(ellipse, #26326431, #41558811 45%, transparent 71%);
+  pointer-events: none;
+}
+.ws-art:is([data-world="ai-ppt-lab"], [data-world="heara"]) {
+  --shade-top: 82%;
+}
+.ws-model canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ws-model:focus-visible, .ws-still:focus-visible {
+  outline: 2px dashed var(--blue);
+  outline-offset: -6px;
+}
+.ws-still {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+.ws-still img, .ws-still .tw-stamp {
+  width: 74%;
+  height: 74%;
+  object-fit: contain;
+}
+
+.ws-copy {
+  /* Eight Departure Mono letters occupy 56/11 em, or at most 30.55vw. */
+  --size: min(6vw, 11dvh);
+  position: absolute;
+  left: 5.45vw;
+  bottom: max(15.5dvh, var(--bottom) + 84px);
+  width: max-content;
+  max-width: 32vw;
+  font: 400 clamp(13px, min(1.38vw, 2.15dvh), 23px)/1.4 var(--hs-pixel);
+  text-shadow: 0 1px 5px #f3f8ff96;
+}
+.ws-link { display: block; width: fit-content; max-width: 100%; }
+.ws-name {
+  display: block;
+  font: 400 var(--size)/1.08 var(--hs-pixel);
+  margin: .075em 0 .15em -.045em;
+  white-space: pre;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+.ws-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(14px, 3.2vw, 58px);
+  width: max-content;
+  max-width: 100%;
+  font: 400 clamp(14px, min(1.6vw, 2.32dvh), 25px)/1.5 var(--studio-sans);
+}
+.ws-summary b {
+  display: block;
+  margin-bottom: .2em;
+  font-size: 1.44em;
+  font-weight: 600;
+  line-height: 1.32;
+}
+.ws-summary span span { opacity: .8; }
+.ws-summary svg {
+  width: clamp(36px, 2.16em, 58px);
+  flex: none;
+  transition: transform .25s;
+}
+.ws-link:is(:focus-visible, :hover) svg { transform: translate(3px, -3px); }
+
+/* Reserve two title lines so changing tracks keeps the model centered.
+   Let the summary grow if it wraps. */
+@media (max-aspect-ratio: 1/1) {
+  .ws-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-block: calc(var(--bar) + 6px) max(13dvh, var(--bottom) + 70px);
+    row-gap: 2dvh;
+  }
+  .ws-art {
+    container-type: size;
+    position: relative;
+    inset: auto;
+    transform: none;
+    aspect-ratio: auto;
+    width: 100%;
+  }
+  .ws-model, .ws-still {
+    width: min(94vw, (100vw - 56px) / .84, 100cqh / .84);
+  }
+  .ws-copy {
+    --size: min(10.5vw, 8dvh);
+    position: relative;
+    bottom: auto;
+    max-width: 82vw;
+    font-size: clamp(12px, min(2.15vw, 1.8dvh), 22px);
+  }
+  .ws-summary {
+    font-size: clamp(14px, min(2.4vw, 2dvh), 26px);
+    gap: 7vw;
+  }
+  .ws-copy { min-height: calc(2.44 * var(--size) + 6.1em); display: flex; flex-direction: column; justify-content: flex-end; }
+  .ws-name {
+    margin-block: .1em .18em;
+  }
+}
+@media (max-width: 620px) and (orientation: portrait) {
+  .ws-copy { --size: min(14vw, 8dvh); }
+  .ws-summary b { font-size: 1.32em; }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  .ws-copy { --size: min(14vw, 7.7dvh); }
+  .ws-summary { font-size: 13px; }
+}
+@media (max-height: 530px) {
+  .ws-copy {
+    font-size: 11px;
+  }
+  .ws-summary { font-size: 12px; gap: 12px; }
+  .ws-summary b { font-size: 1.25em; }
+  .ws-summary svg { width: 30px; }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .ws-copy {
+    --size: min(6vw, 9.5dvh);
+    bottom: calc(var(--bottom) + 75px);
+  }
+}

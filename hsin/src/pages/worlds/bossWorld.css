@@ -1,0 +1,80 @@
+.boss-world {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.boss-world > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.boss-world .boss-trigger {
+  position: absolute;
+  inset: 14% 9% 21% 13%;
+  width: 78%;
+  height: 65%;
+  border-radius: 22%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.boss-world .boss-trigger:enabled { pointer-events: auto; }
+.boss-world .boss-trigger:focus-visible { outline: 2px dashed #924116; outline-offset: 6px; }
+.boss-world[data-motion=true] .boss-float { animation: boss-hover 4s ease-in-out infinite; }
+.boss-world[data-motion=true][data-playing=true] .boss-float { animation-duration: 2.4s; }
+.boss-world .boss-mechanism { transform-origin: 550px 700px; }
+.boss-world .boss-man { transform-origin: 303px 710px; }
+.boss-world .boss-stunned { opacity: 0; }
+.boss-world .boss-count {
+  font: 400 55px/1 var(--hs-pixel, monospace);
+  fill: #582118;
+  stroke: #fffaf1;
+  stroke-width: 11;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.boss-world[data-motion=true] .boss-strike .boss-keycap { animation: boss-press .38s ease-out; }
+.boss-world[data-motion=true] .boss-strike .boss-mechanism { animation: boss-compress .38s ease-out; }
+.boss-world[data-motion=true] .boss-strike .boss-man { animation: boss-jump .48s ease-out; }
+.boss-world .boss-strike [data-ready=true] .boss-rest { animation: boss-reaction .4s; }
+.boss-world .boss-strike [data-ready=true] .boss-stunned { animation: boss-hit .4s; }
+.boss-world[data-motion=true] .boss-impact { animation: boss-burst .45s ease-out both; }
+.boss-world[data-motion=true] .boss-count { animation: boss-score 1.1s ease-out both; }
+.boss-world[data-motion=false] .boss-strike .boss-keycap { animation: boss-tap .14s steps(1,end); }
+@keyframes boss-hover {
+  0%, 100% { transform: translateY(4px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes boss-press {
+  0%, 100% { transform: translateY(0); }
+  21% { transform: translateY(99px); }
+  54% { transform: translateY(-20px); }
+  80% { transform: translateY(6px); }
+}
+@keyframes boss-compress {
+  0%, 100% { transform: scaleY(1); }
+  21% { transform: scaleY(.62); }
+  54% { transform: scaleY(1.08); }
+  80% { transform: scaleY(.98); }
+}
+@keyframes boss-jump {
+  0%, 100% { transform: none; }
+  12% { transform: scale(1.13,.8); }
+  43% { transform: translate(-48px,-131px) rotate(-13deg); }
+  82% { transform: translate(-12px,0) scale(1.04,.95); }
+}
+@keyframes boss-tap { 0% { transform: translateY(14px); } 100% { transform: none; } }
+@keyframes boss-reaction { from, to { opacity: 0; } }
+@keyframes boss-hit { from, to { opacity: 1; } }
+@keyframes boss-burst {
+  from { transform: scale(.3); opacity: 1; }
+  55% { opacity: 1; }
+  to { transform: scale(1.35); opacity: 0; }
+}
+@keyframes boss-score {
+  from { transform: translateY(70px); }
+  70% { opacity: 1; }
+  to { transform: translateY(-26px); opacity: 0; }
+}

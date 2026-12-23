@@ -7,16 +7,16 @@ import { FrameControls, TapeExhibition } from "./TapeExhibition";
 import "../styles/tapeExhibition.css";
 
 function ReturnLink() {
-  const home = history.state?.tapeOrigin === "#home";
+  const origin = history.state?.tapeOrigin;
+  const home = typeof origin === "string" && (origin === "#home" || origin.startsWith("#home?"));
   function back(event: MouseEvent<HTMLAnchorElement>) {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
-    const origin = history.state?.tapeOrigin;
-    if (origin === "#home" || origin === "#projects") {
+    if (home || origin === "#projects") {
       event.preventDefault();
       history.back();
     }
   }
-  return <a className="tw-back" href={home ? "#home" : "#projects"} onClick={back}>
+  return <a className="tw-back" href={home ? origin : "#projects"} onClick={back}>
     <Arrow direction="left" />{home ? "首页作品" : "全部作品"}
   </a>;
 }

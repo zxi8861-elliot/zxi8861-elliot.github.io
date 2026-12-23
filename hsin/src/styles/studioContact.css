@@ -112,6 +112,8 @@
 }
 .studio-notice:empty { display: none; }
 
+.tape-site .studio-contact .lucky-snake[tabindex="-1"]:focus { outline: none; }
+
 .studio-contact .lucky-snake {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

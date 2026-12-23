@@ -34,7 +34,7 @@
   }
 }
 
-.th-stage button {
+.th-stage :where(button) {
   padding: 0;
   border: 0;
   background: transparent;
@@ -64,7 +64,7 @@
   pointer-events: none;
 }
 
-.th-ribbon, .th-object, .th-stack {
+.th-ribbon, .th-object {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -73,61 +73,20 @@
   z-index: 2;
   mask-image: linear-gradient(transparent, #000 15%, #000 82%, transparent 97%);
 }
+/* The static fallback has no shader to attenuate reflections behind text. */
+.th-stage:not([data-stop="0"]):has(.ws-stage) .th-ribbon svg {
+  mask-image: linear-gradient(to right, transparent 22%, #000 48%);
+}
+@media (max-aspect-ratio: 1/1) {
+  .th-stage:not([data-stop="0"]):has(.ws-stage) .th-ribbon svg {
+    mask-image: linear-gradient(black 40%, transparent 60%);
+  }
+}
 .th-object {
   z-index: 3;
-  transform: translateY(calc(var(--exit) * -48%)) scale(calc(1 - var(--exit) * .34));
-  opacity: calc(1 - var(--exit));
+  transform: translateY(calc(var(--exit) * -4%));
+  opacity: clamp(0, 1.45 - var(--exit) * 2, 1);
 }
-
-/* Fade the adjacent rings before they reach the header and player. */
-.th-stack {
-  --pitch: 56dvh;
-  z-index: 4;
-  mask-image: linear-gradient(transparent var(--bar), #000 max(20%, var(--bar) + 9dvh), #000 80%, transparent 93%);
-}
-.th-track {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(67vw, 116dvh);
-  height: min(24vw, 39dvh);
-  opacity: clamp(0, calc(1.18 - var(--distance) * .65), 1);
-  transform: translate(-50%, calc(-50% + var(--pitch) * var(--offset)))
-    scale(calc(1 - var(--distance) * .16));
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.th-track:not([inert]), .th-track:not([inert]) canvas { pointer-events: auto; }
-.th-track canvas {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  transform: translateY(-50%);
-  transition: translate .45s cubic-bezier(.22,.77,.18,1);
-  pointer-events: none;
-}
-.th-track[data-printed] .th-type {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-.th-type {
-  display: grid;
-  justify-items: center;
-  gap: 1.3dvh;
-  padding: 2dvh 4vw;
-  background: #f6f9ffdc;
-  text-align: center;
-  font: 450 clamp(13px, 1.1vw, 20px)/1.5 var(--studio-sans);
-  text-wrap: balance;
-}
-.th-type strong { font: 500 min(7vw, 9dvh)/1.1 var(--condensed); }
-.th-type > span:first-child { font: 12px/1.5 var(--mono); letter-spacing: .06em; }
 
 .th-stage .th-next {
   position: absolute;
@@ -171,7 +130,7 @@
   transition: width .24s;
 }
 .th-ruler button[aria-current]::before { width: 18px; height: 2px; }
-.th-ruler span {
+.th-ruler > span {
   position: absolute;
   right: 25px;
   color: var(--studio-ink);
@@ -230,15 +189,10 @@
   .th-stage .th-next:hover, .th-ruler button:hover { color: var(--blue); }
   .th-next:hover svg { transform: translateY(3px); }
   .th-ruler button:hover::before { width: 22px; }
-  .th-track:hover canvas { translate: 0 -1.1%; }
   .th-outro a:hover { transform: translateY(-.4em); }
   .th-outro a:hover span:first-child { color: var(--blue); border-color: var(--blue); }
 }
 
-@media (max-aspect-ratio: 6/5) {
-  .th-stack { --pitch: 48dvh; }
-  .th-track { width: 80vw; height: 32vw; }
-}
 @media (max-aspect-ratio: 1/1) {
   .th-stage { --tape-width: min(78vw, 69vh); }
   .th-object { top: 11%; }
@@ -246,22 +200,18 @@
     font-size: 37.5vw;
     top: max(calc(var(--bar) + 15vw), calc(55dvh - min(35vw, 24dvh)));
   }
-  .th-stack {
-    --pitch: 43dvh;
-    mask-image: linear-gradient(transparent var(--bar), #000 max(21%, var(--bar) + 9dvh), #000 79%, transparent 91%);
-  }
-  .th-track { width: 87vw; height: min(49vw, 32dvh); }
   .th-outro { grid-template-columns: 1fr; gap: 4dvh; }
   .th-outro strong { font-size: min(24vw, 13dvh); }
   .th-outro a { font-size: clamp(13px, 3.6vw, 18px); }
 }
 @media (max-width: 850px) {
   .th-stage .th-next { font-size: 11px; gap: .4em; }
-  .th-ruler { right: 13px; --edge: 13px; }
-  .th-ruler span { display: none; }
+  .th-ruler { right: 13px; --edge: 11px; }
+  .th-ruler > span { display: none; }
 }
 @media (max-width: 760px) {
-  .th-ruler { right: 8px; width: 7px; --edge: 8px; }
+  /* Keep the 32px target 8px clear of the overlay scrollbar. */
+  .th-ruler { right: 12px; width: 7px; --edge: 4px; }
   .th-ruler button { width: 32px; }
   .th-ruler button::before { width: 8px; }
   .th-ruler button[aria-current]::before { width: 13px; height: 3px; }
@@ -271,11 +221,9 @@
 }
 @media (max-height: 530px) {
   .th-ruler { top: calc(var(--bar) + 10px); bottom: calc(var(--bottom) + 62px); height: auto; }
-  .th-ruler span { display: none; }
-  .th-track { top: 49%; height: 36dvh; width: min(80vw, 118dvh); }
+  .th-ruler > span { display: none; }
   .th-outro a { font-size: 12px; }
   .th-outro strong { font-size: min(12vw, 17dvh); }
-  .th-type { font-size: 12px; gap: .3em; }
 }
 @media (max-height: 530px) and (orientation: landscape) {
   .th-word { font-size: min(36.5vw, 59dvh); }
@@ -288,6 +236,86 @@
 @media (prefers-reduced-motion: reduce) {
   .th-stage *, .th-stage *::before, .th-stage *::after { transition: none !important; }
   .th-object, .th-scene { transform: none; }
-  .th-track:hover canvas { translate: none; }
-  .th-track[inert] { display: none; }
+}
+
+/* The two arrows alternate through one slot. Keep the button hit area still. */
+.th-drop {
+  display: grid;
+  overflow: hidden;
+  height: 2em;
+  align-items: center;
+}
+.th-drop svg { grid-area: 1 / 1; height: 1.55em; }
+.th-drop svg + svg { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .th-drop svg { animation: th-fall 2.15s cubic-bezier(.48,0,.22,1) infinite; }
+  .th-drop svg + svg { animation-name: th-arrive; }
+}
+@keyframes th-fall {
+  0%, 12% { transform: translateY(0); opacity: 1; }
+  38%, 97% { transform: translateY(124%); opacity: 0; }
+  98% { transform: translateY(0); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes th-arrive {
+  0%, 20% { transform: translateY(-115%); opacity: 0; }
+  45% { transform: translateY(12%); opacity: 1; }
+  58%, 98% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+.th-tip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 3px);
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  white-space: nowrap;
+  color: var(--studio-ink);
+  font: 400 clamp(12px, 1vw, 16px)/1.25 var(--hs-pixel);
+  letter-spacing: .035em;
+  padding: .55em .95em .55em .56em;
+  border-radius: .7em;
+  border: 1px solid #fffffff2;
+  background: linear-gradient(120deg, #e2edffbd, #faf9ffc4 49%, #e4e6ffc2);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 3px #fff, inset 0 -2px 4px #64739922, 0 0 0 .7px #44527854, 0 3px 12px #2731551f;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(9px, -50%);
+  transition: opacity .12s, transform .19s ease-out;
+}
+.th-tip-title {
+  display: flex;
+  align-items: center;
+  gap: .75em;
+}
+.th-tip-title > span {
+  border-left: 1px solid #7783a066;
+  padding-left: .75em;
+  font: 500 max(12px, .95em)/1.25 var(--studio-sans);
+  letter-spacing: 0;
+}
+@media (max-width: 400px) {
+  .th-tip-title { display: grid; gap: .25em; text-align: left; }
+  .th-tip-title > span { border-left: none; padding: 0; }
+}
+.th-code {
+  padding: .22em .42em;
+  background: #242637;
+  border-radius: .32em;
+  color: #f5f8ff;
+  font-size: .91em;
+}
+.th-tip .tw-stamp { width: 1.25em; height: 1.25em; }
+.th-ruler:not(:has(button:hover)) button:focus-visible .th-tip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.th-ruler:has(button:focus-visible) > span { opacity: 0; }
+@media (hover: hover) {
+  .th-ruler button:hover .th-tip { opacity: 1; transform: translate(0, -50%); }
+  .th-ruler:has(button:hover) > span { opacity: 0; }
 }

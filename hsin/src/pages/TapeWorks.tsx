@@ -139,7 +139,6 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
             <canvas className="tw-grain" aria-hidden="true" width={0} height={0} />
             <div className="tw-window" aria-hidden="true">
               <Preview project={project} compact={false} priority={index < 2} />
-              <span className="tw-view">VIEW<br />CASE</span>
             </div>
             <h2><ProjectName title={project.title} /></h2>
             <p>{project.short}</p>

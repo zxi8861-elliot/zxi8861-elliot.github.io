@@ -327,25 +327,6 @@
   stroke: currentColor;
   stroke-width: 1.18;
 }
-.tw-view {
-  pointer-events: none;
-  display: grid;
-  place-items: center;
-  position: absolute;
-  left: clamp(14%, calc(50% + var(--tw-x) * 57%), 86%);
-  top: clamp(18%, calc(92% + var(--tw-y) * 103%), 82%);
-  z-index: 2;
-  width: 19cqw;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #f9faffeb, #e1e6fbb3);
-  backdrop-filter: blur(12px);
-  text-align: center;
-  font: 400 max(11px, 3.25cqw)/1.17 var(--hs-pixel);
-  transform: translate(-50%, -50%) scale(.65);
-  opacity: 0;
-  transition: transform .2s, opacity .18s;
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .tw-plaque {
@@ -368,7 +349,6 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .tw-float { transition: scale .24s ease-out; }
   .tw-card:hover .tw-float { scale: 1.025; }
-  .tw-window:hover .tw-view { opacity: 1; transform: translate(-50%, -50%); }
 }
 .tw-card:is(:focus-visible, :hover) .tw-open { color: var(--blue); }
 .tw-index, .tw-end { width: min(86%, 1440px); margin: clamp(20px, 2.5vw, 48px) auto 0; }
@@ -986,5 +966,4 @@
 @media (prefers-reduced-motion: reduce) {
   .tw-archive *, .tw-case * { animation: none; transition: none; }
   .tw-card { --tw-shine: 50%; --tw-turn: var(--tw-yaw); --tw-elevation: 0deg; }
-  .tw-card:hover .tw-window .tw-view { display: none; }
 }

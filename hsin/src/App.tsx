@@ -4,6 +4,7 @@ import "@fontsource/barlow-condensed/latin-500.css";
 import "./styles/global.css";
 import { timelineProjects } from "./pages/ProjectsPage";
 import { PaperGrid, TapeHome } from "./pages/TapeHome";
+import { CaseCursor } from "./pages/CaseCursor";
 import { TapeCase, TapeWorks } from "./pages/TapeWorks";
 import { StudioContactPage } from "./pages/StudioContactPage";
 import { StudioSound, useTapeAudio } from "./pages/StudioSound";
@@ -24,7 +25,9 @@ function readRoute() {
     if (project) return { hash, page: "case", id: project.id, title: project.title } as const;
     return { hash, page: "projects", title: "全部作品" } as const;
   }
-  return { hash, page: "home", title: "AI 产品经理作品集" } as const;
+  const track = slug === "home" ? params.get("track") : null;
+  const stop = timelineProjects.findIndex(project => project.id === track) + 1;
+  return { hash, page: "home", stop, title: "AI 产品经理作品集" } as const;
 }
 
 type Route = ReturnType<typeof readRoute>;
@@ -113,6 +116,9 @@ function useTapeRoute() {
       else if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     }
     const target = restore.current;
+    // TapeHome positions fresh track links against the measured scroll step.
+    // History entries (including y = 0) always take precedence.
+    if (!target && route.page === "home" && route.stop) return;
     if (!target?.y) {
       window.scrollTo(0, 0);
       return;
@@ -188,9 +194,10 @@ export default function App() {
         <div className="th-stage studio-backdrop" aria-hidden="true"><PaperGrid /></div>
       )}
       <button className="studio-skip" onClick={() => content.current?.focus()}>跳至正文</button>
+      {(route.page === "home" || route.page === "projects") && <CaseCursor key={route.page} />}
       <StudioHeader page={route.page} audio={audio} />
       <div className="studio-content" role={route.page === "home" ? "main" : undefined} ref={content} tabIndex={-1}>
-        {route.page === "home" && <TapeHome playing={audio.active} />}
+        {route.page === "home" && <TapeHome playing={audio.active} hash={route.hash} stop={route.stop} />}
         {route.page === "projects" && <TapeWorks />}
         {route.page === "case" && <TapeCase key={route.id} id={route.id} />}
         {route.page === "notes" && (
